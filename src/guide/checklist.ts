@@ -29,11 +29,12 @@ const src = {
     label: 'FOPH: Requirement to be insured',
     url: 'https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland',
   },
-  // FEDRO's post names the countries whose licences need no control drive (its circular's Annex 2, under VZV
-  // Art. 150 para. 5); ch.ch doesn't. It exists in German, French and Italian only.
+  // The countries whose licences need no control drive (FEDRO's list under VZV Art. 150 para. 5); ch.ch doesn't
+  // name them. FEDRO's blog post with the list stopped answering over HTTPS in December 2026; Zurich's road
+  // traffic office gives the same federal rules and list, in German only.
   licence: {
-    label: 'FEDRO: Licence exchange (in German)',
-    url: 'https://blog.astra.admin.ch/umtausch-auslandischer-fuhrerausweise',
+    label: 'Zurich: Foreign licences (in German)',
+    url: 'https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/auslaendischer-fuehrerausweis.html',
   },
   // The one-year deadline for Swiss plates is federal (VZV Art. 115 para. 1 let. b).
   car: { label: 'FOCBS: Relocating with a vehicle', url: 'https://www.bazg.admin.ch/en/customs-clearance-vehicles-relocation' },

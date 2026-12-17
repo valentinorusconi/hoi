@@ -24,8 +24,12 @@ const src = {
     label: 'ch.ch: Exchanging your driving licence',
     url: 'https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/',
   },
-  // FEDRO lists the countries whose licences are exchanged without a control drive.
-  exchange: { label: 'FEDRO: Licence exchange (in German)', url: 'https://blog.astra.admin.ch/umtausch-auslandischer-fuhrerausweise' },
+  // The countries whose licences are exchanged without a control drive. FEDRO's blog post with the list stopped
+  // answering over HTTPS in December 2026; Zurich's road traffic office gives the same federal rules and list.
+  exchange: {
+    label: 'Zurich: Foreign licences (in German)',
+    url: 'https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/auslaendischer-fuehrerausweis.html',
+  },
   // The national hiking trail federation; trail categories follow the Swiss standard SN 640 829a.
   trails: { label: 'Swiss Hiking Trails (in German)', url: 'https://www.schweizer-wanderwege.ch/de/wissen/signalisation/wegkategorien' },
   // English, and the only page that spells out every signpost colour, pink winter trails included.
