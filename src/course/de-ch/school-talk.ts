@@ -1,0 +1,143 @@
+import { retry, say } from '../author'
+import type { Scenario, Turn } from '../types'
+
+// Auf der Schulverwaltung: die Tochter für den Kindergarten anmelden, oder den Sohn, der gerade hergezogen ist, für die
+// Schule. Greetings before a reply and thanks after it are optional automatically, so variants leave them out.
+
+function lunch(phrase: string, meaning: string): Turn {
+  return {
+    phrase: `${phrase} Der Unterricht endet am Mittag. Kommt er zum Essen nach Hause, oder möchten Sie einen Platz in der Tagesschule?`,
+    meaning: `${meaning} Dann fragt die Sekretärin, wo dein Sohn zu Mittag isst.`,
+    task: 'Sag, dass dein Sohn zum Mittagessen nach Hause kommt, oder bitte um einen Platz in der Tagesschule.',
+    hint: 'Über Mittag gibt es oft eine lange Pause. Tagesschulen betreuen die Kinder über Mittag, meist gegen Bezahlung.',
+    options: [
+      say('home', 'Er kommt zum Mittagessen nach Hause.', 'Dein Sohn isst zu Hause.',
+        {
+          phrase: 'Perfekt. Wir schicken Ihnen einen Brief mit seiner Klasse und seinem ersten Schultag. Willkommen an unserer Schule!',
+          meaning: 'Dein Sohn ist für die Schule angemeldet.',
+        },
+        'Er kommt nach Hause', 'Nach Hause', 'Zu Hause', 'Er isst zu Hause', 'Er isst zu Hause zu Mittag', 'Er isst bei uns',
+        'Er kommt zum Essen nach Hause', 'Zum Mittagessen nach Hause', 'Er kommt über Mittag nach Hause', 'Er geht zum Mittagessen nach Hause',
+        'Er kann nach Hause kommen', 'Er kommt jeden Tag zum Mittagessen nach Hause', 'Er isst zu Hause Mittag', 'Er kommt heim',
+        'Er kommt zum Mittagessen heim', 'Er isst daheim'),
+      retry('Kann seine Lehrerin über Mittag auf ihn aufpassen, gratis?', 'Du bittest die Lehrerin, ihn über Mittag zu betreuen.',
+        'Die Betreuung über Mittag ist ein eigenes Angebot der Schule oder der Gemeinde, und die Eltern zahlen in der Regel dafür; der Tarif hängt oft vom Einkommen ab.'),
+      say('dayschool', 'Wir arbeiten beide, darum hätten wir gern einen Platz in der Tagesschule.', 'Du bittest um Betreuung über Mittag in der Tagesschule.',
+        {
+          phrase: 'Gern. Hier ist das Anmeldeformular – der Tarif hängt von Ihrem Einkommen ab. Willkommen an unserer Schule!',
+          meaning: 'Du bekommst das Formular für die Tagesschule; was du zahlst, hängt von deinem Einkommen ab.',
+        },
+        'Wir hätten gern einen Platz in der Tagesschule', 'Wir hätten gerne einen Platz in der Tagesschule', 'Einen Platz in der Tagesschule',
+        'Ich hätte gern einen Platz in der Tagesschule', 'Ich möchte einen Platz in der Tagesschule', 'Wir möchten einen Platz in der Tagesschule',
+        'Wir brauchen einen Platz in der Tagesschule', 'Die Tagesschule', 'Tagesschule', 'In der Tagesschule', 'In die Tagesschule',
+        'Wir arbeiten beide', 'Wir brauchen eine Betreuung über Mittag', 'Betreuung über Mittag', 'Er braucht eine Betreuung über Mittag',
+        'Gibt es einen Mittagstisch', 'Mittagstisch', 'Am Mittagstisch', 'Er isst in der Tagesschule'),
+    ],
+  }
+}
+
+export const schoolTalk: Scenario = {
+  id: 'school', icon: 'plans', title: 'Auf der Schulverwaltung', goal: 'Melde dein Kind für den Kindergarten oder die Schule an', length: 3,
+  turns: {
+    start: {
+      phrase: 'Grüezi! Willkommen auf der Schulverwaltung. Wie kann ich Ihnen helfen?',
+      meaning: 'Die Sekretärin auf der Schulverwaltung deiner Gemeinde grüsst dich.',
+      task: 'Sag, dass du deine Tochter für den Kindergarten oder deinen Sohn für die Schule anmelden möchtest.',
+      hint: 'In den Kindergarten kommen Kinder meist mit vier. Wer während des Schuljahrs zuzieht, kann gleich in die Schule.',
+      options: [
+        say('kindergarten', 'Ich möchte meine Tochter für den Kindergarten anmelden.', 'Du willst deine Tochter für den Kindergarten anmelden.', 'birthday',
+          'Meine Tochter für den Kindergarten anmelden', 'Ich will meine Tochter für den Kindergarten anmelden',
+          'Ich würde gern meine Tochter für den Kindergarten anmelden', 'Ich würde gerne meine Tochter für den Kindergarten anmelden',
+          'Ich möchte meine Tochter im Kindergarten anmelden', 'Ich möchte meine Tochter in den Kindergarten anmelden',
+          'Ich möchte meine Tochter anmelden', 'Meine Tochter für den Kindergarten', 'Kindergarten', 'Für den Kindergarten',
+          'Kindergartenanmeldung', 'Anmeldung für den Kindergarten', 'Meine Tochter', 'Für meine Tochter'),
+        retry('Welche Schule hat die besten Resultate? Die möchten wir.', 'Du willst die Schule mit den besten Resultaten wählen.',
+          'Öffentliche Schulen wählt man nicht nach ihren Resultaten aus: Kinder gehen dort zur Schule, wo sie wohnen, und die Schulbehörde teilt die Schule zu.'),
+        say('school', 'Wir sind gerade hergezogen, und ich möchte meinen Sohn für die Schule anmelden.', 'Du willst deinen Sohn für die Schule anmelden.', 'age',
+          'Ich möchte meinen Sohn für die Schule anmelden', 'Ich will meinen Sohn für die Schule anmelden', 'Meinen Sohn für die Schule anmelden',
+          'Ich würde gern meinen Sohn für die Schule anmelden', 'Ich würde gerne meinen Sohn für die Schule anmelden',
+          'Ich möchte meinen Sohn in der Schule anmelden', 'Ich möchte meinen Sohn anmelden', 'Wir sind gerade hergezogen',
+          'Wir sind neu hier', 'Wir sind neu zugezogen', 'Wir sind gerade hergezogen und ich möchte meinen Sohn anmelden',
+          'Meinen Sohn für die Schule', 'Schule', 'Für die Schule', 'Schulanmeldung', 'Anmeldung für die Schule', 'Mein Sohn', 'Für meinen Sohn'),
+      ],
+    },
+    birthday: {
+      phrase: 'Schön! Wir nehmen die Anmeldungen für das neue Schuljahr im August entgegen. Wann wird sie vier?',
+      meaning: 'Der Kindergarten beginnt meist einmal im Jahr, darum fragt die Sekretärin, wann deine Tochter vier wird.',
+      task: 'Sag, dass sie im Juni oder im Oktober vier wird.',
+      hint: 'In den meisten Kantonen kommen Kinder, die bis zum 31. Juli vier werden, im August in den Kindergarten.',
+      options: [
+        say('june', 'Sie wird im Juni vier.', 'Deine Tochter wird vor Ende Juli vier.', 'august',
+          'Im Juni', 'Juni', 'Sie wird im Juni vier Jahre alt', 'Im Juni wird sie vier', 'Ihr Geburtstag ist im Juni',
+          'Ihr vierter Geburtstag ist im Juni', 'Sie hat im Juni Geburtstag', 'Diesen Juni', 'Im Juni dieses Jahres'),
+        retry('Sie ist fast vier – kann sie morgen anfangen?', 'Du hoffst, dass sie sofort anfangen kann.',
+          'Der Kindergarten beginnt meist nur einmal im Jahr, im August: In den meisten Kantonen kommen Kinder, die bis zum 31. Juli vier geworden sind, nach den Sommerferien.'),
+        say('october', 'Sie wird im Oktober vier.', 'Deine Tochter wird nach Ende Juli vier.', 'nextYear',
+          'Im Oktober', 'Oktober', 'Sie wird im Oktober vier Jahre alt', 'Im Oktober wird sie vier', 'Ihr Geburtstag ist im Oktober',
+          'Ihr vierter Geburtstag ist im Oktober', 'Sie hat im Oktober Geburtstag', 'Diesen Oktober', 'Im Oktober dieses Jahres'),
+      ],
+    },
+    august: {
+      phrase: 'Dann kommt sie diesen August in den Kindergarten! Er liegt ein paar Strassen von Ihnen entfernt. Üben Sie den Weg mit ihr?',
+      meaning: 'Deine Tochter beginnt nach den Sommerferien im Kindergarten in deiner Nähe.',
+      task: 'Sag, dass ihr den Weg zusammen übt, oder frag nach einem Pedibus.',
+      hint: 'Zu Fuss ist der beste Weg in den Kindergarten. Übt ihn vor dem ersten Tag zusammen.',
+      options: [
+        say('practise', 'Ja, wir üben den Weg im Sommer zusammen.', 'Du gehst den Weg mit ihr, bis sie ihn kennt.',
+          { phrase: 'Wunderbar. Sie bekommen einen Brief mit allen Einzelheiten. Auf Wiedersehen!', meaning: 'Deine Tochter ist für den Kindergarten angemeldet.' },
+          'Wir üben den Weg zusammen', 'Wir üben den Weg', 'Ja, wir üben den Weg', 'Ja, wir üben den Weg zusammen', 'Wir üben ihn zusammen',
+          'Ja, wir üben ihn zusammen', 'Wir gehen den Weg zusammen ab', 'Ja, wir gehen ihn zusammen ab', 'Wir üben im Sommer',
+          'Ja', 'Ja, natürlich', 'Natürlich', 'Klar', 'Ja, klar', 'Sicher', 'Ja, sicher', 'Ja, im Sommer', 'Ja, das machen wir', 'Das machen wir'),
+        retry('Ich fahre sie jeden Tag mit dem Auto bis vor die Tür, sicher ist sicher.', 'Du willst sie mit dem Auto bringen.',
+          'Zu Fuss ist besser: Viel Verkehr rund um Schulen gefährdet die anderen Kinder, und auf dem Rücksitz lernt dein Kind nicht, sich im Verkehr richtig zu verhalten. Nimm das Auto nur im Ausnahmefall.'),
+        say('pedibus', 'Gibt es einen Pedibus, mit dem sie gehen kann?', 'Du fragst nach einer Gruppe Kinder, die mit Erwachsenen zu Fuss in den Kindergarten geht.',
+          { phrase: 'Ja, Eltern in Ihrem Quartier organisieren einen. Hier ist der Kontakt. Auf Wiedersehen!', meaning: 'Freiwillige Eltern begleiten die Kinder gemeinsam zu Fuss in den Kindergarten.' },
+          'Gibt es einen Pedibus', 'Gibt es hier einen Pedibus', 'Gibt es in der Nähe einen Pedibus', 'Gibt es einen Pedibus in der Nähe',
+          'Pedibus', 'Ein Pedibus', 'Der Pedibus', 'Kann sie mit einem Pedibus gehen', 'Kann sie beim Pedibus mitmachen',
+          'Könnte sie beim Pedibus mitmachen', 'Kann sie mit dem Pedibus gehen', 'Gibt es einen Schulbus auf Füssen', 'Was ist mit einem Pedibus'),
+      ],
+    },
+    nextYear: {
+      phrase: 'Dann kommt sie nächstes Jahr im August in den Kindergarten. Wäre bis dahin eine Spielgruppe etwas für sie?',
+      meaning: 'Kinder, die nach dem 31. Juli vier werden, beginnen ein Jahr später. Eine Spielgruppe ist ein freiwilliger Einstieg davor.',
+      task: 'Sag, dass eine Spielgruppe toll wäre, oder frag nach einer Betreuung für den ganzen Tag.',
+      hint: 'Spielgruppen sind für Kinder ab etwa drei. Kitas betreuen Kinder den ganzen Tag, und ihre Wartelisten können lang sein.',
+      options: [
+        say('playgroup', 'Ja, eine Spielgruppe wäre toll – dort lernt sie andere Kinder kennen.', 'Dir gefällt die Idee einer Spielgruppe.',
+          { phrase: 'Gute Idee! Hier ist eine Liste der Spielgruppen in der Gemeinde. Auf Wiedersehen!', meaning: 'Du bekommst eine Liste der Spielgruppen in deiner Gemeinde.' },
+          'Eine Spielgruppe wäre toll', 'Ja, eine Spielgruppe wäre toll', 'Ja, eine Spielgruppe', 'Eine Spielgruppe', 'Spielgruppe',
+          'Gern eine Spielgruppe', 'Gerne eine Spielgruppe', 'Ja, gern', 'Ja, gerne', 'Gern', 'Gerne', 'Ja', 'Das wäre toll', 'Ja, das wäre toll',
+          'Gute Idee', 'Ja, gute Idee', 'Das würde ihr gefallen', 'Ja, das würde ihr gefallen'),
+        say('daycare', 'Wir arbeiten beide Vollzeit. Gibt es eine Kita in der Nähe?', 'Du fragst nach einer Betreuung für den ganzen Tag.',
+          { phrase: 'Es gibt zwei in der Nähe. Melden Sie sie bald an – die Wartelisten sind lang. Auf Wiedersehen!', meaning: 'Kitas haben oft Wartelisten, darum meldest du dein Kind früh an.' },
+          'Gibt es eine Kita in der Nähe', 'Gibt es eine Kita', 'Gibt es hier eine Kita', 'Haben Sie eine Kita', 'Kita', 'Eine Kita',
+          'Gibt es eine Krippe', 'Gibt es eine Krippe in der Nähe', 'Eine Krippe', 'Wir brauchen eine Kita', 'Wir brauchen einen Kitaplatz',
+          'Wir brauchen eine Betreuung für den ganzen Tag', 'Wir arbeiten beide Vollzeit', 'Wir arbeiten beide'),
+        retry('Nein danke – sie bleibt zu Hause und kommt mit sechs in die Schule, wie bei uns.', 'Du willst den Kindergarten auslassen.',
+          'Der Kindergarten gehört in jedem Kanton zur obligatorischen Schule, und in den meisten sind beide Jahre Pflicht: Sie kommt also nächsten August in den Kindergarten, mit vier.'),
+      ],
+    },
+    age: {
+      phrase: 'Willkommen in der Gemeinde! Wie alt ist Ihr Sohn, und spricht er schon Deutsch?',
+      meaning: 'Die Sekretärin fragt, wie alt dein Sohn ist und wie gut er Deutsch spricht.',
+      task: 'Sag, dass er acht ist und gerade Deutsch lernt, oder dass er gut Deutsch spricht.',
+      hint: 'Kinder, die die Sprache noch nicht sprechen, kommen trotzdem sofort in die Schule und bekommen zusätzlichen Deutschunterricht.',
+      options: [
+        say('learning', 'Er ist acht und lernt gerade Deutsch.', 'Dein Sohn ist acht und lernt Deutsch.', 'support',
+          'Er ist acht und lernt Deutsch', 'Er lernt gerade Deutsch', 'Er lernt Deutsch', 'Noch nicht', 'Nein, noch nicht',
+          'Er spricht noch kein Deutsch', 'Er ist acht, noch nicht', 'Ein bisschen', 'Nur ein bisschen', 'Ein wenig',
+          'Er spricht ein bisschen Deutsch', 'Er ist acht und spricht ein bisschen Deutsch', 'Acht, und er lernt Deutsch',
+          'Er ist acht und fängt gerade an, Deutsch zu lernen'),
+        retry('Er spricht kein Deutsch, darum bleibt er zu Hause, bis er es gelernt hat.', 'Du willst ihn vorerst zu Hause behalten.',
+          'Die Schulpflicht gilt auch für Neuzugezogene. Kinder, die die Sprache noch lernen, kommen sofort in die Schule und bekommen Unterricht in Deutsch als Zweitsprache (DaZ).'),
+        say('fluent', 'Er ist acht und spricht gut Deutsch.', 'Dein Sohn ist acht und spricht Deutsch.', 'regular',
+          'Er spricht gut Deutsch', 'Ja, er spricht gut Deutsch', 'Ja', 'Ja, gut', 'Er spricht Deutsch', 'Er ist acht und spricht Deutsch',
+          'Ja, fliessend', 'Fliessend', 'Er spricht fliessend Deutsch', 'Er ist acht und spricht fliessend Deutsch', 'Acht, und er spricht gut Deutsch',
+          'Deutsch ist seine Muttersprache', 'Er ist acht, Deutsch ist seine Muttersprache', 'Er kommt aus Deutschland', 'Er kommt aus Österreich'),
+      ],
+    },
+    support: lunch('Kein Problem: Er kommt in eine Klasse und bekommt zusätzlich Unterricht in Deutsch als Zweitsprache.',
+      'Dein Sohn bekommt in der Schule Hilfe beim Deutschlernen.'),
+    regular: lunch('Sehr gut, dann kommt er gleich in eine Regelklasse.', 'Dein Sohn kommt sofort in eine Klasse.'),
+  },
+}

@@ -1,0 +1,210 @@
+import { retry, say } from '../author'
+import type { Scenario, Turn } from '../types'
+
+// Learners answer in Standard German. Greetings such as Grüezi or Hoi before a reply and thanks such as
+// Merci after it are optional automatically, so variants leave them out.
+
+function purpose(phrase: string, meaning: string): Turn {
+  return {
+    phrase: `${phrase} Sind Sie zum Arbeiten oder zum Studieren hier?`,
+    meaning: `${meaning} Dann fragt sie, warum du in die Schweiz gekommen bist.`,
+    task: 'Sag, ob du für eine Stelle oder für dein Studium hier bist, und gib das passende Dokument ab.',
+    hint: 'Wer arbeitet, zeigt den Arbeitsvertrag; wer studiert, eine Bestätigung der Hochschule oder Schule.',
+    options: [
+      say('work', 'Ich bin zum Arbeiten hier. Hier ist mein Arbeitsvertrag.', 'Du sagst, dass du eine Stelle hast, und gibst deinen Vertrag ab.',
+        {
+          phrase: 'Danke, das wäre alles für heute. Wir melden uns wegen Ihrer Bewilligung. Willkommen in der Gemeinde!',
+          meaning: 'Du bist angemeldet, und dein Gesuch um eine Bewilligung ist unterwegs.',
+        },
+        'Ich bin zum Arbeiten hier', 'Ich bin zum Arbeiten gekommen', 'Ich bin zum Arbeiten in die Schweiz gekommen', 'Ich bin wegen der Arbeit hier',
+        'Zum Arbeiten', 'Arbeiten', 'Wegen der Arbeit', 'Für die Arbeit', 'Für einen Job', 'Ich arbeite hier', 'Ich habe hier eine Stelle',
+        'Ich habe eine Stelle', 'Ich habe hier einen Job', 'Hier ist mein Arbeitsvertrag', 'Mein Arbeitsvertrag', 'Zum Arbeiten, hier ist mein Arbeitsvertrag',
+        'Ich bin zum Arbeiten hier, hier ist mein Vertrag', 'Ich arbeite hier, hier ist mein Arbeitsvertrag',
+        'Ich habe hier eine Stelle, hier ist mein Arbeitsvertrag'),
+      retry('Ich fange morgen an zu arbeiten, den Vertrag bringe ich nächsten Monat.', 'Du willst mit der Arbeit beginnen, bevor die Formalitäten erledigt sind.',
+        'Bevor du dich angemeldet und die Bewilligung beantragt hast, darfst du nicht arbeiten. Bring den Arbeitsvertrag also jetzt mit.'),
+      say('study', 'Ich bin zum Studieren hier. Hier ist meine Bestätigung der Universität.', 'Du sagst, dass du studierst, und zeigst deinen Nachweis.',
+        {
+          phrase: 'Perfekt, danke. Wir melden uns wegen Ihrer Bewilligung. Willkommen in der Gemeinde und viel Erfolg im Studium!',
+          meaning: 'Du bist als Studentin oder Student angemeldet, und dein Gesuch um eine Bewilligung ist unterwegs.',
+        },
+        'Ich bin zum Studieren hier', 'Ich bin zum Studieren gekommen', 'Ich bin zum Studieren in die Schweiz gekommen', 'Ich bin wegen des Studiums hier',
+        'Zum Studieren', 'Studieren', 'Fürs Studium', 'Für das Studium', 'Für mein Studium', 'Wegen des Studiums', 'Ich studiere hier', 'Ich bin Student',
+        'Ich bin Studentin', 'Hier ist meine Bestätigung', 'Hier ist meine Studienbestätigung', 'Hier ist meine Bestätigung der Universität',
+        'Hier ist meine Immatrikulationsbestätigung', 'Zum Studieren, hier ist meine Bestätigung', 'Ich studiere hier, hier ist meine Bestätigung',
+        'Ich bin zum Studieren hier, hier ist meine Studienbestätigung'),
+    ],
+  }
+}
+
+export const office: Scenario = {
+  id: 'office', icon: 'home', title: 'Auf der Einwohnerkontrolle', goal: 'Melde deine Ankunft an', length: 3,
+  turns: {
+    start: {
+      phrase: 'Grüezi! Wie kann ich Ihnen helfen?',
+      meaning: 'Die Angestellte der Einwohnerkontrolle grüsst dich mit dem höflichen Grüezi und fragt, was du brauchst.',
+      task: 'Sag, dass du neu zugezogen bist und dich anmelden möchtest, allein oder mit deiner Familie.',
+      hint: 'Wer neu in eine Gemeinde zieht, meldet sich in der Regel innert 14 Tagen bei der Einwohnerkontrolle an.',
+      options: [
+        say('alone', 'Ich bin neu hierhergezogen und möchte mich anmelden.', 'Du sagst, dass du neu in der Gemeinde bist und dich anmelden willst.', 'documents',
+          'Ich möchte mich anmelden', 'Ich möchte mich gern anmelden', 'Ich möchte mich gerne anmelden', 'Ich will mich anmelden',
+          'Ich würde mich gern anmelden', 'Ich würde mich gerne anmelden', 'Ich möchte mich hier anmelden', 'Ich bin neu hier', 'Ich bin neu zugezogen',
+          'Ich bin hierhergezogen', 'Ich bin neu hierher gezogen', 'Ich bin neu in der Gemeinde', 'Ich bin neu hier und möchte mich anmelden',
+          'Ich bin neu zugezogen und möchte mich anmelden', 'Ich bin neu in der Gemeinde und möchte mich anmelden',
+          'Ich bin gerade umgezogen und möchte mich anmelden', 'Ich bin neu hierhergezogen und würde mich gerne anmelden', 'Ich möchte meinen Zuzug melden',
+          'Ich möchte meine Ankunft melden', 'Anmelden', 'Anmeldung'),
+        retry('Ich möchte einen Schweizer Pass beantragen.', 'Du fragst nach einem Schweizer Pass.',
+          'Einen Schweizer Pass bekommen nur Schweizer Bürgerinnen und Bürger. Als Neuzuzügerin oder Neuzuzüger meldest du zuerst deine Ankunft an.'),
+        say('family', 'Wir sind neu hierhergezogen und möchten uns als Familie anmelden.', 'Du willst dich mit deiner ganzen Familie anmelden.', 'familyDocs',
+          'Wir möchten uns als Familie anmelden', 'Wir möchten uns gerne als Familie anmelden', 'Wir möchten uns anmelden', 'Wir wollen uns anmelden',
+          'Wir würden uns gerne anmelden', 'Wir sind neu hier', 'Wir sind neu zugezogen', 'Wir sind neu hierhergezogen',
+          'Wir sind neu hier und möchten uns anmelden', 'Wir sind neu zugezogen und möchten uns anmelden', 'Ich möchte meine Familie anmelden',
+          'Ich möchte mich mit meiner Familie anmelden', 'Ich möchte mich und meine Familie anmelden', 'Meine Familie und ich möchten uns anmelden',
+          'Als Familie'),
+      ],
+    },
+    documents: {
+      phrase: 'Herzlich willkommen! Darf ich Ihren Pass oder Ihre Identitätskarte sehen, und Ihren Mietvertrag?',
+      meaning: 'Die Angestellte möchte einen Ausweis und deinen Mietvertrag sehen. Die Identitätskarte ist der Personalausweis.',
+      task: 'Gib deinen Pass oder deine EU-Identitätskarte ab, zusammen mit dem Mietvertrag.',
+      hint: 'Nimm einen Pass oder eine Identitätskarte mit. Der Führerausweis, also der Führerschein, gilt hier nicht als Ausweis.',
+      options: [
+        say('passport', 'Hier sind mein Pass und mein Mietvertrag.', 'Du gibst deinen Pass und deinen Mietvertrag ab.', 'purposePassport',
+          'Hier ist mein Pass und mein Mietvertrag', 'Hier sind mein Pass und der Mietvertrag', 'Hier ist mein Pass, und hier ist mein Mietvertrag',
+          'Hier sind mein Reisepass und mein Mietvertrag', 'Natürlich, hier sind mein Pass und mein Mietvertrag', 'Mein Pass und mein Mietvertrag',
+          'Pass und Mietvertrag', 'Reisepass und Mietvertrag', 'Hier ist mein Pass', 'Hier ist mein Reisepass', 'Hier bitte', 'Bitte schön',
+          'Natürlich, hier bitte', 'Gern, hier bitte'),
+        say('idCard', 'Hier sind meine EU-Identitätskarte und mein Mietvertrag.', 'Du gibst deine EU-Identitätskarte und deinen Mietvertrag ab.', 'purposeId',
+          'Hier ist meine Identitätskarte und mein Mietvertrag', 'Hier sind meine Identitätskarte und mein Mietvertrag', 'Hier ist meine ID und mein Mietvertrag',
+          'Meine Identitätskarte und mein Mietvertrag', 'Identitätskarte und Mietvertrag', 'Hier ist meine Identitätskarte', 'Hier ist meine EU-Identitätskarte',
+          'Hier sind meine ID und mein Mietvertrag', 'Hier ist meine ID', 'Hier ist meine ID-Karte', 'Hier ist mein Personalausweis',
+          'Hier sind mein Personalausweis und mein Mietvertrag', 'Mein Personalausweis und mein Mietvertrag', 'Personalausweis und Mietvertrag'),
+        retry('Hier sind mein Führerschein und mein Mietvertrag.', 'Du zeigst deinen Führerschein statt eines Passes.',
+          'Der Führerausweis, wie der Führerschein in der Schweiz heisst, gilt für die Anmeldung nicht als Ausweis. Zeig deinen Pass oder, als Bürgerin oder Bürger der EU/EFTA, deine Identitätskarte.'),
+      ],
+    },
+    familyDocs: {
+      phrase: 'Herzlich willkommen Ihnen allen! Ich brauche die Pässe von allen, den Mietvertrag, Ihren Eheschein und die Geburtsscheine.',
+      meaning: 'Für eine Familie braucht die Angestellte alle Pässe, den Mietvertrag und eure Urkunden: Der Eheschein ist die Heiratsurkunde, der Geburtsschein die Geburtsurkunde.',
+      task: 'Gib die Dokumente ab und erwähne, falls die Urkunden offizielle Übersetzungen haben.',
+      hint: 'Urkunden, die nicht in einer Schweizer Amtssprache oder auf Englisch ausgestellt sind, brauchen meist eine offizielle Übersetzung.',
+      options: [
+        say('papers', 'Hier sind unsere Pässe, der Mietvertrag und die Urkunden.', 'Du gibst alle Dokumente ab.', 'purposeFamily',
+          'Hier sind unsere Pässe, unser Mietvertrag und die Urkunden', 'Hier sind die Pässe, der Mietvertrag und die Urkunden',
+          'Hier sind unsere Pässe, der Mietvertrag, der Eheschein und die Geburtsscheine', 'Hier sind unsere Dokumente', 'Hier sind die Dokumente',
+          'Hier sind unsere Unterlagen', 'Hier sind die Unterlagen', 'Hier ist alles', 'Hier sind sie', 'Bitte schön', 'Hier bitte'),
+        retry('Mein Partner kommt nächsten Monat und meldet sich dann selbst an.', 'Du schlägst vor, dass sich dein Partner später anmeldet.',
+          'Alle müssen sich innert der Frist anmelden. In manchen Gemeinden, etwa in der Stadt Zürich, kommen bei einer Familienanmeldung alle Familienmitglieder persönlich zum Termin.'),
+        say('translations', 'Hier ist alles. Die Urkunden haben offizielle Übersetzungen.', 'Du weist auf die offiziellen Übersetzungen hin.', 'purposeTranslated',
+          'Hier ist alles, die Urkunden haben offizielle Übersetzungen', 'Die Urkunden haben offizielle Übersetzungen', 'Die Urkunden sind offiziell übersetzt',
+          'Hier sind die Urkunden mit offiziellen Übersetzungen', 'Hier ist alles mit offiziellen Übersetzungen', 'Hier sind die Dokumente mit offiziellen Übersetzungen',
+          'Mit offiziellen Übersetzungen', 'Die Übersetzungen sind dabei'),
+      ],
+    },
+    purposePassport: purpose('Danke.', 'Die Angestellte nimmt deinen Pass und deinen Mietvertrag.'),
+    purposeId: purpose('Danke, eine EU-Identitätskarte genügt.', 'Die Angestellte akzeptiert deine EU-Identitätskarte.'),
+    purposeFamily: purpose('Danke, das ist alles in Ordnung.', 'Die Angestellte prüft die Dokumente deiner Familie.'),
+    purposeTranslated: purpose('Danke, mit den Übersetzungen geht es schnell.', 'Die Angestellte prüft die Urkunden und ihre Übersetzungen.'),
+  },
+}
+
+function quiet(phrase: string, meaning: string): Turn {
+  return {
+    phrase: `${phrase} Ah, und noch etwas: Bitte seien Sie nach 22 Uhr leise. Die Wände sind dünn!`,
+    meaning: `${meaning} Dann bittet sie dich, die Nachtruhe einzuhalten.`,
+    task: 'Versprich, nachts leise zu sein, und erwähne ein Fest, falls du eines planst.',
+    hint: 'Die Nachtruhe beginnt meist um 22 Uhr; die genauen Zeiten stehen in der Hausordnung. Ein Fest kündigst du den Nachbarn vorher an.',
+    options: [
+      say('agree', 'Natürlich. Nach zehn bin ich leise.', 'Du versprichst, die Ruhezeiten einzuhalten.',
+        {
+          phrase: 'Danke! Willkommen im Haus. Wenn Sie etwas brauchen, läuten Sie einfach bei mir.',
+          meaning: 'Deine Nachbarin heisst dich herzlich willkommen. «Läuten» heisst hier «klingeln».',
+        },
+        'Natürlich', 'Selbstverständlich', 'Klar', 'Sicher', 'Kein Problem', 'Natürlich, kein Problem', 'Verstanden', 'Mache ich', 'Gern', 'Gerne',
+        'Ich bin leise', 'Natürlich, ich bin leise', 'Kein Problem, ich bin leise', 'Selbstverständlich, ich bin leise', 'Ich werde leise sein',
+        'Ich bin nach 22 Uhr leise', 'Nach 22 Uhr bin ich leise', 'Natürlich, nach 22 Uhr bin ich leise', 'Klar, nach 22 Uhr bin ich leise',
+        'Ich halte die Nachtruhe ein', 'Natürlich, ich halte die Nachtruhe ein'),
+      retry('Klar! Darf ich dann am Sonntagmorgen staubsaugen?', 'Du fragst, ob du am Sonntag staubsaugen darfst.',
+        'Sonn- und Feiertage sind Ruhetage: Laute Hausarbeiten wie Staubsaugen erledigst du besser an einem anderen Tag.'),
+      say('party', 'Natürlich. Ich plane am Samstag ein kleines Einweihungsfest und sage allen vorher Bescheid.', 'Du versprichst Ruhe und kündigst dein Fest an.',
+        {
+          phrase: 'Wie nett, dass Sie es uns sagen! Viel Spass beim Fest, und willkommen im Haus.',
+          meaning: 'Sie schätzt es, dass du dein Fest vorher angekündigt hast.',
+        },
+        'Ich plane am Samstag ein kleines Einweihungsfest', 'Ich plane am Samstag ein Fest', 'Ich plane eine Party am Samstag',
+        'Ich mache am Samstag ein Fest', 'Ich mache am Samstag eine Party', 'Ich gebe am Samstag eine Party', 'Ich mache eine Einweihungsparty',
+        'Ich feiere am Samstag eine Einweihungsparty', 'Ich feiere am Samstag ein Einweihungsfest', 'Ich mache am Samstag ein kleines Fest',
+        'Am Samstag mache ich ein Fest', 'Natürlich, und am Samstag mache ich ein Fest',
+        'Natürlich, ich mache am Samstag ein Fest und sage allen Bescheid', 'Am Samstag mache ich eine Party, ich sage allen vorher Bescheid'),
+    ],
+  }
+}
+
+export const neighbour: Scenario = {
+  id: 'neighbour', icon: 'friends', title: 'Die Nachbarin kennenlernen', goal: 'Über Waschtage und Ruhezeiten reden', length: 3,
+  turns: {
+    start: {
+      phrase: 'Grüezi! Sie wohnen sicher neu im zweiten Stock. Ich bin Frau Meier.',
+      meaning: 'Deine Nachbarin grüsst dich höflich und stellt sich vor.',
+      task: 'Grüss zurück und stell dich als Sam vor, oder frag sie nach der Waschküche.',
+      hint: 'Bei einer Nachbarin, die du noch nicht kennst, passen Grüezi, ihr Nachname und das Sie.',
+      options: [
+        say('greet', 'Grüezi, Frau Meier! Ich bin Sam. Freut mich.', 'Du grüsst sie höflich und stellst dich vor.', 'laundry',
+          'Grüezi, Frau Meier', 'Grüezi Frau Meier, ich bin Sam', 'Grüezi Frau Meier, ich heisse Sam', 'Grüezi Frau Meier, mein Name ist Sam',
+          'Grüezi Frau Meier, ich bin Sam, freut mich', 'Grüezi Frau Meier, ich heisse Sam, freut mich', 'Grüezi Frau Meier, freut mich, ich bin Sam',
+          'Grüezi Frau Meier, freut mich, ich heisse Sam', 'Grüezi Frau Meier, freut mich, mein Name ist Sam', 'Freut mich, Frau Meier',
+          'Freut mich sehr, Frau Meier', 'Freut mich, Frau Meier, ich bin Sam', 'Freut mich, Frau Meier, ich heisse Sam', 'Freut mich, ich bin Sam',
+          'Freut mich, ich heisse Sam', 'Freut mich, mein Name ist Sam', 'Ich bin Sam, freut mich', 'Ich bin Sam, freut mich, Frau Meier', 'Ich bin Sam',
+          'Ja, ich bin Sam', 'Ja, ich bin Sam, freut mich', 'Ja genau, ich bin Sam', 'Ich heisse Sam', 'Ich heisse Sam, freut mich', 'Mein Name ist Sam',
+          'Mein Name ist Sam, freut mich', 'Sehr erfreut, ich bin Sam'),
+        retry('Hoi! Ich bin Sam. Und wie heisst du?', 'Du grüsst sie sehr locker und duzt sie.',
+          'Hoi und das Du sind für Leute, die du gut kennst. Bei einer neuen Nachbarin sagst du Grüezi, sprichst sie mit ihrem Nachnamen an und siezt sie; das Du bietet sie dir vielleicht später an.'),
+        say('ask', 'Grüezi! Ja, ich bin Sam. Wie funktioniert hier die Waschküche?', 'Du stellst dich vor und fragst nach der Waschküche.', 'schedule',
+          'Wie funktioniert hier die Waschküche', 'Wie funktioniert die Waschküche', 'Wie funktioniert die Waschküche hier', 'Ich bin Sam, wie funktioniert die Waschküche',
+          'Ich bin Sam, wie funktioniert hier die Waschküche', 'Ja, ich bin Sam, wie funktioniert die Waschküche', 'Frau Meier, wie funktioniert die Waschküche',
+          'Grüezi Frau Meier, ich bin Sam, wie funktioniert hier die Waschküche', 'Können Sie mir sagen, wie die Waschküche funktioniert',
+          'Wie ist das mit der Waschküche', 'Wann darf ich die Waschküche benutzen', 'Wann kann ich die Waschküche benutzen', 'Wann darf ich waschen',
+          'Wann kann ich waschen'),
+      ],
+    },
+    laundry: {
+      phrase: 'Freut mich auch, Sam! Wissen Sie schon, wie das mit der Waschküche läuft?',
+      meaning: 'Sie fragt, ob du die Regeln der Waschküche kennst.',
+      task: 'Frag, welcher Tag deiner ist, oder ob du deinen Tag tauschen kannst.',
+      hint: 'In vielen Häusern gibt es einen Waschplan mit einem Tag oder einer Zeit für jede Wohnung.',
+      options: [
+        say('day', 'Noch nicht. Welcher Tag ist meiner?', 'Du fragst, welcher Waschtag dir gehört.', 'quietDay',
+          'Noch nicht', 'Nein, noch nicht', 'Nein, welcher Tag ist meiner', 'Noch nicht, welcher Tag ist meiner', 'Nein, wann ist mein Waschtag',
+          'Noch nicht, wann ist mein Waschtag', 'Welcher Tag ist meiner', 'Welcher Tag ist mein Waschtag',
+          'Welches ist mein Waschtag', 'Wann ist mein Waschtag', 'Wann ist mein Tag', 'Welchen Tag habe ich', 'Wann darf ich waschen', 'Wann kann ich waschen'),
+        say('swap', 'Ich habe den Plan gesehen. Könnte ich meinen Mittwoch gegen einen Samstag tauschen?', 'Du fragst, ob du deinen Waschtag tauschen kannst.', 'quietSwap',
+          'Könnte ich meinen Mittwoch gegen einen Samstag tauschen', 'Kann ich meinen Mittwoch gegen einen Samstag tauschen', 'Kann ich meinen Tag tauschen',
+          'Könnte ich meinen Tag tauschen', 'Kann ich meinen Waschtag tauschen', 'Kann ich meinen Waschtag ändern', 'Kann ich meinen Tag wechseln',
+          'Kann ich mit jemandem tauschen', 'Könnte ich mit jemandem tauschen', 'Ich würde gern meinen Tag tauschen', 'Ich würde gerne meinen Tag tauschen'),
+        retry('Ich wasche einfach, wenn die Maschine frei ist.', 'Du willst waschen, wann immer es dir passt.',
+          'In vielen Häusern regelt der Mietvertrag oder ein Plan in der Waschküche, wer wann waschen darf. Schau nach, wann du an der Reihe bist, bevor du wäschst.'),
+      ],
+    },
+    schedule: {
+      phrase: 'Jede Wohnung hat ihren eigenen Waschtag, das steht auf dem Plan in der Waschküche. Ihrer ist der Mittwoch.',
+      meaning: 'Sie erklärt dir den Waschplan und sagt dir deinen Tag.',
+      task: 'Sag, dass der Mittwoch passt, oder frag, ob du mit jemandem tauschen kannst.',
+      hint: 'Du kannst deinen Tag annehmen oder fragen, ob jemand im Haus mit dir tauschen würde.',
+      options: [
+        say('ok', 'Der Mittwoch passt mir. Danke!', 'Du nimmst deinen Waschtag an.', 'quietOk',
+          'Der Mittwoch passt', 'Mittwoch passt', 'Mittwoch passt mir', 'Mittwoch passt mir gut', 'Der Mittwoch passt mir gut', 'Der Mittwoch ist gut',
+          'Mittwoch ist gut', 'Mittwoch ist perfekt', 'Mittwoch geht', 'Mittwoch ist kein Problem', 'Das passt mir', 'Das passt mir gut', 'Das passt',
+          'Passt', 'Das ist gut', 'Gut', 'Perfekt', 'Super', 'Okay', 'OK'),
+        retry('Kann ich meine Wäsche bis zum Wochenende in der Maschine lassen?', 'Du willst deine Wäsche in der Maschine lassen.',
+          'Die Waschküche teilen sich alle Mietparteien: Leer die Maschine nach deiner Zeit und hinterlass den Raum sauber für die Nächsten.'),
+        say('swap', 'Am Mittwoch arbeite ich. Könnte ich mit jemandem tauschen?', 'Du fragst, ob du deinen Waschtag tauschen kannst.', 'quietSwap',
+          'Könnte ich mit jemandem tauschen', 'Kann ich mit jemandem tauschen', 'Kann ich meinen Tag tauschen', 'Könnte ich meinen Tag tauschen',
+          'Kann ich meinen Tag wechseln', 'Ist ein Tausch möglich', 'Kann man tauschen', 'Am Mittwoch arbeite ich', 'Ich arbeite am Mittwoch',
+          'Mittwochs arbeite ich', 'Ich arbeite mittwochs'),
+      ],
+    },
+    quietDay: quiet('Ihrer ist der Mittwoch, das steht auf dem Plan neben den Maschinen.', 'Sie sagt dir deinen Waschtag.'),
+    quietSwap: quiet('Fragen Sie Herrn Rossi im dritten Stock, der tauscht oft gern.', 'Sie empfiehlt dir einen Nachbarn, der vielleicht tauscht.'),
+    quietOk: quiet('Perfekt.', 'Sie freut sich, dass dir der Tag passt.'),
+  },
+}
