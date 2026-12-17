@@ -42,7 +42,11 @@ export const cantons: Canton[] = [
     capital: 'Herisau',
     offices: {
       portal: { label: 'Appenzell Ausserrhoden (in German)', url: 'https://ar.ch/' },
-      welcome: { label: 'Hallo AR (newcomer guide)', url: 'https://www.hallo-ar.ch/en' },
+      // Not hallo-ar.ch: it calls the first kindergarten year voluntary, but the school act in force since 2023 makes both compulsory.
+      welcome: {
+        label: 'Informationsstelle INFI (in German)',
+        url: 'https://ar.ch/verwaltung/departement-gesundheit-und-soziales/amt-fuer-soziales/abteilung-chancengleichheit/integration-migrationsbevoelkerung/kantonales-integrationsprogramm-kip/informationsstelle-integration-infi/',
+      },
       migration: {
         label: 'Abteilung Migration (in German)',
         url: 'https://ar.ch/verwaltung/departement-inneres-und-sicherheit/amt-fuer-inneres/abteilung-migration/',
@@ -93,6 +97,8 @@ export const cantons: Canton[] = [
       },
       schools: { label: 'Volksschulamt (in German)', url: 'https://www.ai.ch/themen/bildung/eltern-und-schule' },
     },
+    // No `register`: the canton's registration page and its foreigners' ordinance (142.110, art. 7) give 14 days; the
+    // 8 days in this decree (art. 2) concern Swiss citizens, and an older page on work permits repeats them for foreigners.
     residents: {
       text: 'In Appenzell Innerrhoden, one residents’ office, the Einwohnerkontrolle in Appenzell, keeps the register for the whole inner part of the canton, so newcomers there register with it. Only Oberegg’s district administration keeps its own register.',
       source: { label: 'Residence decree, art. 1–2 (in German)', url: 'https://ai.clex.ch/app/de/texts_of_law/142.001' },
@@ -144,7 +150,11 @@ export const cantons: Canton[] = [
     capital: 'Chur',
     offices: {
       portal: { label: 'Canton of Graubünden', url: 'https://www.gr.ch/EN/Seiten/welcome.aspx' },
-      welcome: { label: 'hallo.gr.ch: Welcome to Grisons', url: 'https://hallo.gr.ch/en/Seiten/start.aspx' },
+      // Not hallo.gr.ch: it still says school is compulsory from 7 to 16, without kindergarten (compulsory since August 2025).
+      welcome: {
+        label: 'Fachstelle Integration (in German)',
+        url: 'https://www.gr.ch/DE/themen/Integration/dienstleistungen/infoint/Seiten/default.aspx',
+      },
       migration: {
         label: 'Amt für Migration (in German)',
         url: 'https://www.gr.ch/DE/institutionen/verwaltung/djsg/afm/dienstleistungen/Einreise_Aufenthalt/Seiten/default.aspx',
@@ -207,7 +217,7 @@ export const cantons: Canton[] = [
     },
     notes: [
       {
-        text: 'In Aargau, premium reductions must be applied for every year, online with a code that SVA Aargau posts to people likely to qualify, by 31 December of the year before. People new to the canton need no code: they apply with SVA Aargau’s change request.',
+        text: 'In Aargau, premium reductions must be applied for every year, online with a code that SVA Aargau posts to people likely to qualify or sends on request; applications for 2027 close on 31 December 2026. People new to the canton need no code: they apply with SVA Aargau’s change request.',
         source: { label: 'SVA Aargau (in German)', url: 'https://www.sva-aargau.ch/informationsblattpv' },
       },
     ],
@@ -220,9 +230,10 @@ export const cantons: Canton[] = [
     capital: 'Frauenfeld',
     offices: {
       portal: { label: 'Canton of Thurgau (in German)', url: 'https://www.tg.ch/' },
+      // The page links the welcome guide in 13 languages, English included; the guide itself is a 32 MB PDF.
       welcome: {
-        label: 'Migrationsamt: Welcome guide (PDF)',
-        url: 'https://migrationsamt.tg.ch/public/upload/assets/57551/Willkommen.EN.pdf',
+        label: 'Grüezi im Kanton Thurgau (in German)',
+        url: 'https://migrationsamt.tg.ch/integration/migrationsbevoelkerung.html/9971/l/de',
       },
       migration: { label: 'Migrationsamt (in German)', url: 'https://migrationsamt.tg.ch/einreise-und-aufenthalt.html/11463' },
       roads: {
@@ -238,7 +249,7 @@ export const cantons: Canton[] = [
     },
     notes: [
       {
-        text: 'Thurgau grants premium reductions only on application, every year: in spring, communes send a form to people likely to qualify, due back by 31 December. Only people who lived in Thurgau on 1 January can qualify for that year.',
+        text: 'Thurgau grants premium reductions only on application, every year: in spring, communes send a form to people likely to qualify, due back by 31 December of that year. Apart from short-stay (L) permit holders, only people who lived in Thurgau on 1 January can qualify for that year.',
         source: {
           label: 'Amt für Gesundheit (in German)',
           url: 'https://gesundheit.tg.ch/bevoelkerung/krankenversicherung/praemienverbilligung.html/5578',
@@ -280,7 +291,7 @@ export const cantons: Canton[] = [
     },
     notes: [
       {
-        text: 'Ticino has a minimum wage that depends on the economic sector: in 2026 it is between CHF 20.00 and 20.50 gross an hour, and from January 2027 between CHF 20.50 and 21.00.',
+        text: 'Ticino has a minimum wage that depends on the economic sector: from 1 January 2027, it is between CHF 20.50 and 21.00 gross an hour.',
         source: {
           label: 'USML: Salario minimo (in Italian)',
           url: 'https://www4.ti.ch/dfe/de/usml/salariominimo/salario-minimo-cantonale/',
@@ -329,9 +340,10 @@ export const cantons: Canton[] = [
         url: 'https://www.vd.ch/formation/enseignement-obligatoire-et-pedagogie-specialisee/rejoindre-lecole-obligatoire',
       },
     },
+    // The cantonal welcome portal states the 8 days for newcomers from abroad (ID "with entry visa, if applicable").
     register: {
       days: 8,
-      source: { label: 'Contrôle des habitants (in French)', url: 'https://www.vd.ch/population/controle-des-habitants/changement-dadresse' },
+      source: { label: 'BCI: Welcome to Vaud', url: 'https://www.vaud-welcome.ch/' },
     },
     notes: [
       {
@@ -418,7 +430,7 @@ export const cantons: Canton[] = [
         },
       },
       {
-        text: 'Neuchâtel works out premium subsidies from tax assessments and writes to people who qualify. People who have just moved to the canton or are taxed at source get no letter: they apply at their regional social office (guichet social régional).',
+        text: 'Neuchâtel works out premium subsidies from tax assessments and writes to people who qualify, who must return the reply slip within 30 days. People who have just moved to the canton or are taxed at source get no letter: they apply at their regional social office (guichet social régional).',
         source: {
           label: 'OCAB: subsides LAMal (in French)',
           url: 'https://www.ne.ch/themes/social/assurance-maladie/subsides-assurance-maladie-lamal',
@@ -452,7 +464,7 @@ export const cantons: Canton[] = [
       schools: { label: 'Instruction publique (in French)', url: 'https://www.ge.ch/inscrire-mon-enfant-ecole-primaire' },
     },
     residents: {
-      text: 'In Geneva, everyone who settles in the canton announces their arrival to the cantonal population and migration office (OCPM), not to their commune. Foreign nationals do this by applying for a residence permit there.',
+      text: 'In Geneva, everyone who settles in the canton announces their arrival within 14 days to the cantonal population and migration office (OCPM), not to their commune. Foreign nationals do this by applying for a residence permit there.',
       source: { label: 'OCPM: Announcing my arrival', url: 'https://www.ge.ch/en/announcing-my-arrival-ocpm' },
     },
     notes: [
@@ -502,7 +514,7 @@ export const cantons: Canton[] = [
     },
     notes: [
       {
-        text: 'In 2026, Jura’s minimum wage is CHF 21.40 gross an hour, the rate in force since July 2024. It doesn’t apply in sectors whose extended collective agreement sets its own minimum wage.',
+        text: 'In 2026, Jura’s minimum wage is CHF 21.40 gross an hour, the rate in force since July 2024. It doesn’t apply where an extended or signed collective agreement sets its own minimum wage, and standard contracts allow lower wages in retail, agriculture and domestic work.',
         source: {
           label: 'Salaires minimaux (in French)',
           url: 'https://www.jura.ch/fr/Autorites/Administration/DES/Economie-et-Emploi-SEE/Conditions-de-travail/Conditions-de-travail/Salaires-minimaux.html',
