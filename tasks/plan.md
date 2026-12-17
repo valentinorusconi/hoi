@@ -20,6 +20,14 @@ Hoi 0.1 teaches how things work; 0.2 helps newcomers act on it. The new data doe
 4. Save the newcomer's settings in the progress (optional field, merged per field between devices), and build the handbook page with the checklist, the search and the canton, a card next to the path, the navigation dot and the reminder text.
 5. Four more landmarks for the path, browser tests for the new journeys, documentation and screenshots.
 
+## 0.2 · German, and apps for the App Store and Google Play
+
+Many newcomers speak German, not English, and many people look for an app in the stores rather than a website.
+
+1. **German:** a German version of the guide course (`de-ch`) adapted for Germans and Austrians, with German-language sources and the Swiss terms they don't know, written in four parts in parallel; the checklist, emergency numbers and cantons in German as overlays on the English data (`src/guide/de/`), so deadlines and rules stay shared; the handbook loads the data and the guide course of the interface language, each in its own chunk. Swiss spelling throughout (ss, «»). Then an independent review of language and facts.
+2. **Apps:** Capacitor 8 shells (`ios/`, `android/`) around the production build. Without a server: no accounts, leaderboards, push or service worker; progress mirrored to the app's files and restored before the first render; local notifications for the daily reminder and checklist deadlines; the share sheet for backups and calendar files; reports by email; Android's back button; safe areas, status bars, icons, launch screens and the notification icon generated from the art (`assets/generate.py`).
+3. **Stores:** help and privacy pages on GitHub Pages (`docs/`), listing texts and screenshots in English and German (`deploy/STORES.md`, `e2e/store.spec.ts`), the store declarations (no data collected, no ads, rating for all ages), then a closed test on Google Play and App Store review.
+
 ## Design
 
 The path, lessons and practice keep Parlino's look so that the engine stays shared. Murmi replaces Pino, Swiss landmarks replace the scenes, and a course is shown with a pictogram (the Alps for the guide, a speech bubble for language) rather than a flag.

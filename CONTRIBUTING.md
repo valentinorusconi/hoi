@@ -28,7 +28,7 @@ npm run test:e2e   # builds the app and plays through every course in a browser
 | Path | What lives there |
 | --- | --- |
 | `src/course/<from>-<subject>/` | Course content: units, lessons, exercises, glossary or vocabulary, conversations. See the [course guide](src/course/README.md). |
-| `src/guide/` | Course-independent data for newcomers: the arrival checklist and emergency numbers (`checklist.ts`), the 26 cantons (`cantons-a.ts`, `cantons-b.ts`) and the deadline rules (`plan.ts`). |
+| `src/guide/` | Course-independent data for newcomers: the arrival checklist and emergency numbers (`checklist.ts`), the 26 cantons (`cantons-a.ts`, `cantons-b.ts`) and the deadline rules (`plan.ts`). `src/guide/de/` holds the German texts and sources over the same data. |
 | `src/i18n/` | Interface text in German (`de.ts`), English (`en.ts`) and Italian (`it.ts`). |
 | `src/progress.ts`, `src/study.ts`, `src/lang.ts` | Learning rules: rewards, review scheduling, answer checking per language. |
 | `src/*.tsx`, `src/practice/`, `src/conversation/` | The React interface and its CSS. |
@@ -36,7 +36,9 @@ npm run test:e2e   # builds the app and plays through every course in a browser
 | `server/` | The optional Node server (accounts, leaderboards, reports, reminders). See [server/README.md](server/README.md). |
 | `audio/`, `public/voice/` | Offline speech packs per course. See [audio/README.md](audio/README.md). |
 | `e2e/` | Browser tests with Playwright. |
-| `deploy/` | Docker Compose and Caddy configuration for a small server. |
+| `deploy/` | Docker Compose and Caddy configuration for a small server; `STORES.md` for the store apps. |
+| `src/native.ts`, `ios/`, `android/`, `assets/` | The apps for iPhone, iPad and Android (Capacitor), and the art their icons and launch screens are made from (`python3 assets/generate.py`). |
+| `docs/` | The help and privacy pages of the store apps, published with GitHub Pages. |
 
 ## Courses
 
@@ -51,7 +53,7 @@ When you correct an existing course, never rename lessons or change the order of
 
 ## Checklist and cantons
 
-Every task, emergency number, canton page and canton note in `src/guide/` names an official source, and `npx vitest run src/guide` checks the shape. Count a task's deadline from the day of arrival and only where a rule sets one; otherwise use `before`, `soon` or `ongoing`. Never rename a task's `id`: ticked tasks are saved by it. A canton's `register` is only for a registration deadline shorter than the federal 14 days, and `residents` only where newcomers don't register with their commune. Date anything that changes every year, and recheck canton pages and notes each January.
+Every task, emergency number, canton page and canton note in `src/guide/` names an official source, and `npx vitest run src/guide` checks the shape. Count a task's deadline from the day of arrival and only where a rule sets one; otherwise use `before`, `soon` or `ongoing`. Never rename a task's `id`: ticked tasks are saved by it. A canton's `register` is only for a registration deadline shorter than the federal 14 days, and `residents` only where newcomers don't register with their commune. Date anything that changes every year, and recheck canton pages and notes each January. When you change a text or a source, change its German version in `src/guide/de/` too, and the guide course in both languages (`en-ch`, `de-ch`).
 
 ## Interface languages
 

@@ -17,4 +17,14 @@
 - [x] 3. Units `shopping`, `safety`, `work`, `school` and two conversations; independent fact checks of the units and the checklist.
 - [x] 4. Newcomer settings in the progress with sync; handbook page, path card, navigation dot, reminder text; interface text in English, German and Italian.
 - [x] 5. Four more landmarks (`public/ch-*.webp`).
-- [ ] 6. Browser tests, verification record, screenshots, README and SPEC.
+- [x] 6. Browser tests, verification record, screenshots, README and SPEC.
+
+## 0.2 · German and the store apps
+
+- [x] 1. German guide course `de-ch` in four parts; German checklist, emergency numbers and cantons (`src/guide/de/`); handbook and course per interface language.
+- [x] 2. Independent review of the German course: language and facts.
+- [x] 3. Capacitor apps for iOS and Android: native layer, local notifications, share sheet, back button, safe areas, icons and launch screens.
+- [x] 4. Help and privacy pages, store texts and screenshots in English and German.
+- [x] 5. Browser tests in German, verification on the emulator and simulator, verification record.
+- [ ] 6. Google Play: declarations, listing, closed test with 12 testers for 14 days, then production.
+- [ ] 7. App Store: app record, upload, listing, review.
