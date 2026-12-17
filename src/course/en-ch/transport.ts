@@ -24,6 +24,8 @@ const src = {
     label: 'ch.ch: Exchanging your driving licence',
     url: 'https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/',
   },
+  // FEDRO lists the countries whose licences are exchanged without a control drive.
+  exchange: { label: 'FEDRO: Licence exchange (in German)', url: 'https://blog.astra.admin.ch/umtausch-auslandischer-fuhrerausweise' },
   // The national hiking trail federation; trail categories follow the Swiss standard SN 640 829a.
   trails: { label: 'Swiss Hiking Trails (in German)', url: 'https://www.schweizer-wanderwege.ch/de/wissen/signalisation/wegkategorien' },
   // English, and the only page that spells out every signpost colour, pink winter trails included.
@@ -65,7 +67,7 @@ export const transport: Unit = {
     },
     {
       title: 'Your licence: 12 months',
-      text: 'Once you live here, you can drive on your foreign licence for 12 months; then exchange it at your canton’s road traffic office (Strassenverkehrsamt). You need the original licence and an eye test, and for most licences from outside the EU and EEA a driving test too. A later exchange is still possible, but you may be fined.',
+      text: 'Once you live here, you can drive on your foreign licence for 12 months; then exchange it at your canton’s road traffic office (Strassenverkehrsamt). You need the original licence and an eye test; for licences from most countries outside the EU and EEA, you also take a driving test, the control drive (Kontrollfahrt). A later exchange is still possible, but you may be fined.',
       source: src.licence,
     },
     {
@@ -156,8 +158,8 @@ export const transport: Unit = {
         'It’s now the following April.',
       ], 'What should Daniel do?', 'Exchange his licence for a Swiss one, because his 12 months are almost up',
       ['Nothing: a foreign licence is valid in Switzerland for good', 'Just get an international driving permit'],
-      'Once you live in Switzerland, you can drive on a foreign licence for 12 months; then you exchange it at the cantonal road traffic office (Strassenverkehrsamt). Bring your original licence and take an eye test. EU and EEA licences are exchanged without a driving test; for most other countries you take one.',
-      src.licence),
+      'Once you live in Switzerland, you can drive on a foreign licence for 12 months; then you exchange it at the cantonal road traffic office (Strassenverkehrsamt). As a rule, you first pass a control drive (Kontrollfahrt), but licences from the EU and EFTA, Great Britain and 14 other countries, Canada among them, are exempt.',
+      src.exchange),
       quiz('What is the general speed limit on Swiss motorways?', '120 km/h', ['130 km/h', '100 km/h'],
         'The general limits are 120 km/h on motorways, 100 km/h on expressways, 80 km/h on other roads outside built-up areas and 50 km/h in built-up areas.',
         src.speed),
