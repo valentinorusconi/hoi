@@ -1,0 +1,125 @@
+import { retry, say } from '../author'
+import type { Scenario, Turn } from '../types'
+
+// At the school office: register a daughter for kindergarten, or a son who has just moved here for school.
+
+function lunch(phrase: string, meaning: string): Turn {
+  return {
+    phrase: `${phrase} Lessons stop at noon. Will he come home for lunch, or would you like a place at the day school?`,
+    meaning: `${meaning} Then the secretary asks where your son will have lunch.`,
+    task: 'Say your son will come home for lunch, or ask for a place at the day school.',
+    hint: 'Lessons often stop for a long lunch break. Day schools look after children at lunchtime, usually for a fee.',
+    options: [
+      say('home', 'He’ll come home for lunch.', 'Your son will eat at home.',
+        { phrase: 'Perfect. We’ll send you a letter with his class and his first day. Welcome to the school!', meaning: 'Your son is registered for school.' },
+        'He’ll come home', 'Home', 'At home', 'He’ll eat at home', 'He’ll have lunch at home', 'He’ll eat lunch at home', 'Home for lunch',
+        'He’ll go home for lunch', 'He can come home', 'He’ll come home for lunch every day', 'He comes home for lunch'),
+      retry('Can his teacher keep an eye on him over lunch, for free?', 'You ask the teacher to look after him at lunchtime.',
+        'Lunchtime care is a separate service run by the school or the commune, and parents usually pay for it; the fee often depends on income.'),
+      say('dayschool', 'We both work, so we’d like a place at the day school.', 'You ask for lunchtime care at the day school.',
+        { phrase: 'Of course. Here’s the form – the fee depends on your income. Welcome to the school!', meaning: 'You get the form for the day school; what you pay depends on your income.' },
+        'We’d like a place at the day school', 'A place at the day school', 'The day school', 'Day school', 'At the day school',
+        'We need a place at the day school', 'We both work', 'We need lunchtime care', 'Lunchtime care', 'He’ll need lunchtime care',
+        'Is there a lunch club', 'Lunch club', 'The lunch club', 'Tagesschule'),
+    ],
+  }
+}
+
+export const talk: Scenario = {
+  id: 'school', icon: 'plans', title: 'At the school office', goal: 'Register your child for kindergarten or school', length: 3,
+  turns: {
+    start: {
+      phrase: 'Grüezi! Welcome to the school office. How can I help you?',
+      meaning: 'The secretary at your commune’s school office greets you.',
+      task: 'Say you’d like to register your daughter for kindergarten, or your son for school.',
+      hint: 'Children usually start kindergarten at four. Children who move here during the school year can start school straight away.',
+      options: [
+        say('kindergarten', 'I’d like to register my daughter for kindergarten.', 'You want to enrol your daughter in kindergarten.', 'birthday',
+          'Register my daughter for kindergarten', 'I want to register my daughter for kindergarten', 'I’d like to enrol my daughter in kindergarten',
+          'I want to enrol my daughter in kindergarten', 'Enrol my daughter in kindergarten', 'I’d like to register my daughter',
+          'My daughter for kindergarten', 'Kindergarten', 'For kindergarten', 'Kindergarten registration', 'My daughter', 'For my daughter'),
+        retry('Which school has the best results? We’d like that one.', 'You want to choose the school with the best results.',
+          'Public schools aren’t picked by their results: children go to school where they live, and the school authority assigns the school.'),
+        say('school', 'We’ve just moved here, and I’d like to register my son for school.', 'You want to enrol your son at school.', 'age',
+          'I’d like to register my son for school', 'I want to register my son for school', 'Register my son for school',
+          'I’d like to enrol my son at school', 'Enrol my son at school', 'I’d like to register my son', 'We’ve just moved here',
+          'We just moved here', 'We just moved here and I’d like to register my son', 'My son for school', 'School', 'For school',
+          'School registration', 'My son', 'For my son'),
+      ],
+    },
+    birthday: {
+      phrase: 'Lovely! We’re enrolling children for the new school year in August. When is her fourth birthday?',
+      meaning: 'Kindergarten usually starts once a year, so the secretary asks when your daughter turns four.',
+      task: 'Say her fourth birthday is in June, or in October.',
+      hint: 'In most cantons, children who turn four by 31 July start kindergarten that August.',
+      options: [
+        say('june', 'Her fourth birthday is in June.', 'Your daughter turns four before the end of July.', 'august',
+          'In June', 'June', 'It’s in June', 'Her birthday is in June', 'She turns four in June', 'She’ll be four in June', 'This June',
+          'In June this year'),
+        retry('She’s nearly four – can she start tomorrow?', 'You hope she can start right away.',
+          'Kindergarten usually starts only once a year, in August: in most cantons, children who have turned four by 31 July start after the summer holidays.'),
+        say('october', 'Her fourth birthday is in October.', 'Your daughter turns four after the end of July.', 'nextYear',
+          'In October', 'October', 'It’s in October', 'Her birthday is in October', 'She turns four in October', 'She’ll be four in October',
+          'This October', 'In October this year'),
+      ],
+    },
+    august: {
+      phrase: 'Then she can start kindergarten this August! It’s a few streets from your home. Will you practise the way there with her?',
+      meaning: 'Your daughter starts after the summer holidays, at the kindergarten near where you live.',
+      task: 'Say you’ll practise the route together, or ask about a Pedibus.',
+      hint: 'Walking is the best way to kindergarten. Practise the route together before the first day.',
+      options: [
+        say('practise', 'Yes, we’ll practise the route together over the summer.', 'You’ll walk the way with her until she knows it.',
+          { phrase: 'Wonderful. We’ll send you a letter with all the details. Goodbye!', meaning: 'Your daughter is registered for kindergarten.' },
+          'We’ll practise the route together', 'We’ll practise the route', 'We’ll practice the route together', 'We’ll practise it together',
+          'Yes, we’ll practise it together', 'We’ll walk it together', 'Yes, we’ll walk it together', 'We’ll walk the route together',
+          'Yes', 'Yes, of course', 'Of course', 'Sure', 'Yes, we will', 'Yes, over the summer'),
+        retry('I’ll drive her to the door every day, to be safe.', 'You plan to take her by car.',
+          'Walking is better: lots of cars around schools put other children at risk, and children can’t learn how to behave in traffic from the back seat. Drive only in exceptional cases.'),
+        say('pedibus', 'Is there a Pedibus she could join?', 'You ask about a group of children who walk to kindergarten with adults.',
+          { phrase: 'Yes, parents run one in your neighbourhood. Here’s the contact. Goodbye!', meaning: 'Volunteer parents walk the children to kindergarten together.' },
+          'Is there a Pedibus', 'Is there a Pedibus here', 'Is there a Pedibus nearby', 'Pedibus', 'A Pedibus', 'The Pedibus',
+          'Can she join a Pedibus', 'Could she join a Pedibus', 'Can she join the Pedibus', 'Is there a walking bus', 'What about a Pedibus'),
+      ],
+    },
+    nextYear: {
+      phrase: 'Then she’ll start kindergarten in August next year. Until then, would a playgroup suit her?',
+      meaning: 'Children who turn four after 31 July start a year later. A playgroup is an optional start before that.',
+      task: 'Say a playgroup would be great, or ask about full-day care.',
+      hint: 'Playgroups are for children from about three. Daycare centres look after children all day, and their waiting lists can be long.',
+      options: [
+        say('playgroup', 'Yes, a playgroup would be great – she can start learning German there.', 'You like the idea of a playgroup.',
+          { phrase: 'Good idea! Here’s a list of playgroups in the commune. Goodbye!', meaning: 'You get a list of local playgroups.' },
+          'A playgroup would be great', 'Yes, a playgroup would be great', 'Yes, a playgroup', 'A playgroup', 'Playgroup',
+          'Yes, that would be great', 'That would be great', 'Yes', 'Sure', 'Yes, she’d love that', 'A Spielgruppe', 'Spielgruppe',
+          'Yes, a Spielgruppe'),
+        say('daycare', 'We both work full-time. Is there a daycare centre nearby?', 'You ask about full-day care.',
+          { phrase: 'There are two nearby. Put her name down soon – the waiting lists are long. Goodbye!', meaning: 'Daycare centres often have waiting lists, so sign up early.' },
+          'Is there a daycare centre nearby', 'Is there a daycare centre', 'Is there a daycare center', 'Is there a daycare center nearby',
+          'Daycare', 'A daycare centre', 'A daycare center', 'We need full-day care', 'Full-day care', 'We both work full-time',
+          'Is there a Kita', 'Is there a Kita nearby', 'We need a daycare centre', 'Do you have a daycare centre'),
+        retry('No thanks – she’ll stay at home and start school at six, like back home.', 'You plan to skip kindergarten.',
+          'Kindergarten is part of compulsory school in every canton, and in most both years are compulsory, so she’ll start next August, at four.'),
+      ],
+    },
+    age: {
+      phrase: 'Welcome to the commune! How old is your son, and does he speak German yet?',
+      meaning: 'The secretary asks how old your son is and how much German he speaks.',
+      task: 'Say he’s eight and just starting to learn German, or that he speaks German well.',
+      hint: 'Children who don’t speak the local language yet still start school straight away, with extra language lessons.',
+      options: [
+        say('learning', 'He’s eight and is just starting to learn German.', 'Your son is eight and new to German.', 'support',
+          'He’s eight and learning German', 'He’s eight and is learning German', 'He’s just starting to learn German', 'He’s learning German',
+          'Not yet', 'No, not yet', 'He doesn’t speak German yet', 'He’s eight, not yet', 'A little', 'Only a little',
+          'He speaks a little German', 'He’s eight and speaks a little German', 'Eight, and he’s learning German'),
+        retry('He doesn’t speak German, so he’ll stay at home until he learns it.', 'You want to keep him at home for now.',
+          'School is compulsory for newcomers too. Children who are still learning the language start school straight away and get lessons in German as a second language (DaZ).'),
+        say('fluent', 'He’s eight and speaks German well.', 'Your son is eight and speaks German.', 'regular',
+          'He speaks German well', 'Yes, he speaks German well', 'Yes', 'Yes, he does', 'He speaks German', 'He’s eight and speaks German',
+          'Yes, fluently', 'Fluently', 'He’s fluent', 'Yes, he’s fluent', 'He’s eight and fluent', 'Eight, and he speaks German well'),
+      ],
+    },
+    support: lunch('No problem: he’ll join a class and get extra lessons in German as a second language.', 'Your son will get help with German at school.'),
+    regular: lunch('Great, then he’ll join a regular class straight away.', 'Your son joins a class right away.'),
+  },
+}

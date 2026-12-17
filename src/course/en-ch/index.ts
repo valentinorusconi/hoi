@@ -2,6 +2,7 @@ import type { Course } from '../types'
 import { meta } from './meta'
 import { talks as settlingTalks, units as settling } from './settling'
 import { talks as everydayTalks, units as everyday } from './everyday'
+import { talks as practicalTalks, units as practical } from './practical'
 
 export const course: Course = {
   id: 'en-ch',
@@ -20,6 +21,6 @@ export const course: Course = {
     ['Zopf', 'Braided butter bread, a Sunday breakfast classic', 'bread'],
     ['Kafi', 'Coffee, in Swiss German', 'coffee'],
   ],
-  units: [...settling, ...everyday],
-  talks: [...settlingTalks, ...everydayTalks],
+  units: [...settling, ...everyday, ...practical],
+  talks: [...settlingTalks, ...everydayTalks, ...practicalTalks],
 }

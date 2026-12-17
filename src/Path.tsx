@@ -13,8 +13,9 @@ import './path.css'
 const stops = [0, -12, -18, -10, 5, 16, 12]
 const colors = ['#f36604', '#00826d', '#1479b3', '#c63846', '#346bbf']
 /** Swiss landmarks along the path, one per unit. The first one is tall. */
+// One landmark per unit; the guide course has twelve units.
 const scenes = ['ch-matterhorn', 'ch-chapel-bridge', 'ch-zytglogge', 'ch-viaduct', 'ch-jet-deau', 'ch-alp',
-  'ch-rhine-falls', 'ch-lavaux']
+  'ch-rhine-falls', 'ch-lavaux', 'ch-lugano', 'ch-basel-ferry', 'ch-chillon', 'ch-aletsch']
 const poses = ['mascot', 'read', 'listen']
 const glyphs = { headphones: Headphones, talk: MessagesSquare, trophy: Trophy, book: BookOpen, practice: Dumbbell }
 
@@ -42,7 +43,6 @@ function Section({ unit, index, next }: { unit: Unit; index: number; next?: stri
   const available = unit.lessons.slice(0, 3).every(l => c.done.includes(l.id))
   const color = colors[index % colors.length]
   const phrase = course.sayings[index % course.sayings.length]
-  const art = scenes
   return <section className={`path-unit ${color === colors[0] ? 'sunny' : ''}`} id={`unit-${index}`} aria-label={t.path.region(index + 1, unit.title)}
     style={{ '--unit': color } as CSSProperties}>
     <div className="banner-holder">
@@ -65,7 +65,7 @@ function Section({ unit, index, next }: { unit: Unit; index: number; next?: stri
         <strong lang={course.to}>{phrase}</strong>
         <img src={`/${poses[index % poses.length]}.webp`} alt="" loading={index > 0 ? 'lazy' : 'eager'}/>
       </button>}
-      <img className={'landmark ' + (index % art.length === 0 ? 'tall' : '')} src={`/${art[index % art.length]}.webp`} alt=""
+      <img className={'landmark ' + (index % scenes.length === 0 ? 'tall' : '')} src={`/${scenes[index % scenes.length]}.webp`} alt=""
         loading={index > 0 ? 'lazy' : 'eager'}/>
       {items.map((lesson, i) => {
         const pos = { left: `${50 + stops[i]}%` }
