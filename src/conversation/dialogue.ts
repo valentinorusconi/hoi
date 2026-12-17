@@ -23,7 +23,8 @@ function normalize(text: string, lang: Language) {
   // A reply that is itself a courtesy phrase ("¡Muchas gracias!") is compared whole,
   // so half of it ("Muchas") doesn't count as a thank-you.
   if ([...before, ...after].some(phrase => sameWords(fold(phrase, lang), words))) return words
-  for (const phrase of before.map(p => fold(p, lang))) {
+  // Longest first here too: "grüezi mitenand" before "grüezi", which would leave "mitenand" behind.
+  for (const phrase of before.map(p => fold(p, lang)).sort((a, b) => b.length - a.length)) {
     if (words.length > phrase.length && sameWords(phrase, words.slice(0, phrase.length))) words = words.slice(phrase.length)
   }
   // Longest first: "muchas gracias" before "gracias".

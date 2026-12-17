@@ -38,6 +38,7 @@ it('accepts German replies typed without umlauts, but not a word that lost its e
   const start = begin(order, 'de')
   expect(answer(start, 'Ich moechte einen Tee, danke schoen').history).toHaveLength(1)
   expect(answer(start, 'Hallo, ich mochte einen Tee, danke schon!').history).toHaveLength(1)
+  expect(answer(start, 'Grüezi mitenand, ich möchte einen Tee').history).toHaveLength(1)
   expect(answer(start, 'Die blaue Jacke').mistake?.reason).toBe('This is a café.')
   expect(answer(start, 'Die blau Jacke, bitte').mistake).toEqual({ id: undefined, reason: '', submitted: 'Die blau Jacke, bitte' })
 })
