@@ -3,7 +3,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { tasks } from '../src/guide/checklist'
 import { usual } from '../src/guide/plan'
 import { dateKey, type Progress } from '../src/progress'
-import { loadCourse, seed, select, solve, t } from './helpers'
+import { loadCourse, option, seed, select, solve, t } from './helpers'
 
 // Refreshes the README and verification screenshots from the production build:
 // SCREENSHOTS=1 npx playwright test screenshots
@@ -47,7 +47,7 @@ test('screenshots for the README', async ({ browser }) => {
   const lesson = await shot('dark', 390, 844, 'en-ch', async page => {
     const [first] = guide.units[0].lessons[0].exercises
     await next(page, `${m.path.state.start}: ${guide.units[0].lessons[0].title}`)
-    await page.locator('.choices').getByText(first.distractors![0], { exact: true }).click()
+    await option(page, first.distractors![0]).click()
     await next(page, m.exercise.check)
     await expect(page.getByRole('main').getByRole('status')).toContainText(first.meaning)
   })

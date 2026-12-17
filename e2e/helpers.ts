@@ -6,6 +6,12 @@ import { fresh, type Progress } from '../src/progress'
 
 export const click = (p: Page, name: string | RegExp) => p.getByRole('button', { name, exact: typeof name === 'string' }).click()
 export const select = (p: Page, text: string) => p.getByText(text, { exact: true }).click()
+/**
+ * An answer option by its own text. Each option starts with its key (1, 2, 3), which would otherwise run into
+ * the text: "1" and "4 weeks" read as "14 weeks", the text of another option.
+ */
+export const option = (p: Page, text: string) =>
+  p.locator('.choices button > span').filter({ hasText: new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) })
 
 /** Every course directory, loaded without Vite. */
 export const courseIds = readdirSync('src/course').filter(id => /^[a-z]{2}-[a-z]{2,8}$/.test(id) && existsSync(`src/course/${id}/index.ts`)).sort()
@@ -48,7 +54,7 @@ export async function solve(page: Page, exercise: Exercise, m: Messages) {
       await page.keyboard.press('Enter')
       break
     default:
-      await page.locator('.choices').getByText(kind === 'choice' ? meaning : exercise.answer!, { exact: true }).click()
+      await option(page, kind === 'choice' ? meaning : exercise.answer!).click()
       await button(m.exercise.check).click()
   }
   await expect(page.getByRole('main').getByRole('status')).toContainText(m.exercise.right)
