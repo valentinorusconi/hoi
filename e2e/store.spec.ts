@@ -9,12 +9,16 @@ import { loadCourse, option, seed, solve, t } from './helpers'
 // They go to store/screenshots/ (not in git); see deploy/STORES.md.
 test.skip(!process.env.STORE, 'Set STORE=1 to make the store screenshots.')
 
-const devices = {
-  // App Store: 6.9" iPhone and 13" iPad; Google Play: a phone at 9:16 (at most 2:1 is allowed).
-  iphone: { width: 440, height: 956, scale: 3 },
+const all = {
+  // App Store: the 6.3" iPhone (1206 × 2622, App Store Connect's "medium display", scaled down for smaller
+  // phones) and the 13" iPad; Google Play: a phone at 9:16 (at most 2:1 is allowed).
+  iphone: { width: 402, height: 874, scale: 3 },
   ipad: { width: 1032, height: 1376, scale: 2 },
   android: { width: 360, height: 640, scale: 3 },
 } as const
+// DEVICES=iphone,ipad makes only those.
+const only = process.env.DEVICES?.split(',')
+const devices = (Object.keys(all) as (keyof typeof all)[]).filter(name => !only || only.includes(name))
 
 const languages = [['en', 'en-ch'], ['de', 'de-ch']] as const
 
@@ -27,8 +31,8 @@ const learner = (course: string) => (p: Progress): Progress => ({
   },
 })
 
-async function open(browser: Browser, device: keyof typeof devices, course: string, hash = '') {
-  const { width, height, scale } = devices[device]
+async function open(browser: Browser, device: keyof typeof all, course: string, hash = '') {
+  const { width, height, scale } = all[device]
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, locale: course.startsWith('de') ? 'de-CH' : 'en-GB' })
   await seed(page, course, learner(course))
   await page.goto(`/${hash}`)
@@ -48,7 +52,7 @@ for (const [language, course] of languages) {
     test.setTimeout(600_000)
     const m = t(course)
     const guide = await loadCourse(course)
-    for (const device of Object.keys(devices) as (keyof typeof devices)[]) {
+    for (const device of devices) {
       const dir = `store/screenshots/${device}/${language}`
       mkdirSync(dir, { recursive: true })
 

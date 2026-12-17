@@ -15,7 +15,7 @@ The store apps wrap the production build with [Capacitor](https://capacitorjs.co
 ```sh
 npm ci && npm run build && npx cap sync   # web build into both projects
 python3 assets/generate.py                # icons, splash screens, notification icon (after changing assets/)
-STORE=1 npx playwright test store         # screenshots into store/screenshots/
+STORE=1 npx playwright test store         # screenshots into store/screenshots/ (DEVICES=iphone,ipad for only those)
 ```
 
 - **Version:** keep `version` in `package.json`, `versionName` in `android/app/build.gradle` and `MARKETING_VERSION` in the Xcode project equal; raise `versionCode` (Android) and `CURRENT_PROJECT_VERSION` (iOS) for every upload.
@@ -24,7 +24,7 @@ STORE=1 npx playwright test store         # screenshots into store/screenshots/
 
 ## Listing
 
-Category: Education (iOS secondary: Reference). Age rating 4+ / Everyone. Free, no ads, no in-app purchases. Data collection: none (App Store "Data Not Collected"; Google Play data safety: no data collected or shared).
+Category: Education (iOS secondary: Reference). Age rating: App Store 13+, Google Play PEGI 3 / USK 0 / ESRB Everyone (details below). Free, no ads, no in-app purchases. Data collection: none (App Store "Data Not Collected"; Google Play data safety: no data collected or shared).
 
 ### English
 
@@ -90,6 +90,8 @@ The app needs no login. It has no server: all content is inside the app and work
 ## App Store
 
 - **App record:** name above, primary language English (U.K.) with German, bundle ID `io.github.valentinorusconi.hoi`, SKU `hoi-ios`.
-- **App privacy:** Data Not Collected. **Age rating:** 4+. **Category:** Education, secondary Reference. **Price:** free.
-- **Screenshots:** iPhone 6.9" (1320 × 2868) and iPad 13" (2064 × 2752) from `store/screenshots/`.
+- **App privacy:** Data Not Collected. **Age rating:** 13+ (alcohol references and contests, both infrequent; 12+ in Brazil and Vietnam; App Store Connect lists Afghanistan and Morocco as not available with this rating). **Category:** Education, secondary Reference. **Price:** free, base country USA.
+- **Availability:** 174 countries and regions, new ones automatically; China mainland excluded (it would need a security assessment and an AIGC filing). Released automatically after approval.
+- **IDs:** Apple ID `6848755920`, team `L52U6YUS4D`. **TestFlight:** internal group «Hoi · Valentino» with automatic distribution, so every uploaded build reaches the testers in it.
+- **Screenshots:** iPhone with Dynamic Island, medium display (1206 × 2622; App Store Connect scales it down for smaller iPhones) and iPad 13" (2064 × 2752) from `store/screenshots/`: `STORE=1 DEVICES=iphone,ipad npx playwright test store`.
 - **Review:** the review notes above, and a contact name, email and phone number.
