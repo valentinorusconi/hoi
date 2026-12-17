@@ -5,7 +5,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 const names: Record<Language, string> = { de: 'Deutsch', en: 'Englisch', es: 'Spanisch', it: 'Italienisch' }
 
 export const de = {
-  locale: 'de-DE',
+  locale: 'de-CH',
   names,
   course: {
     audience: 'für Deutschsprachige',
@@ -18,7 +18,7 @@ export const de = {
     switched: (c: CourseMeta) => `Neuer Kurs: ${c.title}`,
   },
   common: {
-    close: 'Schließen', listen: 'Anhören', listenTo: (text: string) => `Anhören: ${text}`, slow: 'Langsam anhören',
+    close: 'Schliessen', listen: 'Anhören', listenTo: (text: string) => `Anhören: ${text}`, slow: 'Langsam anhören',
     progress: 'Fortschritt', next: 'Weiter', back: 'Zurück', cancel: 'Abbrechen', save: 'Speichern', send: 'Senden',
     gems: (n: number) => plural(n, 'Edelstein', 'Edelsteine'), hearts: (n: number) => plural(n, 'Herz', 'Herzen'),
     days: (n: number) => plural(n, 'Tag', 'Tage'), streakDays: (n: number) => `${plural(n, 'Tag', 'Tage')} Streak`,
@@ -28,21 +28,21 @@ export const de = {
   nav: {
     menu: 'Hauptmenü', home: 'Hoi – Lernen', learn: 'Lernen', practice: 'Üben', leagues: 'Ranglisten',
     quests: 'Missionen', shop: 'Shop', profile: 'Profil', more: 'Mehr', settings: 'Einstellungen',
-    reward: 'Belohnung verfügbar', progress: 'Dein Fortschritt', about: 'Über Hoi', courses: 'Kurs',
+    reward: 'Belohnung verfügbar', progress: 'Dein Fortschritt', about: 'Über Hoi', courses: 'Kurs', handbook: 'Ratgeber', deadline: 'Eine Frist ist fällig',
   },
   quests: {
     title: 'Tagesmissionen', all: 'Alle ansehen', claim: 'Abholen', claimed: 'Abgeholt',
     reward: (n: number) => `Belohnung: ${n} Edelsteine`, already: 'Du hast deine Belohnung schon abgeholt.',
-    label: { xp: (n: number) => `Sammle ${n} XP`, lessons: (n: number) => `Schließe ${n} Lektionen ab`,
+    label: { xp: (n: number) => `Sammle ${n} XP`, lessons: (n: number) => `Schliesse ${n} Lektionen ab`,
       perfect: (n: number) => `Schaffe ${n} perfekte Lektion` },
     page: 'Missionen', goal: 'Dein Tagesziel', change: 'Ändern',
     badge: (month: string) => `${month}-Abzeichen`, badgeDone: 'Geschafft! Dein Abzeichen ist jetzt im Profil.',
-    badgeTodo: (month: string) => `Schließe im ${month} 20 Tagesmissionen ab.`,
+    badgeTodo: (month: string) => `Schliesse im ${month} 20 Tagesmissionen ab.`,
   },
   league: {
     names: ['Bronze', 'Silber', 'Gold', 'Smaragd', 'Diamant'],
     name: (league: string) => `${league}-Liga`, view: 'Liga ansehen',
-    join: 'Schließe eine Lektion ab, um in der Liga mitzumachen.',
+    join: 'Schliesse eine Lektion ab, um in der Liga mitzumachen.',
     reached: (xp: number) => `Klasse! Du hast diese Woche ${xp} XP erreicht.`,
     toGo: (xp: number, left: number, top: boolean) => `${xp} XP diese Woche. Noch ${left} XP bis zum ${top ? 'Wochenziel' : 'Aufstieg'}!`,
     page: 'Ranglisten', week: 'Montag bis Sonntag', thisWeek: (xp: number) => `${xp} XP diese Woche`,
@@ -63,10 +63,10 @@ export const de = {
     setGoal: 'Lernziel festlegen', yourCourse: 'Dein Kurs', courses: 'Weitere Kurse',
     words: 'Wörter und Sätze', terms: 'Schweizer Begriffe', toPath: 'Zum Lernpfad',
     review: 'Festige dein Wissen oder versuche die Goldstufe. Dafür brauchst du eine fehlerfreie Runde ohne Tipps.',
-    repeat: 'Wiederholen', gold: 'Goldstufe', locked: 'Schließe zuerst die vorherigen Lektionen ab, um diese Lektion freizuschalten.',
+    repeat: 'Wiederholen', gold: 'Goldstufe', locked: 'Schliesse zuerst die vorherigen Lektionen ab, um diese Lektion freizuschalten.',
     current: 'Zur aktuellen Einheit', test: 'Einstufungstest · 80 % nötig',
     chestDone: 'Du hast die 25 Edelsteine schon eingesammelt.', chestReady: 'Gut gemacht! Deine Belohnung wartet auf dich.',
-    chestTodo: 'Schließe die ersten drei Lektionen dieser Einheit ab und hol dir 25 Edelsteine.',
+    chestTodo: 'Schliesse die ersten drei Lektionen dieser Einheit ab und hol dir 25 Edelsteine.',
     open: 'Öffnen', collect: 'Einsammeln', ok: 'Alles klar',
   },
   lesson: {
@@ -91,7 +91,7 @@ export const de = {
       choice: () => 'Wähle die richtige Übersetzung', bank: (to: Language) => `Schreibe auf ${names[to]}`,
       type: (to: Language) => `Schreibe auf ${names[to]}`, gap: () => 'Fülle die Lücke aus',
       match: () => 'Finde die passenden Paare', speak: () => 'Sprich den Satz nach', listen: () => 'Was hörst du?',
-      image: (to: Language) => `Wie heißt das auf ${names[to]}?`, story: () => 'Lies die Geschichte',
+      image: (to: Language) => `Wie heisst das auf ${names[to]}?`, story: () => 'Lies die Geschichte',
       dialogue: () => 'Ergänze das Gespräch', copy: () => 'Tippe den Satz ab',
     },
     guide: {
@@ -138,7 +138,7 @@ export const de = {
   },
   goal: {
     title: 'Wie viel möchtest du üben?', text: 'Lege dein tägliches Lernziel fest. Mit einer neuen Lektion erhältst du mindestens 15 XP.',
-    levels: ['Entspannt', 'Regelmäßig', 'Ehrgeizig', 'Intensiv'], save: 'Ziel speichern', saved: 'Tagesziel gespeichert',
+    levels: ['Entspannt', 'Regelmässig', 'Ehrgeizig', 'Intensiv'], save: 'Ziel speichern', saved: 'Tagesziel gespeichert',
   },
   more: { title: 'Mehr', course: 'Kurs und Einstufungstest', leagues: 'Ranglisten & Freunde', goal: 'Tagesziel' },
   about: {
@@ -224,7 +224,7 @@ export const de = {
   update: { text: 'Eine neue Version von Hoi ist da.', reload: 'Neu laden' },
   reminder: {
     toast: 'Zeit für eine kurze Lektion! Murmi wartet auf dich.',
-    title: 'Hoi! Zeit für eine kurze Lektion.', body: 'Murmi wartet auf deine nächste Lektion.',
+    title: 'Hoi! Zeit für eine kurze Lektion.', checklist: 'Hoi! Eine Frist aus deiner Checkliste', body: 'Murmi wartet auf deine nächste Lektion.',
   },
   welcome: {
     title: 'Willkommen bei Hoi!', intro: 'Ich bin Murmi. Lass uns herausfinden, wie du am besten lernst.',
@@ -240,7 +240,7 @@ export const de = {
   },
   practice: {
     title: 'Üben', back: 'Übersicht', words: 'Wortschatz', glossary: 'Begriffe', glossaryHint: 'Schweizer Begriffe und Karteikarten', refill: 'Hol dir ein Herz', round: 'Deine Übungsrunde',
-    fresh: (c: CourseMeta) => c.kind === 'guide' ? 'Beantworte deine ersten Fragen zur Schweiz.' : `Begrüße Murmi und verabschiede dich auf ${names[c.to]}.`,
+    fresh: (c: CourseMeta) => c.kind === 'guide' ? 'Beantworte deine ersten Fragen zur Schweiz.' : `Begrüsse Murmi und verabschiede dich auf ${names[c.to]}.`,
     refresh: (n: number) => `Frische dein Wissen mit ${n} Aufgaben auf.`,
     due: (n: number) => n === 1 ? 'Eine Aufgabe ist wieder dran.' : `${n} Aufgaben sind wieder dran.`,
     extra: (n: number) => n === 1 ? ' Dazu kommt eine weitere Übung.' : ` Dazu kommen ${n} weitere Übungen.`,
@@ -267,8 +267,8 @@ export const de = {
     noneStarred: 'Tippe neben einem Wort auf den Stern, um es hier zu speichern.', showAll: 'Alle Wörter anzeigen',
     done: 'Geschafft!', score: (known: number, total: number, missed: number) => `Gleich gewusst: ${known} von ${total}. Wiederholt: ${missed}.`,
     toList: 'Zur Wortliste', cardsTitle: 'Karteikarten', progress: (n: number, of: number) => `${n} von ${of} geschafft`,
-    cardsDone: 'Karten geschafft', askDialect: 'Wie sagt man das auf Schweizerdeutsch?', ask: (c: CourseMeta) => c.kind === 'guide' ? 'Wie heißt der Begriff in der Schweiz?' : `Wie heißt das auf ${names[c.to]}?`,
-    askAgain: (c: CourseMeta) => c.kind === 'guide' ? 'Noch mal: Wie heißt der Begriff?' : `Noch mal: Wie heißt das auf ${names[c.to]}?`,
+    cardsDone: 'Karten geschafft', askDialect: 'Wie sagt man das auf Schweizerdeutsch?', ask: (c: CourseMeta) => c.kind === 'guide' ? 'Wie heisst der Begriff in der Schweiz?' : `Wie heisst das auf ${names[c.to]}?`,
+    askAgain: (c: CourseMeta) => c.kind === 'guide' ? 'Noch mal: Wie heisst der Begriff?' : `Noch mal: Wie heisst das auf ${names[c.to]}?`,
     right: 'Richtig!', accent: 'Richtig! Achte noch auf die Schreibweise.',
     wrong: (typed: string) => `Du hast „${typed}“ geschrieben. Die Karte kommt noch mal dran.`,
     knewIt: 'Hattest du die richtige Antwort im Kopf?', answer: (c: CourseMeta) => c.kind === 'guide' ? 'Deine Antwort' : `Deine Antwort auf ${names[c.to]}`,
@@ -285,5 +285,44 @@ export const de = {
     score: (n: number, of: number) => `${n} von ${of}`, scoreText: ' Antworten waren auf Anhieb richtig.',
     repeat: 'Deine Sätze zum Nachsprechen', corrected: 'Korrigiert', firstTry: 'Auf Anhieb richtig', finish: 'Fertig',
     loading: 'Dialoge werden geladen …',
+  },
+  handbook: {
+    title: 'Ratgeber',
+    tabs: { checklist: 'Checkliste', topics: 'Nachschlagen', canton: 'Mein Kanton' },
+    setup: {
+      title: 'Deine Ankunfts-Checkliste',
+      text: 'Erzähl Murmi kurz von deinem Umzug. Die Fristen zählen ab dem Tag, an dem du angekommen oder eingezogen bist. Alles bleibt auf diesem Gerät, ausser du synchronisierst mit einem Konto.',
+      arrival: 'Tag der Ankunft (oder des Einzugs)', canton: 'Kanton', choose: 'Wähle deinen Kanton',
+      origin: 'Staatsangehörigkeit', eu: 'EU- oder EFTA-Staat', other: 'Anderer Staat',
+      work: 'Arbeit', employed: 'Angestellt', self: 'Selbstständig', none: 'Nicht erwerbstätig', workNote: 'Nicht erwerbstätig bist du auch, wenn du studierst, dich um die Familie kümmerst oder pensioniert bist.',
+      car: 'Ich fahre hier Auto', children: 'Ich habe Kinder', dog: 'Ich habe einen Hund', save: 'Meine Checkliste zeigen',
+    },
+    progress: (n: number, of: number) => `${n} von ${of} erledigt`, edit: 'Angaben ändern',
+    calendar: 'Fristen in meinen Kalender', calendarFile: 'hoi-checkliste.ics',
+    groups: {
+      overdue: 'Überfällig', soon: 'Fällig in den nächsten 7 Tagen', later: 'Später fällig', before: 'Vor der Ankunft',
+      open: 'So bald wie möglich', ongoing: 'Wenn es dich betrifft', done: 'Erledigt',
+    },
+    by: (date: string) => `Bis ${date}`,
+    due: { before: 'Vor der Ankunft', soon: 'So bald wie möglich', ongoing: 'Wenn es dich betrifft' },
+    mark: (title: string) => `Als erledigt markieren: ${title}`, unmark: (title: string) => `Als offen markieren: ${title}`,
+    learn: 'Mehr dazu lernen',
+    localRule: (canton: string, days: number) => `${canton}: innert ${days} Tagen nach dem Einzug`,
+    search: 'Ratgeber durchsuchen', searchLabel: 'Notrufnummern, Erklärungen, Schweizer Begriffe und Antworten durchsuchen',
+    emergency: 'Notrufnummern', none: 'Nichts gefunden. Versuche ein anderes Wort.',
+    tips: 'Erklärt', terms: 'Schweizer Begriffe', facts: (n: number) => `Fragen und Antworten (${n})`,
+    true: 'Stimmt', false: 'Stimmt nicht',
+    canton: {
+      pick: 'Wähle deinen Kanton, um seine Ämter zu sehen.', capital: (city: string) => `Hauptort: ${city}`,
+      languages: { de: 'Deutsch', fr: 'Französisch', it: 'Italienisch', rm: 'Rätoromanisch' },
+      offices: {
+        portal: 'Website des Kantons', welcome: 'Neu im Kanton', migration: 'Migrationsamt', roads: 'Strassenverkehrsamt',
+        tax: 'Steuerverwaltung', premiums: 'Prämienverbilligung', schools: 'Schule',
+      },
+      differences: 'Was hier anders ist',
+      register: (days: number) => `Melde dich innert ${days} Tagen nach dem Einzug bei deiner Gemeinde an.`,
+      commune: 'Anmelden musst du dich bei deiner Gemeinde, nicht beim Kanton. Du findest sie auf der Website deines Kantons.',
+    },
+    rail: { title: 'Deine Checkliste', setup: 'Gerade angekommen? Hol dir deine Checkliste mit Fristen.', start: 'Einrichten', all: 'Alle ansehen' },
   },
 }

@@ -39,7 +39,7 @@ export const messages = {
     it: 'Invia i dati in formato JSON.',
   },
   tooLarge: {
-    de: 'Die gesendeten Daten sind zu groß.',
+    de: 'Die gesendeten Daten sind zu gross.',
     en: 'The data you sent is too large.',
     it: 'I dati inviati sono troppo grandi.',
   },
@@ -172,7 +172,7 @@ export const messages = {
     it: 'Scegli un motivo per la segnalazione.',
   },
   reportComment: {
-    de: 'Der Kommentar darf höchstens 1000 Zeichen lang sein und außer Zeilenumbrüchen keine Steuerzeichen enthalten.',
+    de: 'Der Kommentar darf höchstens 1000 Zeichen lang sein und ausser Zeilenumbrüchen keine Steuerzeichen enthalten.',
     en: 'The comment can be at most 1000 characters long and cannot contain control characters other than line breaks.',
     it: 'Il commento può avere al massimo 1000 caratteri e non può contenere caratteri di controllo diversi dagli a capo.',
   },

@@ -2,12 +2,13 @@ import { useState, type ReactNode } from 'react'
 import { Check, ChevronRight, Settings2, Snowflake } from 'lucide-react'
 import { Art, courseArt } from './Art'
 import { daily, claimQuest, dateKey, monthlyQuests, promoteAt, quests, weekly, type Progress } from './progress'
+import { ChecklistCard, pressing } from './Handbook'
 import { Meter, type Page, useApp, Voice } from './ui'
 import { chime } from './study'
 import './shell.css'
 
 export const links = [
-  ['lernen', 'home', 'learn'], ['ueben', 'practice', 'practice'], ['ranglisten', 'cup', 'leagues'],
+  ['lernen', 'home', 'learn'], ['ratgeber', 'clipboard', 'handbook'], ['ueben', 'practice', 'practice'], ['ranglisten', 'cup', 'leagues'],
   ['missionen', 'target', 'quests'], ['shop', 'shop', 'shop'], ['profil', 'profile', 'profile'],
 ] as const
 
@@ -15,14 +16,15 @@ function Nav({ page }: { page: Page }) {
   const { go, open, p, t } = useApp()
   const d = daily(p)
   const reward = quests.some(q => !d.claimed.includes(q.id) && d[q.id] >= q.target)
+  const deadline = !!pressing(p.newcomer)
   return <nav className="sidebar" aria-label={t.nav.menu}>
     <button className="logo" aria-label={t.nav.home} onClick={() => go('lernen')}>
       <img src="/logo.webp" alt=""/>hoi
     </button>
     {links.map(([id, icon, key]) => {
-      const dot = id === 'missionen' && reward
+      const dot = id === 'missionen' ? reward : id === 'ratgeber' && deadline
       // The button's own label hides anything inside it from screen readers, so name the dot here.
-      return <button key={id} aria-label={dot ? `${t.nav[key]}, ${t.nav.reward}` : t.nav[key]}
+      return <button key={id} aria-label={dot ? `${t.nav[key]}, ${id === 'ratgeber' ? t.nav.deadline : t.nav.reward}` : t.nav[key]}
         className={`nav-item nav-${id}`} title={t.nav[key]} aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>
         <Art name={icon} size={34}/><span>{t.nav[key]}</span>
         {dot && <i className="reward-dot"/>}
@@ -159,6 +161,7 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
       <aside className="rail" aria-label={t.nav.progress}>
         <Stats/>
         <div className="rail-panels">
+          {page !== 'ratgeber' && <ChecklistCard/>}
           {page !== 'missionen' && <Quests short/>}
           {page !== 'ranglisten' && <LeagueCard/>}
           {page !== 'missionen' && <WordCard/>}

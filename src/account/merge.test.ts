@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { chest, claimQuest, complete, courseOf, daily, fresh, inCourse, loseHeart, parseProgress } from '../progress'
+import { chest, claimQuest, complete, courseOf, daily, fresh, inCourse, loseHeart, parseProgress, type Progress } from '../progress'
 import { mergeProgress } from './merge'
 
 const noon = new Date(2026, 2, 28, 12).getTime()
@@ -67,4 +67,17 @@ it('never charges gems for overlapping lessons unlocked by a placement assessmen
   const mine = complete(base, { ...lesson('test'), mode: 'placement', skip: ['a', 'b'] }, noon)
   const theirs = complete(base, lesson('a'), noon)
   expect(mergeProgress(base, mine, theirs).gems).toBe(theirs.gems)
+})
+
+it('merges the arrival checklist: the edited settings win and done tasks from both devices count', () => {
+  const situation = { origin: 'eu' as const, work: 'employed' as const, car: false, children: false, dog: false }
+  const base: Progress = { ...fresh(), newcomer: { arrival: '2026-09-01', canton: 'ZH', situation, done: ['register'] } }
+  const local: Progress = { ...base, newcomer: { ...base.newcomer!, canton: 'BE', done: ['register', 'insurance'] } }
+  const remote: Progress = { ...base, newcomer: { ...base.newcomer!, situation: { ...situation, car: true }, done: ['bank'] } }
+  expect(mergeProgress(base, local, remote).newcomer).toEqual({
+    arrival: '2026-09-01', canton: 'BE', situation: { ...situation, car: true }, done: ['bank', 'insurance'],
+  })
+  // A checklist set up on one device only is kept; nobody's checklist stays absent.
+  expect(mergeProgress(fresh(), local, fresh()).newcomer).toEqual(local.newcomer)
+  expect('newcomer' in mergeProgress(fresh(), fresh(), fresh())).toBe(false)
 })

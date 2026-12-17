@@ -10,6 +10,7 @@ import { locales, preferredUi } from './lang'
 import { LessonView, Results } from './Lesson'
 import { savePrefs, warmCourse, onUpdate, applyUpdate } from './offline'
 import { CourseOverview, Guide, LessonInfo, Path, placement, Treasure } from './Path'
+import { dayName, Handbook, pressing } from './Handbook'
 import { Practice } from './practice'
 import { complete, courseOf, daily, dateKey, type Result } from './progress'
 import { markPracticed, updatePush } from './push'
@@ -155,11 +156,13 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
     if (activity && 'result' in activity && activity.result.mode === 'placement') go('lernen')
     else show(page)
   }
-  function switchCourse(id: string) {
+  function switchCourse(id: string, unit?: string) {
     void loadCourse(id).then(next => {
       update(state => ({ ...state, course: id }))
       setShown(id)
-      show('lernen')
+      if (pageFromUrl() !== 'lernen') history.pushState(null, '', '#lernen')
+      const index = next.units.findIndex(u => u.id === unit)
+      show('lernen', index >= 0 ? index : null)
       toast(messages[next.from].course.switched(next))
       void updatePush(p.settings.reminder, next.from).catch(() => {})
     }, () => toast(t.course.failed))
@@ -170,9 +173,14 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
     document.title = t.course.title(course)
     setApiLanguage(course.from)
     selectVoice(course.id, locales[course.to], course.kind === 'guide', course.silent)
-    savePrefs({ title: t.reminder.title, body: t.reminder.body })
     if (course.kind !== 'guide') warmCourse(course.id)
   }, [course, t])
+  useEffect(() => {
+    // The daily notification names a checklist deadline that has passed or is due within a week.
+    const next = pressing(p.newcomer)
+    savePrefs(next?.due ? { title: t.reminder.checklist, body: `${t.handbook.by(dayName(next.due, t.locale))}: ${next.task.title}` }
+      : { title: t.reminder.title, body: t.reminder.body })
+  }, [t, p.newcomer])
   useEffect(() => {
     // The first lesson or the placement test chosen on the welcome screen.
     if (!begin) return
@@ -212,7 +220,7 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
   }, [p, t, course])
   const c = courseOf(p, course.id)
   const screens = {
-    lernen: <Path target={target}/>, ranglisten: <Leagues/>, missionen: <Missions/>, shop: <Shop/>,
+    lernen: <Path target={target}/>, ratgeber: <Handbook/>, ranglisten: <Leagues/>, missionen: <Missions/>, shop: <Shop/>,
     profil: <Profile/>, einstellungen: <Settings key={learner.username}/>,
     ueben: <Practice p={p} state={c} update={update} course={course} t={t} study={(title, exercises, mode = 'practice') =>
       start({ course: course.id, title, exercises, mode, id: 'practice' })} onTalk={() => start({ conversation: Date.now() })}/>,

@@ -1,0 +1,129 @@
+.handbook h1 { font-size: 30px; }
+/* A strong ease-out for things that open, close and pop. */
+.handbook { --ease-out: cubic-bezier(.23, 1, .32, 1); }
+.tabs button {
+  flex: 1; text-align: center; padding: 9px 6px; border-radius: 11px; font-weight: 850; color: var(--muted);
+}
+.tabs button[aria-selected=true] { background: var(--segment); color: var(--ink); box-shadow: 0 2px var(--line); }
+.tabs button:hover:not([aria-selected=true]) { color: var(--ink); }
+
+.choice { display: grid; gap: 7px; font-weight: 850; }
+.choice .segmented label { padding-inline: 12px; }
+/* On narrow screens the options stack instead of breaking their words. */
+@media(max-width: 560px) {
+  .choice .segmented { flex-direction: column; }
+}
+.choice small { font-weight: 650; }
+
+.source {
+  display: inline-flex; align-items: center; gap: 4px; color: var(--link); font-weight: 800;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.source:hover { color: var(--link-hover); }
+
+/* The checklist */
+.task-group { font-size: 19px; }
+.task-group.overdue { color: var(--bad-ink); }
+.task { display: flex; gap: 14px; align-items: flex-start; }
+.task .tick {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-top: 2px;
+  border: 2px solid var(--line); border-radius: 10px; box-shadow: 0 2px var(--line); color: white;
+}
+/* Pressed, an open tick sinks onto its ledge like the app's other chunky buttons. */
+.task .tick:active:not([aria-pressed=true]) { transform: translateY(2px); box-shadow: none; }
+/* Touch screens keep the hover after a tap, on the task that then slides under the finger. */
+@media (hover: hover) and (pointer: fine) {
+  .task .tick:hover { border-color: var(--mint); }
+}
+.task .tick[aria-pressed=true] { background: var(--mint); border-color: var(--mint); box-shadow: none; }
+.task h3 { font-size: 17px; }
+.task details { flex: 1; min-width: 0; }
+.task details > :not(summary) { margin-top: 10px; }
+.task summary { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; cursor: pointer; list-style: none; }
+.task summary::-webkit-details-marker { display: none; }
+.task summary::after { content: '▾'; grid-row: 1 / 3; grid-column: 2; align-self: center; color: var(--muted); font-size: 18px; transition: transform .2s var(--ease-out); }
+.task details[open] > summary::after { transform: rotate(180deg); }
+.task summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+.task .due { color: var(--muted); font-weight: 800; font-size: 14px; margin-top: 2px; }
+.task.overdue { border-color: var(--bad-ink); }
+.task.overdue .due { color: var(--bad-ink); }
+.task.soon .due { color: var(--fire-ink); }
+.task.done h3 { color: var(--muted); text-decoration: line-through; }
+.task .tick { align-self: flex-start; }
+.task-links { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+
+/* Looking things up */
+.emergency .numbers { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.numbers li { display: flex; gap: 14px; align-items: flex-start; }
+.numbers span { display: grid; gap: 2px; }
+.numbers .number {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; width: 92px;
+  padding: 8px 12px; border-radius: 12px; background: var(--bad-bg); color: var(--bad-ink); font-weight: 950; font-size: 18px;
+  transition: transform .14s;
+}
+/* The press of a flat button: with the tap highlight off app-wide, it's the only sign a tap on a number registered. */
+.numbers .number:active { transform: translateY(1px); }
+.search-field {
+  display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 2px solid var(--line); border-radius: 15px;
+  background: var(--surface); color: var(--muted);
+}
+.search-field:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.search-field input { flex: 1; min-width: 0; padding: 13px 0; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; }
+.topic summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
+.topic summary::-webkit-details-marker { display: none; }
+.topic > summary::after { content: '▾'; color: var(--muted); font-size: 20px; transition: transform .2s var(--ease-out); }
+.topic[open] > summary::after { transform: rotate(180deg); }
+.topic summary h2 { font-size: 19px; }
+.topic > section { margin-top: 16px; }
+.topic-tip p { margin: 4px 0 6px; font-weight: 650; }
+.terms { display: grid; gap: 8px; margin: 8px 0 0; }
+.terms div { display: grid; grid-template-columns: minmax(110px, 36%) 1fr; gap: 12px; }
+.terms dt { font-weight: 900; overflow-wrap: anywhere; }
+.terms dd { margin: 0; color: var(--muted); font-weight: 650; }
+.facts { margin-top: 16px; }
+.facts summary { color: var(--link); font-weight: 900; cursor: pointer; }
+.facts ul { display: grid; gap: 14px; margin: 12px 0 0; padding: 0; list-style: none; }
+.facts li p { margin: 4px 0; }
+.facts .answer { color: var(--good-ink); font-weight: 900; }
+.facts .context { margin: 0 0 4px; font-style: italic; }
+.offices { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.notes { display: grid; gap: 12px; margin: 0; padding-left: 20px; font-weight: 650; }
+.task .local { font-size: 15px; }
+.offices li { display: grid; gap: 2px; }
+
+/* Next to the learning path */
+.checklist-card ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.checklist-card li { display: grid; gap: 2px; font-weight: 800; line-height: 1.3; }
+.checklist-card li.overdue small { color: var(--bad-ink); }
+.checklist-card li.soon small { color: var(--fire-ink); }
+
+/* Opening a task or a topic: its content grows out of the title and fades in. Where heights can't
+   animate yet (Safari, Firefox) it only fades in; without ::details-content it opens at once. */
+.handbook details::details-content { opacity: 0; transition: opacity .2s var(--ease-out); }
+.handbook details[open]::details-content { opacity: 1; }
+@supports (interpolate-size: allow-keywords) {
+  .handbook details { interpolate-size: allow-keywords; }
+  .handbook details::details-content {
+    /* flow-root keeps the first margin inside the growing box; the clip margin keeps focus rings whole. */
+    display: flow-root; height: 0; overflow: clip; overflow-clip-margin: 8px;
+    transition: height .2s var(--ease-out), opacity .2s var(--ease-out), content-visibility .2s allow-discrete;
+  }
+  .handbook details[open]::details-content { height: auto; }
+}
+
+/* Ticking off the last task: the count pops and a sheen runs over the full bar, once. */
+.cheer h2 { transform-origin: left center; animation: cheer .45s var(--ease-out); }
+.cheer .meter > div::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .6) 50%, transparent 65%);
+  /* It starts and ends off the bar, so it crosses at an even speed. */
+  animation: sheen .6s .25s linear;
+}
+@keyframes cheer { 40% { transform: scale(1.06); } }
+@keyframes sheen { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing moves: tasks and topics open at once and their content only fades in. */
+  .handbook details::details-content { transition: opacity .2s var(--ease-out); }
+  .cheer h2, .cheer .meter > div::after { animation: none; }
+}

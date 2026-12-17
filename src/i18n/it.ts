@@ -10,7 +10,7 @@ const lower = (to: Language) => names[to].toLowerCase()
 const the = (to: Language) => ({ de: 'il tedesco', en: 'l’inglese', es: 'lo spagnolo', it: 'l’italiano' })[to]
 
 export const it: Messages = {
-  locale: 'it-IT',
+  locale: 'it-CH',
   names,
   course: {
     audience: 'per chi parla italiano',
@@ -33,7 +33,7 @@ export const it: Messages = {
   nav: {
     menu: 'Menu principale', home: 'Hoi – Impara', learn: 'Impara', practice: 'Esercitati', leagues: 'Classifiche',
     quests: 'Missioni', shop: 'Negozio', profile: 'Profilo', more: 'Altro', settings: 'Impostazioni',
-    reward: 'Premio disponibile', progress: 'I tuoi progressi', about: 'Informazioni su Hoi', courses: 'Corso',
+    reward: 'Premio disponibile', progress: 'I tuoi progressi', about: 'Informazioni su Hoi', courses: 'Corso', handbook: 'Guida', deadline: 'Una scadenza è vicina',
   },
   quests: {
     title: 'Missioni del giorno', all: 'Vedi tutte', claim: 'Riscuoti', claimed: 'Riscosso',
@@ -229,7 +229,7 @@ export const it: Messages = {
   update: { text: 'È disponibile una nuova versione di Hoi.', reload: 'Ricarica' },
   reminder: {
     toast: 'È ora di una breve lezione! Murmi ti aspetta.',
-    title: 'Hoi! È ora di una breve lezione.', body: 'Murmi ti aspetta per la prossima lezione.',
+    title: 'Hoi! È ora di una breve lezione.', checklist: 'Hoi! Una scadenza della tua checklist', body: 'Murmi ti aspetta per la prossima lezione.',
   },
   welcome: {
     title: 'Benvenuto su Hoi!', intro: 'Sono Murmi. Scopriamo insieme come impari meglio.',
@@ -290,5 +290,44 @@ export const it: Messages = {
     score: (n: number, of: number) => `${n} su ${of}`, scoreText: ' risposte giuste al primo colpo.',
     repeat: 'Le tue frasi da ripetere', corrected: 'Corretta', firstTry: 'Giusta al primo colpo', finish: 'Fine',
     loading: 'Caricamento delle conversazioni …',
+  },
+  handbook: {
+    title: 'Guida',
+    tabs: { checklist: 'Checklist', topics: 'Consulta', canton: 'Il mio cantone' },
+    setup: {
+      title: 'La tua checklist d’arrivo',
+      text: 'Racconta a Murmi qualcosa del tuo trasloco. Le scadenze contano dal giorno in cui sei arrivato o hai traslocato. Tutto resta su questo dispositivo, a meno che tu non lo sincronizzi con un account.',
+      arrival: 'Giorno di arrivo (o del trasloco)', canton: 'Cantone', choose: 'Scegli il tuo cantone',
+      origin: 'Cittadinanza', eu: 'Un paese dell’UE o dell’AELS', other: 'Un altro paese',
+      work: 'Lavoro', employed: 'Dipendente', self: 'Indipendente', none: 'Non lavoro', workNote: 'Rientra in «Non lavoro» anche chi studia, si occupa della famiglia o è in pensione.',
+      car: 'Guido l’auto qui', children: 'Ho figli', dog: 'Ho un cane', save: 'Mostra la mia checklist',
+    },
+    progress: (n: number, of: number) => `${n} di ${of} fatti`, edit: 'Modifica i miei dati',
+    calendar: 'Aggiungi le scadenze al calendario', calendarFile: 'hoi-checklist.ics',
+    groups: {
+      overdue: 'Scaduti', soon: 'In scadenza entro 7 giorni', later: 'Più avanti', before: 'Prima dell’arrivo',
+      open: 'Appena possibile', ongoing: 'Quando ti riguarda', done: 'Fatti',
+    },
+    by: (date: string) => `Entro il ${date}`,
+    due: { before: 'Prima dell’arrivo', soon: 'Appena possibile', ongoing: 'Quando ti riguarda' },
+    mark: (title: string) => `Segna come fatto: ${title}`, unmark: (title: string) => `Segna come da fare: ${title}`,
+    learn: 'Scopri di più',
+    localRule: (canton: string, days: number) => `${canton}: entro ${days} giorni dal trasloco`,
+    search: 'Cerca nella guida', searchLabel: 'Cerca numeri d’emergenza, spiegazioni, termini svizzeri e risposte',
+    emergency: 'Numeri d’emergenza', none: 'Nessun risultato. Prova un’altra parola.',
+    tips: 'Spiegato', terms: 'Termini svizzeri', facts: (n: number) => `Domande e risposte (${n})`,
+    true: 'Vero', false: 'Falso',
+    canton: {
+      pick: 'Scegli il tuo cantone per vedere i suoi uffici.', capital: (city: string) => `Capoluogo: ${city}`,
+      languages: { de: 'tedesco', fr: 'francese', it: 'italiano', rm: 'romancio' },
+      offices: {
+        portal: 'Sito del cantone', welcome: 'Nuovi nel cantone', migration: 'Ufficio della migrazione', roads: 'Ufficio della circolazione',
+        tax: 'Amministrazione delle contribuzioni', premiums: 'Riduzione dei premi', schools: 'Scuola',
+      },
+      differences: 'Cosa cambia qui',
+      register: (days: number) => `Annunciati al tuo comune entro ${days} giorni dal trasloco.`,
+      commune: 'Ti annunci al tuo comune, non al cantone. Lo trovi sul sito del tuo cantone.',
+    },
+    rail: { title: 'La tua checklist', setup: 'Appena arrivato? Ricevi la tua checklist con le scadenze.', start: 'Inizia', all: 'Vedi tutto' },
   },
 }

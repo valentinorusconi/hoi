@@ -80,10 +80,19 @@ export function quiz(question: string, answer: string, wrong: Distractors, tip: 
   return { kind: 'choice', phrase: question, meaning: answer, distractors: wrong, tip, source }
 }
 
+/** The two answers to a true-or-false statement, in the language of a guide course. */
+export const verdicts = { en: ['True', 'False'], de: ['Stimmt', 'Stimmt nicht'] } as const
+
 /** A statement the learner marks as true or false. */
-export function fact(statement: string, isTrue: boolean, tip: string, source: Source): Exercise {
-  const [right, wrong] = isTrue ? ['True', 'False'] : ['False', 'True']
+export function fact(statement: string, isTrue: boolean, tip: string, source: Source,
+  [yes, no]: readonly [string, string] = verdicts.en): Exercise {
+  const [right, wrong] = isTrue ? [yes, no] : [no, yes]
   return { kind: 'choice', phrase: statement, meaning: right, distractors: [wrong], tip, source }
+}
+
+/** `fact` for German guide courses, answered with “Stimmt” or “Stimmt nicht”. */
+export function factDe(statement: string, isTrue: boolean, tip: string, source: Source): Exercise {
+  return fact(statement, isTrue, tip, source, verdicts.de)
 }
 
 /** Complete a sentence. `answer` must occur in it exactly once, as a whole word or phrase. */

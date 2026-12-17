@@ -6,7 +6,7 @@ import type { Messages } from './i18n'
 import type { Session, Task } from './study'
 import { speak } from './audio'
 
-export const pages = ['lernen', 'ueben', 'ranglisten', 'missionen', 'shop', 'profil', 'einstellungen'] as const
+export const pages = ['lernen', 'ratgeber', 'ueben', 'ranglisten', 'missionen', 'shop', 'profil', 'einstellungen'] as const
 export type Page = typeof pages[number]
 export type Overlay = 'course' | 'streak' | 'hearts' | 'more' | 'auth' | 'setup' | 'about'
   | { guide: Unit } | { lesson: Lesson } | { chest: Unit } | { report: Task; answer: string }
@@ -18,7 +18,8 @@ export interface AppState extends Learner {
   start: (session: Session) => void
   jump: (index: number) => void
   toast: (message: string) => void
-  switchCourse: (id: string) => void
+  /** Switch to another course, optionally scrolled to one of its units. */
+  switchCourse: (id: string, unit?: string) => void
 }
 export const AppContext = createContext<AppState | null>(null)
 export function useApp() {

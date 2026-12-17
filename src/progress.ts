@@ -8,6 +8,19 @@ const reminder = z.string().regex(/^$|^([01]\d|2[0-3]):[0-5]\d$/)
 const toggles = { goal: count.min(1).max(500), sound: z.boolean(), autoSpeak: z.boolean(), mic: z.boolean(), reminder }
 const review = z.record(z.string().max(160), z.object({ level: count.max(6), due: count }))
 const courseState = z.object({ done: ids, mastered: ids, chests: ids, mistakes: ids, favorites: ids, review })
+/** The newcomer's situation for the arrival checklist (src/guide). */
+const newcomer = z.object({
+  /** The day of arrival, from which deadlines count. */
+  arrival: day.nullable(),
+  /** Official two-letter canton code. */
+  canton: z.string().regex(/^[A-Z]{2}$/).nullable(),
+  situation: z.object({
+    origin: z.enum(['eu', 'other']), work: z.enum(['employed', 'self', 'none']),
+    car: z.boolean(), children: z.boolean(), dog: z.boolean(),
+  }),
+  /** Checklist tasks marked as done. */
+  done: ids,
+})
 const shared = {
   name: z.string().trim().min(1).max(30), avatar: z.string().max(32),
   xp: count, gems: count, hearts: count.max(5), recharge: count, boost: count,
@@ -25,6 +38,8 @@ const schema = z.object({
   welcomed: z.boolean(),
   settings: z.object({ ...toggles, theme: z.enum(['system', 'light', 'dark']) }),
   courses: z.record(courseId, courseState),
+  // A checklist that doesn't fit the schema is dropped, never the whole progress.
+  newcomer: newcomer.optional().catch(undefined),
   ...shared,
 })
 // Version 1 had a single German → Italian course.
@@ -34,6 +49,7 @@ const legacy = z.object({
 })
 export type Progress = z.infer<typeof schema>
 export type CourseProgress = z.infer<typeof courseState>
+export type Newcomer = z.infer<typeof newcomer>
 export type Update = (fn: (p: Progress) => Progress) => void
 export type Mode = 'path' | 'practice' | 'legend' | 'placement' | 'timed' | 'talk'
 export interface Result {

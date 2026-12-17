@@ -1,4 +1,4 @@
-import { courseOf, quests, type CourseProgress, type Progress } from '../progress'
+import { courseOf, quests, type CourseProgress, type Newcomer, type Progress } from '../progress'
 
 // Keep additions from either device and respect removals (favorites, corrected mistakes).
 function ids(base: string[], local: string[], remote: string[]) {
@@ -29,6 +29,17 @@ function mergeCourse(base: CourseProgress, local: CourseProgress, remote: Course
     chests: ids(base.chests, local.chests, remote.chests),
     mistakes: ids(base.mistakes, local.mistakes, remote.mistakes),
     favorites: ids(base.favorites, local.favorites, remote.favorites),
+  }
+}
+
+function mergeNewcomer(base: Newcomer | undefined, local: Newcomer | undefined, remote: Newcomer | undefined) {
+  if (!local || !remote) return local ?? remote
+  const b = base ?? { arrival: null, canton: null, situation: remote.situation, done: [] }
+  return {
+    arrival: edited(b.arrival, local.arrival, remote.arrival),
+    canton: edited(b.canton, local.canton, remote.canton),
+    situation: JSON.stringify(local.situation) === JSON.stringify(b.situation) ? remote.situation : local.situation,
+    done: ids(b.done, local.done, remote.done),
   }
 }
 
@@ -108,5 +119,8 @@ export function mergeProgress(base: Progress, local: Progress, remote: Progress)
     courses: Object.fromEntries(courses.map(id =>
       [id, mergeCourse(courseOf(base, id), courseOf(local, id), courseOf(remote, id))])),
     badges: ids(base.badges, local.badges, remote.badges),
+    ...newcomerField(mergeNewcomer(base.newcomer, local.newcomer, remote.newcomer)),
   }
 }
+// Leave the field out entirely when nobody set it up, as a fresh profile does.
+const newcomerField = (value: Newcomer | undefined) => value ? { newcomer: value } : {}

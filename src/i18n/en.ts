@@ -6,7 +6,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 const names: Record<Language, string> = { de: 'German', en: 'English', es: 'Spanish', it: 'Italian' }
 
 export const en: Messages = {
-  locale: 'en-US',
+  locale: 'en-GB',
   names,
   course: {
     audience: 'for English speakers',
@@ -29,7 +29,7 @@ export const en: Messages = {
   nav: {
     menu: 'Main menu', home: 'Hoi – Learn', learn: 'Learn', practice: 'Practice', leagues: 'Leagues',
     quests: 'Quests', shop: 'Shop', profile: 'Profile', more: 'More', settings: 'Settings',
-    reward: 'Reward available', progress: 'Your progress', about: 'About Hoi', courses: 'Course',
+    reward: 'Reward available', progress: 'Your progress', about: 'About Hoi', courses: 'Course', handbook: 'Handbook', deadline: 'A deadline is due',
   },
   quests: {
     title: 'Daily quests', all: 'View all', claim: 'Claim', claimed: 'Claimed',
@@ -225,7 +225,7 @@ export const en: Messages = {
   update: { text: 'A new version of Hoi is ready.', reload: 'Reload' },
   reminder: {
     toast: 'Time for a short lesson! Murmi is waiting for you.',
-    title: 'Hoi! Time for a short lesson.', body: 'Murmi is waiting for your next lesson.',
+    title: 'Hoi! Time for a short lesson.', checklist: 'Hoi! A deadline from your checklist', body: 'Murmi is waiting for your next lesson.',
   },
   welcome: {
     title: 'Welcome to Hoi!', intro: 'I’m Murmi. Let’s find out how you learn best.',
@@ -286,5 +286,44 @@ export const en: Messages = {
     score: (n: number, of: number) => `${n} of ${of}`, scoreText: ' replies were right the first time.',
     repeat: 'Your sentences to practice', corrected: 'Corrected', firstTry: 'Right the first time', finish: 'Done',
     loading: 'Loading conversations …',
+  },
+  handbook: {
+    title: 'Handbook',
+    tabs: { checklist: 'Checklist', topics: 'Look up', canton: 'My canton' },
+    setup: {
+      title: 'Your arrival checklist',
+      text: 'Tell Murmi a little about your move. Deadlines count from the day you arrived or moved in. Everything stays on this device unless you sync it with an account.',
+      arrival: 'Day you arrived (or moved in)', canton: 'Canton', choose: 'Choose your canton',
+      origin: 'Citizenship', eu: 'An EU or EFTA country', other: 'Another country',
+      work: 'Work', employed: 'Employed', self: 'Self-employed', none: 'Not working', workNote: 'Not working includes studying, looking after a family and being retired.',
+      car: 'I drive a car here', children: 'I have children', dog: 'I have a dog', save: 'Show my checklist',
+    },
+    progress: (n: number, of: number) => `${n} of ${of} done`, edit: 'Change my details',
+    calendar: 'Add deadlines to my calendar', calendarFile: 'hoi-checklist.ics',
+    groups: {
+      overdue: 'Overdue', soon: 'Due within 7 days', later: 'Coming up', before: 'Before you arrive',
+      open: 'As soon as you can', ongoing: 'When it applies', done: 'Done',
+    },
+    by: (date: string) => `By ${date}`,
+    due: { before: 'Before you arrive', soon: 'As soon as you can', ongoing: 'When it applies' },
+    mark: (title: string) => `Mark as done: ${title}`, unmark: (title: string) => `Mark as not done: ${title}`,
+    learn: 'Learn more',
+    localRule: (canton: string, days: number) => `${canton}: within ${days} days of moving in`,
+    search: 'Search the handbook', searchLabel: 'Search emergency numbers, explanations, Swiss terms and answers',
+    emergency: 'Emergency numbers', none: 'Nothing found. Try another word.',
+    tips: 'Explained', terms: 'Swiss terms', facts: (n: number) => `Questions and answers (${n})`,
+    true: 'True', false: 'False',
+    canton: {
+      pick: 'Choose your canton to see its offices.', capital: (city: string) => `Capital: ${city}`,
+      languages: { de: 'German', fr: 'French', it: 'Italian', rm: 'Romansh' },
+      offices: {
+        portal: 'Canton website', welcome: 'New in the canton', migration: 'Migration office', roads: 'Road traffic office',
+        tax: 'Tax administration', premiums: 'Health insurance premium reductions', schools: 'Schools',
+      },
+      differences: 'What’s different here',
+      register: (days: number) => `Register with your commune within ${days} days of moving in.`,
+      commune: 'You register with your commune (Gemeinde, commune, comune), not with the canton. Find it on your canton’s website.',
+    },
+    rail: { title: 'Your checklist', setup: 'Just arrived? Get your personal checklist with deadlines.', start: 'Set up', all: 'View all' },
   },
 }

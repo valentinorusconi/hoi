@@ -114,7 +114,8 @@
     inset: auto 0 0; flex-direction: row; justify-content: space-around; gap: 2px;
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
   }
-  .sidebar .logo, .nav-settings, .nav-shop { display: none; }
+  /* Leaderboards stay one tap away under More. */
+  .sidebar .logo, .nav-settings, .nav-shop, .nav-ranglisten { display: none; }
   .nav-item { min-height: 50px; flex: 0 1 56px; border-radius: 14px; }
   .nav-item svg { width: 31px; }
   .stats button { gap: 5px; font-size: 18.5px; padding: 5px; }
@@ -122,6 +123,5 @@
   .reward-dot { left: 65%; }
 }
 @media(max-width: 365px) {
-  .nav-ranglisten { display: none; }
   .quest { gap: 7px; }
 }

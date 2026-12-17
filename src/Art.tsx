@@ -216,6 +216,15 @@ const icons = {
     <path d="M42 5v19l4-4 4 4V5Z" fill="#ff5459"/>
   </>,
   star: <path fill="currentColor" d={star}/>,
+  clipboard: <>
+    <rect x="10" y="9" width="44" height="52" rx="8" fill="#c3532b"/>
+    <rect x="10" y="7" width="44" height="50" rx="8" fill="#e8673a"/>
+    <rect x="16" y="14" width="32" height="38" rx="4" fill="#fff8ec"/>
+    <rect x="22" y="3" width="20" height="10" rx="4" fill="#6b7f92"/>
+    <rect x="25" y="5" width="14" height="4" rx="2" fill="#a9bccc"/>
+    <path d="m21 24 3 3 6-6m-9 17 3 3 6-6" stroke="#3cb46e" strokeWidth="3.6" fill="none"/>
+    <path d="M34 25h9m-9 14h9" stroke="#d9c7aa" strokeWidth="3.6"/>
+  </>,
   alps: <>
     <rect x="2" y="8" width="60" height="48" rx="10" fill="#bfe8ff"/>
     <circle cx="49" cy="20" r="5" fill="#ffd34d"/>
