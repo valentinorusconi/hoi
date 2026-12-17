@@ -29,7 +29,7 @@ const src = {
 } satisfies Record<string, Source>
 
 const w = {
-  fondue: pair('Fondue', 'Cheese melted with wine, eaten by dipping bread from a shared pot'),
+  fondue: pair('Fondue', 'Cheese melted with wine in a shared pot, eaten by dipping bread into it'),
   caquelon: pair('Caquelon', 'The wide pot a cheese fondue is served in'),
   moitie: pair('Moitié-moitié', 'Half-and-half fondue, made with Gruyère and Vacherin Fribourgeois'),
   raclette: pair('Raclette', 'Melted cheese scraped onto potatoes, a dish from Valais'),
@@ -78,7 +78,7 @@ export const leisure: Unit = {
   words: Object.values(w),
   lessons: [
     lesson('leisure-dishes', 'Cheese and potatoes', 'star', [
-      quiz('What is a cheese fondue?', 'Cheese melted with white wine, eaten by dipping bread from a shared pot',
+      quiz('What is a cheese fondue?', 'Cheese melted with white wine in a shared pot, for dipping bread',
         ['Cheese slices melted over potatoes', 'A baked cheese tart'],
         'The name comes from the French “fondre”, to melt. The pot, a caquelon, sits over a small burner that keeps the cheese warm while everyone dips bread cubes on long forks.',
         src.dishes),
