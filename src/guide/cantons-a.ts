@@ -263,7 +263,7 @@ export const cantons: Canton[] = [
     },
     notes: [
       {
-        text: 'In Glarus, premium reductions are handled by the cantonal tax administration and paid only on application: the form for a year must be submitted by 31 January of that year.',
+        text: 'In Glarus, the cantonal tax administration handles premium reductions. Most people must apply, by 31 January of the year concerned; people who receive supplementary benefits or social assistance get them automatically.',
         source: {
           label: 'Steuerverwaltung, IPV (in German)',
           url: 'https://www.gl.ch/verwaltung/finanzen-und-gesundheit/steuern/individuelle-praemienverbilligung-ipv.html/502',
