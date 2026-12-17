@@ -2,24 +2,26 @@
 
 # Hoi
 
-A free, open-source app that helps newcomers feel at home in Switzerland, with Murmi the marmot. Short daily lessons explain how things work — registering, permits, insurance, money, transport, democracy, customs — and teach the Swiss German and German you hear every day. It runs in the browser, installs on your phone, works offline and can be self-hosted. No account, API key or subscription is needed to learn.
+A free, open-source app that helps newcomers feel at home in Switzerland, with Murmi the marmot. A personal checklist tells you what to do after you arrive and by when, a handbook answers questions and links your canton's offices, and short daily lessons explain how things work — registering, permits, insurance, money, work, school, shopping, transport, democracy, customs — and teach the Swiss German and German you hear every day. It runs in the browser, installs on your phone, works offline and can be self-hosted. No account, API key or subscription is needed.
 
 | Course | What you learn |
 | --- | --- |
-| **Living in Switzerland** (`en-ch`) | 8 units on the country and its languages, arriving and registering, home and neighbours, health and emergencies, money and work, getting around, democracy and society, food, traditions and leisure. Every answer shows its source, usually an official page. |
+| **Living in Switzerland** (`en-ch`) | 12 units on the country and its languages, arriving and registering, home and neighbours, health and emergencies, money, getting around, democracy and society, food, traditions and leisure, shopping and contracts, working, children and school, and authorities and safety. Every answer shows its source, usually an official page. |
 | **Swiss German & German** (`en-de`) | 8 units of everyday Swiss Standard German with audio, and the Swiss German phrases people use, in Swiss situations: the bakery, Migros, the train, the laundry room, an Apéro. |
 
-**Please read this:** the courses were written with the help of AI, researched on official Swiss sources and checked by an independent AI review, but **people who know Switzerland and native speakers haven't reviewed them yet**. Rules often differ by canton and commune, and numbers change every year (the course names the year where it gives one). Hoi is not an official service and doesn't replace advice from your commune, canton, insurer or a professional. If something is wrong or out of date, use **Report a problem** in any exercise or [open an issue](CONTRIBUTING.md).
+**Please read this:** the courses, the checklist and the canton pages were written with the help of AI, researched on official Swiss sources and checked by an independent AI review, but **people who know Switzerland and native speakers haven't reviewed them yet**. Rules often differ by canton and commune, and numbers and deadlines change every year (Hoi names the year where it gives one). Hoi is not an official service and doesn't replace advice from your commune, canton, insurer or a professional: check deadlines with the office in charge. If something is wrong or out of date, use **Report a problem** in any exercise or [open an issue](CONTRIBUTING.md).
 
 ![Hoi on desktop and phone, in light and dark mode](docs/screenshots.png)
 
 ## Learn
 
 - **Welcome:** pick a course, a daily goal and a reminder. Newcomers start with the first lesson; people who know some basics take a short placement test.
-- **Path:** eight units with guides, six lessons each and a treasure chest, along Swiss landmarks.
+- **Arrival checklist:** enter the day you arrived (or will arrive), your canton and your situation — EU/EFTA citizen or not, employed, self-employed or not working, car, children, dog — and Hoi lists what applies to you: registering, permits, health and accident insurance, the driving licence, school, taxes and more. Each task shows its deadline, counted from your arrival (a canton's shorter registration deadline included), what to bring, an official source, your canton's office and the lesson that explains it. Tick tasks off, add the deadlines with reminders to your calendar, and see what's due next to the path; the navigation and the daily reminder point out a deadline that is close or past.
+- **Handbook:** search every explanation, Swiss term and answer of the guide course, with its source, and call the emergency numbers with a tap. **My canton** links the canton's website and its offices for newcomers, migration, road traffic, taxes, premium reductions and schools, and says what is different there, such as minimum wages, premium reduction deadlines or kindergarten years.
+- **Path:** guides, six lessons per unit and a treasure chest, along twelve Swiss landmarks.
 - **Living in Switzerland:** questions, true-or-false statements, sentences to complete, terms to match and everyday situations. After each answer Murmi explains it and links the source. A glossary explains Swiss terms such as Gemeinde, Halbtax, Franchise and Waschküche.
 - **Swiss German & German:** translation choices, word tiles, typing, gaps, matching pairs, listening, speaking, stories and conversations. Answers ignore case and punctuation; a missing umlaut or one slip in a longer word is accepted with a hint, and Swiss spelling (ss) always counts. Swiss German lines are shown as text with pronunciation tips, because no available voice reads them correctly.
-- **Practice:** review with spaced repetition, fix earlier mistakes, browse the glossary or vocabulary, flashcards, stories, timed pairs and six conversations per course.
+- **Practice:** review with spaced repetition, fix earlier mistakes, browse the glossary or vocabulary, flashcards, stories, timed pairs and conversations (eight in the guide course, six in the language course).
 - **Progress:** XP, daily goals, streaks, gems, hearts that refill, daily quests, monthly badges and a shop that only takes earned gems. Practice is always free.
 - **Settings:** light, dark or system appearance, sound, audio, microphone, a daily reminder (also as a notification with the optional server), backup and restore.
 - **Optional accounts:** sync between devices, weekly leaderboards, invitations, following and cheering, password change and account deletion.
@@ -44,9 +46,9 @@ Choose **Install app**, or **Share → Add to Home Screen** on iPhone. The app a
 
 ## Data and privacy
 
-Guest progress stays in the browser; export a backup before clearing site data. Creating an account transfers it. The optional server stores, in SQLite:
+Guest progress stays in the browser; export a backup before clearing site data. Creating an account transfers it. Your checklist — arrival date, canton, situation and ticked tasks — is part of your progress: it stays on the device, or is synced like the rest. The calendar file is created in the browser. The optional server stores, in SQLite:
 
-- **accounts:** username, password hash, synced progress, follows and cheers. Names and weekly XP are visible to other signed-in learners.
+- **accounts:** username, password hash, synced progress (including the checklist), follows and cheers. Names and weekly XP are visible to other signed-in learners.
 - **problem reports:** the exercise, the expected and given answer and an optional comment.
 - **reminder subscriptions:** the browser's push address, the reminder time and time zone. Reminders carry no content.
 
@@ -60,7 +62,7 @@ npx playwright install chromium
 npm run test:e2e            # builds the app and plays through every course in a browser
 ```
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout and the [course guide](src/course/README.md) to correct a course or write a new one. Guide courses teach facts with a source for each; language courses teach phrases with audio, see [audio/README.md](audio/README.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout and the [course guide](src/course/README.md) to correct a course or write a new one. Guide courses teach facts with a source for each; language courses teach phrases with audio, see [audio/README.md](audio/README.md). The checklist, the emergency numbers and the cantons live in [src/guide/](src/guide/).
 
 ## License and credits
 

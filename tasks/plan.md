@@ -10,10 +10,22 @@ Start from the engine of Parlino 0.2.0, which already handles courses, progress,
 4. Write **Living in Switzerland** in two halves in parallel, researching every fact on official sources, then fact-check it independently. Write **Swiss German & German** with Swiss Standard German and Swiss German phrases, then review it and generate its speech.
 5. Rewrite the tests that used Parlino's courses, play both courses in a browser, check the interface in light and dark mode, and publish.
 
+## 0.2 · arrival checklist, handbook, cantons and four more units
+
+Hoi 0.1 teaches how things work; 0.2 helps newcomers act on it. The new data doesn't belong to a course, so it lives in `src/guide/` and the screens read it whichever course is open.
+
+1. Contracts first: `src/guide/types.ts` (task, deadline, situation, canton, office kinds, emergency number) and checks in `src/guide/guide.test.ts`, then the deadline rules in `src/guide/plan.ts` with their own tests (months ending on the last day, a canton's shorter registration deadline, calendar export with reminders).
+2. Research in parallel, each researcher in their own file: the checklist and emergency numbers; the 26 cantons in two halves, with official pages for newcomers, migration, road traffic, taxes, premium reductions and schools, then the differences that matter (shorter registration deadlines, where to register, premium reductions, minimum wages, kindergarten, dogs).
+3. Write four more units of the guide course in two halves (`shopping` and `safety`, `work` and `school`), each with a conversation, then fact-check them and the checklist independently.
+4. Save the newcomer's settings in the progress (optional field, merged per field between devices), and build the handbook page with the checklist, the search and the canton, a card next to the path, the navigation dot and the reminder text.
+5. Four more landmarks for the path, browser tests for the new journeys, documentation and screenshots.
+
 ## Design
 
 The path, lessons and practice keep Parlino's look so that the engine stays shared. Murmi replaces Pino, Swiss landmarks replace the scenes, and a course is shown with a pictogram (the Alps for the guide, a speech bubble for language) rather than a flag.
 
+The handbook keeps the app's panels, segmented controls and colours. Tasks that are due are open, the others fold away under their title, so the list stays short on a phone; deadlines are written as dates in the interface language.
+
 ## Risks
 
-Practical information changes: rules differ by canton and commune, and numbers such as premiums or prices change every year. Every fact therefore names a source, numbers are avoided or dated, and learners can report outdated information. Swiss German has no standard spelling and varies by region, so it is taught for recognition, never typed, and read by a German voice with pronunciation fixes. Hoi informs and doesn't replace official advice.
+Practical information changes: rules differ by canton and commune, and numbers such as premiums or prices change every year. Every fact therefore names a source, numbers are avoided or dated, and learners can report outdated information. Swiss German has no standard spelling and varies by region, so it is taught for recognition, never typed, and read by a German voice with pronunciation fixes. Deadlines are the riskiest content: they are only given where a rule sets them, a canton's own rule replaces the general one only when it is shorter, and the texts tell learners to check with the office in charge. Canton pages move; a link check and a yearly review keep them current. Hoi informs and doesn't replace official advice.

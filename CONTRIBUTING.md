@@ -28,6 +28,7 @@ npm run test:e2e   # builds the app and plays through every course in a browser
 | Path | What lives there |
 | --- | --- |
 | `src/course/<from>-<subject>/` | Course content: units, lessons, exercises, glossary or vocabulary, conversations. See the [course guide](src/course/README.md). |
+| `src/guide/` | Course-independent data for newcomers: the arrival checklist and emergency numbers (`checklist.ts`), the 26 cantons (`cantons-a.ts`, `cantons-b.ts`) and the deadline rules (`plan.ts`). |
 | `src/i18n/` | Interface text in German (`de.ts`), English (`en.ts`) and Italian (`it.ts`). |
 | `src/progress.ts`, `src/study.ts`, `src/lang.ts` | Learning rules: rewards, review scheduling, answer checking per language. |
 | `src/*.tsx`, `src/practice/`, `src/conversation/` | The React interface and its CSS. |
@@ -47,6 +48,10 @@ Each course lives in its own directory and is picked up automatically. Read the 
 4. Play through the course with `npm run test:e2e`.
 
 When you correct an existing course, never rename lessons or change the order of exercises: saved progress refers to them. Add new exercises at the end of a lesson instead.
+
+## Checklist and cantons
+
+Every task, emergency number, canton page and canton note in `src/guide/` names an official source, and `npx vitest run src/guide` checks the shape. Count a task's deadline from the day of arrival and only where a rule sets one; otherwise use `before`, `soon` or `ongoing`. Never rename a task's `id`: ticked tasks are saved by it. A canton's `register` is only for a registration deadline shorter than the federal 14 days, and `residents` only where newcomers don't register with their commune. Date anything that changes every year, and recheck canton pages and notes each January.
 
 ## Interface languages
 
