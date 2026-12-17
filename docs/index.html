@@ -1,39 +1,184 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hoi – Living in Switzerland · Help</title>
-  <meta name="description" content="Help and contact for Hoi, the free app that helps newcomers settle in Switzerland.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="murmi.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoi – Living in Switzerland · Free app for newcomers</title>
+<meta name="description" content="Hoi helps newcomers settle in Switzerland: a personal checklist with deadlines and reminders, a handbook with the offices of your canton, and short lessons with Swiss German. Free, no account, works offline.">
+<link rel="canonical" href="https://hoi.valentinorusconi.com/">
+<link rel="alternate" hreflang="en" href="https://hoi.valentinorusconi.com/">
+<link rel="alternate" hreflang="de" href="https://hoi.valentinorusconi.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://hoi.valentinorusconi.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hoi">
+<meta property="og:title" content="Hoi – Living in Switzerland · Free app for newcomers">
+<meta property="og:description" content="Hoi helps newcomers settle in Switzerland: a personal checklist with deadlines and reminders, a handbook with the offices of your canton, and short lessons with Swiss German. Free, no account, works offline.">
+<meta property="og:url" content="https://hoi.valentinorusconi.com/">
+<meta property="og:image" content="https://hoi.valentinorusconi.com/og-image.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e4553f">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
-<main>
-  <header>
-    <img src="murmi.png" alt="Murmi, the Hoi marmot">
-    <div><h1>Hoi – Living in Switzerland</h1><p>Help and contact</p></div>
-    <nav class="lang"><a href="de/" hreflang="de" lang="de">Deutsch</a></nav>
-  </header>
-
-  <p>Hoi is a free app that helps newcomers settle in Switzerland, with Murmi the marmot. A personal checklist shows what to do after you arrive and by when, a handbook answers questions and links your canton's offices, and short lessons explain how things work and teach the Swiss German and German you hear every day. Hoi has no ads, no subscriptions and no in-app purchases.</p>
-
-  <p class="note">The content was written with the help of AI and researched on official Swiss sources, and every answer names its source. People who know Switzerland haven't reviewed all of it yet, rules often differ by canton and commune, and numbers change every year. Hoi is not an official service: check deadlines and rules with the office in charge.</p>
-
-  <h2>Contact</h2>
-  <p>Questions, ideas or something wrong or out of date? Write to <a href="mailto:vfrusconi@gmail.com">vfrusconi@gmail.com</a>, or open an issue on <a href="https://github.com/valentinorusconi/hoi/issues">GitHub</a>. In the app, use <b>Report a problem</b> in any exercise: it prepares an email with the details for you.</p>
-
-  <h2>Questions</h2>
-  <p><b>Where is my progress stored?</b> Only on your device. The app has no account and sends nothing to us. Under <b>Settings → Your data</b> you can save a backup file and restore it on another device.</p>
-  <p><b>How do reminders work?</b> Pick a time under <b>Settings</b>. Hoi then reminds you once a day, unless you've already practised, and a week and a day before each deadline on your checklist. The reminders are scheduled on your device.</p>
-  <p><b>Which languages?</b> The app speaks English and German. Courses: Living in Switzerland (in English), Leben in der Schweiz (in German) and Swiss German &amp; German for English speakers.</p>
-  <p><b>Does it work offline?</b> Yes. Everything is inside the app; only the official pages it links to need the internet.</p>
-  <p><b>Is it open source?</b> Yes, under the MIT licence: <a href="https://github.com/valentinorusconi/hoi">github.com/valentinorusconi/hoi</a>.</p>
-
-  <h2>Privacy</h2>
-  <p>Hoi collects no data. Read the <a href="privacy.html">privacy policy</a>.</p>
-
-  <footer>Hoi is an independent project by Valentino Rusconi. It is not affiliated with the Swiss Confederation, any canton or commune, or any organisation it links to.</footer>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon-192.png" alt="" width="42" height="42">Hoi</a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="#app">The app</a>
+      <a href="#help">Help</a>
+      <a class="lang" href="https://hoi.valentinorusconi.com/de/" hreflang="de" lang="de" aria-label="Diese Seite auf Deutsch">Deutsch</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Free app for newcomers · English and German</span>
+      <h1>Say <span class="sticker">Hoi</span> to Switzerland.</h1>
+      <p class="lead">Hoi helps you settle in, with Murmi the marmot: a checklist that knows your deadlines, a handbook with the offices of your canton, and short lessons on how Switzerland works and how it sounds.</p>
+      <div class="cta">
+        <!-- Store links go here once Hoi is live: App Store https://apps.apple.com/app/id6848755920, Google Play https://play.google.com/store/apps/details?id=io.github.valentinorusconi.hoi -->
+        <span class="soon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon to the App Store and Google Play</span>
+        <a href="#app">See what’s inside</a>
+      </div>
+      <p class="micro">Free · No account · No ads · Works offline</p>
+    </div>
+    <div class="stage">
+      <div class="phone"><img src="img/en/path.webp" alt="Hoi on a phone: the learning path of the first unit, Welcome to Switzerland" width="780" height="1696" decoding="async"></div>
+      <img class="murmi" src="img/murmi-face.webp" alt="Murmi the marmot" width="480" height="432">
+      <span class="bubble" aria-hidden="true">Grüezi!</span>
+    </div>
+  </div>
+</section>
+<div class="band-ink">
+  <div class="ticker" aria-hidden="true"><ul><li>Grüezi</li><li>Gemeinde</li><li>Halbtax</li><li>Kanton</li><li>En Guete</li><li>Waschküche</li><li>Prämienverbilligung</li><li>Hopp Schwiiz</li><li>Merci vilmal</li><li>Uf Widerluege</li><li>Gäll?</li><li>Grüezi</li><li>Gemeinde</li><li>Halbtax</li><li>Kanton</li><li>En Guete</li><li>Waschküche</li><li>Prämienverbilligung</li><li>Hopp Schwiiz</li><li>Merci vilmal</li><li>Uf Widerluege</li><li>Gäll?</li></ul></div>
+  <section class="deadlines" aria-labelledby="dl-h">
+    <div class="wrap">
+      <span class="kicker">Your first year</span>
+      <h2 id="dl-h">Moving here comes with deadlines.</h2>
+      <ul class="dl"><li><b>14<span>days</span></b><p>to register with your commune. In some cantons the deadline is shorter.</p></li><li><b>3<span>months</span></b><p>to take out basic health insurance.</p></li><li><b>12<span>months</span></b><p>to exchange a driving licence from abroad.</p></li></ul>
+      <p class="note">Hoi collects the deadlines that apply to you in one checklist and reminds you a week and a day before each one. These are the usual rules; your canton or commune may differ, so check with the office in charge.</p>
+    </div>
+  </section>
+</div>
+<section class="features" id="app" aria-label="The app">
+  <div class="wrap">
+    <article class="row rise">
+      <div class="shot"><div class="phone"><img src="img/en/checklist.webp" alt="The checklist in Hoi: two of 19 tasks done, and Register with your commune due within 7 days" width="780" height="1696" loading="lazy" decoding="async"></div></div>
+      <div>
+        <p class="num" data-n="01">Checklist</p>
+        <h2>Know what to do, and by when.</h2>
+        <p>Enter the day you arrived, your canton and your situation, and Hoi lists what you need to do, with the deadline for each task: registering with your commune, your permit, health insurance, exchanging your driving licence and more.</p>
+        <ul class="ticks"><li>What to bring for each task</li><li>The office of your canton and an official source</li><li>Reminders a week and a day before, or the deadlines in your calendar</li></ul>
+      </div>
+    </article>
+    <article class="row flip rise">
+      <div class="shot pair"><div class="phone"><img src="img/en/look-up.webp" alt="The handbook in Hoi: searching for Halbtax explains the half-fare travelcard and names its source" width="780" height="1696" loading="lazy" decoding="async"></div><div class="phone"><img src="img/en/canton.webp" alt="My canton in Hoi: the offices of the canton of Zurich, from the migration office to the schools" width="780" height="1696" loading="lazy" decoding="async"></div></div>
+      <div>
+        <p class="num" data-n="02">Handbook</p>
+        <h2>Look it up. Find the right office.</h2>
+        <p>Search explanations, Swiss terms and answers, from Halbtax to Gemeinde, and call the emergency numbers with a tap. Pick your canton to see its offices and what is different there, from premium reductions to minimum wages.</p>
+        <ul class="ticks"><li>All 26 cantons, with the migration office, road traffic office, tax administration and more</li><li>Swiss terms explained in plain words</li><li>Emergency numbers one tap away</li></ul>
+      </div>
+    </article>
+    <article class="row rise">
+      <div class="shot"><div class="phone"><img src="img/en/explained.webp" alt="A lesson in Hoi: after the answer Grüezi!, Murmi explains when to say it and names the source" width="780" height="1696" loading="lazy" decoding="async"></div></div>
+      <div>
+        <p class="num" data-n="03">Lessons</p>
+        <h2>Learn how Switzerland works, and how it sounds.</h2>
+        <p>Twelve units on how Switzerland works: registering and permits, housing and neighbours, health insurance, money and taxes, work, school, shopping and contracts, transport, democracy, customs and safety. After every answer, Murmi explains it and names the source, usually an official page.</p>
+        <ul class="courses" aria-label="Courses"><li><b>Living in Switzerland</b><span>in English</span></li><li><b>Leben in der Schweiz</b><span>in German</span></li><li><b>Swiss German &amp; German</b><span>for English speakers, with audio</span></li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="try" id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <div class="intro">
+      <span class="kicker">Try it</span>
+      <h2 id="try-h">One question from the first lesson.</h2>
+      <p>Every answer in Hoi comes with a short explanation and its source. Here is how that feels.</p>
+    </div>
+    <div class="quiz">
+      <div class="q"><img src="img/murmi-face.webp" alt="" width="480" height="432" loading="lazy"><p>You walk into a small shop in Zurich. How do you say hello politely?</p></div>
+      <div class="opts"><button type="button" data-right="true">Grüezi!</button><button type="button" data-right="false">Tschau zäme!</button><button type="button" data-right="false">En Guete!</button></div>
+      <div aria-live="polite">
+        <div class="feedback good" hidden><strong tabindex="-1">Right!</strong><p>Grüezi is the polite hello in much of German-speaking Switzerland, for people you address as Sie. Friends greet each other with Hoi, Salü or Tschau instead.</p><p>Source: <a href="https://bop.unibe.ch/linguistik-online/article/view/1426/2421">Linguistik online: Greeting rituals</a></p><button type="button" class="again">Try again</button></div>
+        <div class="feedback bad" hidden><strong tabindex="-1">Not quite: it’s Grüezi!</strong><p>Grüezi is the polite hello in much of German-speaking Switzerland, for people you address as Sie. Friends greet each other with Hoi, Salü or Tschau instead.</p><p>Source: <a href="https://bop.unibe.ch/linguistik-online/article/view/1426/2421">Linguistik online: Greeting rituals</a></p><button type="button" class="again">Try again</button></div>
+      </div>
+      <details class="nojs"><summary>Show the answer</summary><p><b>Grüezi!</b> Grüezi is the polite hello in much of German-speaking Switzerland, for people you address as Sie. Friends greet each other with Hoi, Salü or Tschau instead.</p><p>Source: <a href="https://bop.unibe.ch/linguistik-online/article/view/1426/2421">Linguistik online: Greeting rituals</a></p></details>
+    </div>
+  </div>
+</section>
+<section class="free band-ink" aria-labelledby="free-h">
+  <div class="wrap">
+    <span class="kicker">Free, private and open</span>
+    <h2 id="free-h">Nothing to pay, nothing to sign up for.</h2>
+    <ul class="tiles"><li class="rise"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><h3>Free</h3><p>No ads, no subscriptions and no in-app purchases.</p></li><li class="rise"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M3 3l18 18"/></svg><h3>No account</h3><p>Open the app and start. There’s nothing to sign up for.</p></li><li class="rise"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/></svg><h3>Works offline</h3><p>Everything is inside the app; only the official pages it links to need the internet.</p></li><li class="rise"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Your data stays with you</h3><p>Hoi collects no data. Your progress stays on your device, and you can save a backup file.</p></li><li class="rise"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><h3>Sources named</h3><p>Every answer names its source, usually an official Swiss page.</p></li><li class="rise"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Open source</h3><p>MIT licence. The code is <a href="https://github.com/valentinorusconi/hoi">on GitHub</a>.</p></li></ul>
+  </div>
+</section>
+<section class="honest" aria-labelledby="note-h">
+  <div class="wrap">
+    <div class="card rise">
+      <img src="img/murmi-face.webp" alt="" width="480" height="432" loading="lazy">
+      <div>
+        <span class="kicker">Good to know</span>
+        <h2 id="note-h">Researched, not official.</h2>
+        <p>The content was written with the help of AI and researched on official Swiss sources, and every answer names its source. People who know Switzerland haven’t reviewed all of it yet, rules often differ by canton and commune, and numbers change every year.</p>
+        <p>Hoi is not an official service: check deadlines and rules with the office in charge. Found something wrong or out of date? <a href="#contact">Tell us</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="help" id="help" aria-labelledby="help-h">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Help</span>
+      <h2 id="help-h">Questions and answers</h2>
+      <div class="faq"><details><summary>Where can I get Hoi?</summary><p>Hoi is coming to the App Store and Google Play. As soon as it’s there, you’ll find the links on this page.</p></details><details><summary>Where is my progress stored?</summary><p>Only on your device. The app has no account and sends nothing to us. Under <b>Settings › Your data</b> you can save a backup file and restore it on another device.</p></details><details><summary>How do reminders work?</summary><p>Pick a time under Settings. Hoi then reminds you once a day, unless you’ve already practised, and a week and a day before each deadline on your checklist. The reminders are scheduled on your device.</p></details><details><summary>Which languages?</summary><p>The app speaks English and German. Courses: Living in Switzerland (in English), Leben in der Schweiz (in German) and Swiss German &amp; German for English speakers.</p></details><details><summary>Does it work offline?</summary><p>Yes. Everything is inside the app; only the official pages it links to need the internet.</p></details><details><summary>Is it open source?</summary><p>Yes, under the MIT licence: <a href="https://github.com/valentinorusconi/hoi">github.com/valentinorusconi/hoi</a>.</p></details><details><summary>How do I report a mistake?</summary><p>In the app, use <b>Report a problem</b> in any exercise: it prepares an email with the details for you. Or write to us directly.</p></details></div>
+    </div>
+    <aside class="contact" id="contact" aria-labelledby="contact-h">
+      <h3 id="contact-h">Contact</h3>
+      <p>Questions, ideas, or something wrong or out of date?</p>
+      <a class="mail" href="mailto:vfrusconi@gmail.com?subject=Hoi">vfrusconi@gmail.com</a>
+      <ul>
+        <li><a href="https://github.com/valentinorusconi/hoi/issues">Open an issue on GitHub</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+<section class="final" aria-label="Hoi">
+  <div class="wrap">
+    <div>
+      <p>See you soon in the App Store and on Google Play.</p>
+      <p class="big" aria-hidden="true">Hoi!</p>
+    </div>
+    <img src="img/murmi-face.webp" alt="" width="480" height="432" loading="lazy">
+  </div>
+</section>
 </main>
+<footer class="site band-ink">
+  <div class="wrap">
+    <nav aria-label="More about Hoi">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://github.com/valentinorusconi/hoi">GitHub</a>
+      <a href="https://github.com/valentinorusconi/hoi/blob/main/LICENSE">MIT licence</a>
+      <a href="https://hoi.valentinorusconi.com/de/" hreflang="de" lang="de">Deutsch</a>
+    </nav>
+    <p>Hoi is an independent project by Valentino Rusconi. It is not affiliated with the Swiss Confederation, any canton or commune, or any organisation it links to.</p>
+    <small>Murmi and the illustrations were made with AI (Higgsfield). Fonts: Fredoka and Nunito, SIL Open Font License. The screenshots show the real app.</small>
+  </div>
+</footer>
 </body>
 </html>
