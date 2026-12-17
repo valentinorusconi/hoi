@@ -9,6 +9,7 @@ import { preferredUi, uiLanguages } from './lang'
 import { CourseChoice } from './Path'
 import { enablePush, preparePush, pushSupport } from './push'
 import './welcome.css'
+import { native } from './native'
 
 /** What to do once the welcome screen is complete. */
 export type Begin = 'lesson' | 'placement'
@@ -75,7 +76,7 @@ export function Welcome({ learner, done }: { learner: Learner; done: (begin: Beg
               setStep(1)
             }}/>)}</div>
         </section>)}
-        <button className="link" onClick={() => setAccount(true)}>{t.welcome.account}</button>
+        {!native && <button className="link" onClick={() => setAccount(true)}>{t.welcome.account}</button>}
       </>}
       {step === 0 && account && <>
         <h1 ref={heading} tabIndex={-1}>{t.auth.login}</h1>

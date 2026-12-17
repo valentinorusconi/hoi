@@ -1,3 +1,4 @@
+import { native } from './native'
 import { api } from './account'
 import { ApiError } from './account/api'
 import { dateKey } from './progress'
@@ -6,7 +7,8 @@ import { dateKey } from './progress'
 // The service worker shows the text saved by offline.ts savePrefs().
 
 export function pushSupport(): 'yes' | 'install' | 'no' {
-  if (typeof window === 'undefined' || !import.meta.env.PROD) return 'no'
+  // The store apps have no server; they remind with local notifications (src/reminders.ts).
+  if (typeof window === 'undefined' || !import.meta.env.PROD || native) return 'no'
   if ('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window) return 'yes'
   // iOS offers push only to web apps added to the Home Screen.
   return /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'install' : 'no'

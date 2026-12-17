@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Bell, ChevronRight, Download, Info, KeyRound, LogOut, Map, Settings2, Snowflake, Timer, Trash2, Upload } from 'lucide-react'
 import { Art } from './Art'
 import { Avatar, avatars } from './Community'
-import { repository } from './config'
+import { repository, site } from './config'
 import { errorText } from './i18n'
 import { offlineReady } from './offline'
 import { buy, daily, fresh, parseProgress, prices, type Item, type Progress } from './progress'
@@ -11,6 +11,7 @@ import { Calendar } from './Shell'
 import { chime } from './study'
 import { Dialog, Meter, useApp } from './ui'
 import './settings.css'
+import { native, notificationsAllowed, saveFile } from './native'
 
 export function Shop() {
   const { p, update, toast, t } = useApp()
@@ -83,7 +84,7 @@ export function More() {
   return <Dialog title={t.more.title} close={() => open(null)}>
     <div>
       <button className="list-item" onClick={() => open('course')}><Map color="var(--mint)"/><div>{t.more.course}</div><ChevronRight/></button>
-      <button className="list-item" onClick={() => go('ranglisten')}><Art name="cup" size={25}/><div>{t.more.leagues}</div><ChevronRight/></button>
+      {!native && <button className="list-item" onClick={() => go('ranglisten')}><Art name="cup" size={25}/><div>{t.more.leagues}</div><ChevronRight/></button>}
       <button className="list-item" onClick={() => go('shop')}><Art name="shop" size={25}/><div>{t.nav.shop}</div><ChevronRight/></button>
       <button className="list-item" onClick={() => open('setup')}><Timer color="var(--sky)"/><div>{t.more.goal}</div><ChevronRight/></button>
       <button className="list-item" onClick={() => go('einstellungen')}><Settings2/><div>{t.nav.settings}</div><ChevronRight/></button>
@@ -107,20 +108,35 @@ export function About() {
   return <Dialog title={t.about.title} close={() => open(null)}>
     <img src="/mascot.webp" className="mini-mascot" alt={t.about.alt}/>
     <p>{t.about.hello}</p>
-    <p>{t.about.free}</p>
-    <h3>{t.about.phone}</h3>
-    <p>{t.about.install}</p>
+    <p>{native ? t.about.freeApp : t.about.free}</p>
+    {!native && <><h3>{t.about.phone}</h3><p>{t.about.install}</p></>}
     <p role="status" className="sub">{offline ? t.about.ready : t.about.pending}</p>
-    <div className="row">
-      {import.meta.env.PROD && <a className="link" href="/licenses.txt" target="_blank" rel="noopener">{t.about.licenses}</a>}
+    <div className="row about-links">
+      {import.meta.env.PROD && !native && <a className="link" href="/licenses.txt" target="_blank" rel="noopener">{t.about.licenses}</a>}
       {repository && <a className="link" href={repository} target="_blank" rel="noopener">{t.about.source}</a>}
+      {native && site && <a className="link" href={site + t.about.privacyPage} target="_blank" rel="noopener">{t.about.privacy}</a>}
     </div>
+    {native && <Licenses/>}
     <button className="primary" onClick={() => open('course')}>{t.about.toCourse}</button>
   </Dialog>
 }
 
+/** In the store apps a link to the file would replace the app's page, so the notices open in place. */
+function Licenses() {
+  const { t } = useApp()
+  const [text, setText] = useState('')
+  return <details className="licenses" onToggle={e => {
+    if (e.currentTarget.open && !text) void fetch('/licenses.txt').then(r => r.text()).then(setText).catch(() => {})
+  }}>
+    <summary className="link">{t.about.licenses}</summary>
+    <pre tabIndex={0}>{text || t.common.wait}</pre>
+  </details>
+}
+
 function Reminders({ time }: { time: string }) {
   const { course, t, toast } = useApp()
+  // The store apps notify on their own, after asking once (see Settings).
+  if (native) return <small className="sub">{t.settings.notify}</small>
   const support = pushSupport()
   const [on, setOn] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -211,12 +227,7 @@ export function Settings() {
   const [settings, setSettings] = useState(p.settings)
   const [incoming, setIncoming] = useState<Progress>()
   function download() {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(p)], { type: 'application/json' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'hoi.json'
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    void saveFile('hoi.json', JSON.stringify(p), 'application/json', t.settings.backup)
   }
   async function load(file?: File) {
     if (!file) return
@@ -226,7 +237,9 @@ export function Settings() {
       setIncoming(data)
     } catch { toast(t.settings.invalid) }
   }
-  const toggles = [['sound', t.settings.sound], ['autoSpeak', t.settings.autoSpeak], ['mic', t.settings.mic]] as const
+  // The store apps have no speech recognition, so speaking exercises are typed there.
+  const toggles = native ? [['sound', t.settings.sound], ['autoSpeak', t.settings.autoSpeak]] as const
+    : [['sound', t.settings.sound], ['autoSpeak', t.settings.autoSpeak], ['mic', t.settings.mic]] as const
   return <div className="stack">
     <h1>{t.settings.title}</h1>
     <form className="stack" onSubmit={e => {
@@ -234,6 +247,8 @@ export function Settings() {
       update(p => ({ ...p, name: name.trim() || 'Gast', avatar, settings: { ...settings, goal: p.settings.goal } }))
       void updatePush(settings.reminder, course.from).catch(() => {})
       toast(t.settings.saved)
+      // Setting a reminder time is when the app asks for permission to notify.
+      if (native && settings.reminder) void notificationsAllowed(true).then(allowed => { if (!allowed) toast(t.settings.notifyBlocked) })
     }}>
       <div className="panel group">
         <label className="field">{t.settings.name}<input value={name} onChange={e => setName(e.target.value)} maxLength={30} placeholder={t.profile.guest}/></label>
@@ -258,7 +273,7 @@ export function Settings() {
         {toggles.map(([k, label]) => <label key={k} className="spread">{label}
           <input type="checkbox" role="switch" checked={settings[k]} onChange={e => setSettings({ ...settings, [k]: e.target.checked })}/>
         </label>)}
-        <small className="sub">{t.settings.speechNote}</small>
+        {!native && <small className="sub">{t.settings.speechNote}</small>}
         <label className="field"><span className="row"><Bell size={19}/>{t.settings.reminder}</span>
           {/* Reminders after 23:00 couldn't be delivered on the same day. */}
           <input type="time" max="22:59" value={settings.reminder} onChange={e => setSettings({ ...settings, reminder: e.target.value })}/>

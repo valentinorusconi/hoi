@@ -5,7 +5,7 @@
 }
 .practice-center { container: practice / inline-size; min-width: 0; gap: 22px; }
 .practice-center small { display: block; color: var(--muted); }
-.practice-center [tabindex="-1"] { scroll-margin-top: 78px; outline: none; }
+.practice-center [tabindex="-1"] { scroll-margin-top: calc(78px + var(--safe-top)); outline: none; }
 .practice-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .practice-head small { text-align: right; }
 .practice-back {

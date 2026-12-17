@@ -6,6 +6,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4398',
     channel: process.env.CHROME_CHANNEL || undefined,
+    // Chrome would otherwise use the computer's language; german.spec.ts sets its own.
+    locale: 'en-GB',
     reducedMotion: 'reduce',
   },
   webServer: {

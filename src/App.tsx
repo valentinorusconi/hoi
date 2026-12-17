@@ -10,7 +10,10 @@ import { locales, preferredUi } from './lang'
 import { LessonView, Results } from './Lesson'
 import { savePrefs, warmCourse, onUpdate, applyUpdate } from './offline'
 import { CourseOverview, Guide, LessonInfo, Path, placement, Treasure } from './Path'
-import { dayName, Handbook, pressing } from './Handbook'
+import { dayName, pressing } from './Deadlines'
+import { native, onBack, schedule, systemBars } from './native'
+import { reminders } from './reminders'
+import { useGuide } from './guide'
 import { Practice } from './practice'
 import { complete, courseOf, daily, dateKey, type Result } from './progress'
 import { markPracticed, updatePush } from './push'
@@ -22,6 +25,7 @@ import { AppContext, type Overlay, type Page, pages } from './ui'
 import { Welcome, type Begin } from './Welcome'
 
 const Conversation = lazy(() => import('./conversation').then(m => ({ default: m.Conversation })))
+const Handbook = lazy(() => import('./Handbook').then(m => ({ default: m.Handbook })))
 
 function PopUp({ content }: { content: Overlay }) {
   if (typeof content === 'string') {
@@ -47,8 +51,9 @@ function useTheme(theme: 'system' | 'light' | 'dark') {
     root.dataset.theme = theme
     const dark = matchMedia('(prefers-color-scheme: dark)')
     const paint = () => {
-      const color = theme === 'dark' || theme === 'system' && dark.matches ? '#131f24' : '#ffffff'
-      document.querySelectorAll('meta[name=theme-color]').forEach(meta => meta.setAttribute('content', color))
+      const night = theme === 'dark' || theme === 'system' && dark.matches
+      document.querySelectorAll('meta[name=theme-color]').forEach(meta => meta.setAttribute('content', night ? '#131f24' : '#ffffff'))
+      systemBars(night)
     }
     paint()
     dark.addEventListener('change', paint)
@@ -175,12 +180,43 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
     selectVoice(course.id, locales[course.to], course.kind === 'guide', course.silent)
     if (course.kind !== 'guide') warmCourse(course.id)
   }, [course, t])
+  const guide = useGuide(course.from)
+  const practised = daily(p).lessons > 0
+  useEffect(() => {
+    // The store apps schedule their own notifications: the daily reminder and the checklist's deadlines.
+    if (!native) return
+    const id = setTimeout(() => void schedule(reminders(p, guide, t)).catch(() => {}), 800)
+    return () => clearTimeout(id)
+    // Only these parts of the progress change what is scheduled.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.settings.reminder, practised, p.newcomer, guide, t])
+  const back = useRef<() => boolean>(() => false)
+  back.current = () => {
+    // Android's back button: close a dialog, leave a lesson (it asks first), or go back to the path.
+    const dialog = document.querySelector('dialog[open]')
+    if (dialog) {
+      // Dialogs close through their own cancel handler, like with the Escape key.
+      if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) (dialog as HTMLDialogElement).close()
+      return true
+    }
+    const leave = document.querySelector<HTMLButtonElement>(`button[aria-label="${CSS.escape(t.lesson.exit)}"]`)
+    if (activity && leave) return leave.click(), true
+    if (activity) return exit(), true
+    if (page !== 'lernen') return go('lernen'), true
+    return false
+  }
+  useEffect(() => {
+    let off = () => {}
+    let active = true
+    void onBack(() => back.current()).then(remove => { if (active) off = remove; else remove() })
+    return () => { active = false; off() }
+  }, [])
   useEffect(() => {
     // The daily notification names a checklist deadline that has passed or is due within a week.
-    const next = pressing(p.newcomer)
+    const next = pressing(p.newcomer, guide)
     savePrefs(next?.due ? { title: t.reminder.checklist, body: `${t.handbook.by(dayName(next.due, t.locale))}: ${next.task.title}` }
       : { title: t.reminder.title, body: t.reminder.body })
-  }, [t, p.newcomer])
+  }, [t, p.newcomer, guide])
   useEffect(() => {
     // The first lesson or the placement test chosen on the welcome screen.
     if (!begin) return
@@ -220,7 +256,8 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
   }, [p, t, course])
   const c = courseOf(p, course.id)
   const screens = {
-    lernen: <Path target={target}/>, ratgeber: <Handbook/>, ranglisten: <Leagues/>, missionen: <Missions/>, shop: <Shop/>,
+    lernen: <Path target={target}/>, ranglisten: <Leagues/>,
+    ratgeber: <Suspense fallback={<p role="status" className="sub">{t.course.loading}</p>}><Handbook/></Suspense>, missionen: <Missions/>, shop: <Shop/>,
     profil: <Profile/>, einstellungen: <Settings key={learner.username}/>,
     ueben: <Practice p={p} state={c} update={update} course={course} t={t} study={(title, exercises, mode = 'practice') =>
       start({ course: course.id, title, exercises, mode, id: 'practice' })} onTalk={() => start({ conversation: Date.now() })}/>,

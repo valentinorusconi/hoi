@@ -6,6 +6,7 @@ import { errorText, type Messages } from './i18n'
 import { courseOf, promoteAt, weekly } from './progress'
 import { LeagueBadge } from './Shell'
 import { Dialog, Meter, useApp } from './ui'
+import { native } from './native'
 
 export const avatars = ['mascot', 'profile', 'ice', 'cup', 'bolt', 'heart', 'book', 'gem'] as const
 
@@ -231,8 +232,9 @@ export function Profile() {
         {username && <button className="icon-btn" aria-label={t.profile.sync} onClick={retry}><RefreshCw size={19}/></button>}
       </header>
       <p className="sub">{t.status[status]}</p>
-      {!username && <button className="primary" onClick={() => open('auth')}>{t.auth.both}</button>}
-      <button className="secondary" onClick={() => go('ranglisten')}><Users size={20}/> {t.profile.friends}</button>
+      {/* Accounts, friends and leaderboards need the server, which the store apps don't have. */}
+      {!native && !username && <button className="primary" onClick={() => open('auth')}>{t.auth.both}</button>}
+      {!native && <button className="secondary" onClick={() => go('ranglisten')}><Users size={20}/> {t.profile.friends}</button>}
     </section>
     <section className="panel">
       <h2>{t.profile.achievements}</h2>

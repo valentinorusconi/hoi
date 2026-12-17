@@ -9,3 +9,10 @@ data/
 .DS_Store
 playwright-report/
 test-results/
+
+# Store screenshots are made with STORE=1 npx playwright test store (deploy/STORES.md).
+store/screenshots/
+build/
+
+# Store images made from assets/ and the screenshots
+store/play-icon-512.png

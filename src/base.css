@@ -106,6 +106,12 @@
 * { box-sizing: border-box; }
 body, p, h1, h2, h3, h4, ul, ol, figure { margin: 0; }
 body { background: var(--bg); }
+/* In the store apps and installed web apps the page runs under the status bar: keep content clear of
+   it, and cover it so scrolled content doesn't pass under the clock. */
+:root { --safe-top: env(safe-area-inset-top, 0px); }
+body::before {
+  content: ''; position: fixed; z-index: 20; inset: 0 0 auto; height: var(--safe-top); background: var(--bg); pointer-events: none;
+}
 html:has(dialog[open]) { overflow: hidden; }
 h1, h2, h3, h4 { font-weight: 900; letter-spacing: -.02em; line-height: 1.2; }
 h1 { font-size: 29px; }
@@ -184,10 +190,10 @@ button:is(.primary, .secondary, .action):active:not(:disabled) { transform: tran
 .list-item + .list-item { border-top: 2px solid var(--line-soft); }
 button.list-item:hover { color: var(--link); }
 .list-item > div { flex: 1; }
-.splash { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; }
+.splash { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: calc(24px + var(--safe-top)) 24px 24px; text-align: center; }
 .splash img { width: 120px; animation: bob 1.6s ease-in-out infinite; }
 .update {
-  position: fixed; z-index: 31; inset: 12px 12px auto; margin: auto; width: fit-content; max-width: calc(100% - 24px);
+  position: fixed; z-index: 31; inset: calc(12px + var(--safe-top)) 12px auto; margin: auto; width: fit-content; max-width: calc(100% - 24px);
   display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 18px; border-radius: 16px;
   background: var(--surface); border: 2px solid var(--line); box-shadow: 0 8px 24px rgb(0 0 0 / .14);
   animation: appear .24s ease-out;

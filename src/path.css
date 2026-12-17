@@ -1,5 +1,5 @@
-.path-unit { position: relative; --edge: color-mix(in srgb, var(--unit) 82%, #702900); scroll-margin-top: 0; }
-.banner-holder { position: sticky; top: 0; z-index: 4; padding: 28px 0 0; background: var(--bg); }
+.path-unit { position: relative; --edge: color-mix(in srgb, var(--unit) 82%, #702900); scroll-margin-top: var(--safe-top); }
+.banner-holder { position: sticky; top: var(--safe-top); z-index: 4; padding: 28px 0 0; background: var(--bg); }
 .unit-banner {
   background: var(--unit); border-radius: 19px; border-bottom: 5px solid var(--edge);
   color: white; display: flex; align-items: center; justify-content: space-between;
@@ -115,6 +115,6 @@
   .step { height: 99px; }
 }
 @media(max-width: 900px) {
-  .banner-holder { top: 60px; padding-top: 8px; }
-  .path-unit { scroll-margin-top: 60px; }
+  .banner-holder { top: calc(60px + var(--safe-top)); padding-top: 8px; }
+  .path-unit { scroll-margin-top: calc(60px + var(--safe-top)); }
 }

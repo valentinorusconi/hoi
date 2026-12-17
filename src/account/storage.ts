@@ -1,3 +1,4 @@
+import { mirror } from '../native'
 import { fresh, parseProgress, refresh, type Progress } from '../progress'
 
 export type Remote = { username: string, p: Progress, revision: number }
@@ -77,6 +78,8 @@ export function createStorage() {
       if (raw) localStorage.setItem(key, raw)
       else localStorage.removeItem(key)
       temporary.delete(key)
+      // In the store apps, also into a file the operating system doesn't clear.
+      mirror(key, raw)
       return true
     } catch {
       // Keep this tab's copy, including deletions, over any stale disk data.

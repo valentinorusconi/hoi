@@ -121,6 +121,8 @@ export const it: Messages = {
       translation: 'La traduzione o la spiegazione è sbagliata', other: 'Altro' },
     comment: 'Commento (facoltativo)', thanks: 'Grazie! La tua segnalazione aiuta a migliorare il corso.',
     queued: 'Grazie! La segnalazione verrà inviata appena il server sarà raggiungibile.',
+    email: 'Invia per e-mail',
+    onGithub: 'Segnala su GitHub',
     github: 'Preferisco segnalarlo pubblicamente su GitHub',
   },
   shop: {
@@ -148,12 +150,15 @@ export const it: Messages = {
   more: { title: 'Altro', course: 'Corso e test di livello', leagues: 'Classifiche e amici', goal: 'Obiettivo giornaliero' },
   about: {
     title: 'Informazioni su Hoi', alt: 'Murmi, la marmotta',
-    hello: 'Hoi! Sono Murmi. Con brevi lezioni ti aiuto a sentirti a casa in Svizzera. Tocca la stella arancione per iniziare.',
+    hello: 'Hoi! Sono Murmi. Con brevi lezioni ti aiuto a sentirti a casa in Svizzera. Per iniziare, tocca la lezione evidenziata sul percorso.',
     free: 'Hoi è un progetto libero e open source. Come ospite studi su questo dispositivo. Con un account puoi sincronizzare i tuoi progressi.',
+    freeApp: 'Hoi è un progetto libero e open source. I tuoi progressi restano su questo dispositivo.',
     phone: 'Sul telefono', install: 'Apri il menu del browser e scegli “Installa app”, oppure “Aggiungi alla schermata Home” nel menu di condivisione.',
     ready: 'Pronto per l’uso offline: il corso e l’audio sono salvati su questo dispositivo.',
     pending: 'Per usarlo offline, il browser deve prima salvare il corso e l’audio.',
     licenses: 'Licenze', source: 'Codice sorgente', toCourse: 'Vai al corso',
+    // The privacy policy exists in English and German.
+    privacy: 'Privacy (in inglese)', privacyPage: 'privacy.html',
   },
   settings: {
     title: 'Impostazioni', name: 'Nome visualizzato', avatar: 'Immagine del profilo',
@@ -163,9 +168,11 @@ export const it: Messages = {
     speechNote: 'Il corso include esempi audio. Negli esercizi di pronuncia il browser può inviare l’audio al suo servizio di riconoscimento vocale.',
     theme: 'Aspetto', themes: { system: 'Come il dispositivo', light: 'Chiaro', dark: 'Scuro' },
     reminder: 'Promemoria giornaliero', reminderNote: 'Lascia vuoto per disattivarlo.',
+    notify: 'Hoi ti manda una notifica a quest’ora, a meno che tu non abbia già fatto pratica quel giorno.',
     push: 'Avvisami anche quando Hoi è chiuso',
     pushOn: (time: string) => `Notifiche attivate per le ${time}.`,
     pushBlocked: 'Le notifiche sono bloccate. Consentile nelle impostazioni del browser.',
+    notifyBlocked: 'Le notifiche per Hoi sono disattivate. Consentile nelle impostazioni del dispositivo.',
     pushIos: 'Su iPhone e iPad le notifiche funzionano dopo aver aggiunto Hoi alla schermata Home.',
     pushUnavailable: 'Le notifiche non sono disponibili qui.',
     pushOpen: 'Senza notifiche, Hoi ti ricorda di studiare mentre l’app è aperta.',
@@ -297,6 +304,7 @@ export const it: Messages = {
     setup: {
       title: 'La tua checklist d’arrivo',
       text: 'Racconta a Murmi qualcosa del tuo trasloco. Le scadenze contano dal giorno in cui sei arrivato o hai traslocato. Tutto resta su questo dispositivo, a meno che tu non lo sincronizzi con un account.',
+      textApp: 'Racconta a Murmi qualcosa del tuo trasloco. Le scadenze contano dal giorno in cui sei arrivato o hai traslocato. Tutto resta su questo dispositivo.',
       arrival: 'Giorno di arrivo (o del trasloco)', canton: 'Cantone', choose: 'Scegli il tuo cantone',
       origin: 'Cittadinanza', eu: 'Un paese dell’UE o dell’AELS', other: 'Un altro paese',
       work: 'Lavoro', employed: 'Dipendente', self: 'Indipendente', none: 'Non lavoro', workNote: 'Rientra in «Non lavoro» anche chi studia, si occupa della famiglia o è in pensione.',
@@ -312,6 +320,7 @@ export const it: Messages = {
     due: { before: 'Prima dell’arrivo', soon: 'Appena possibile', ongoing: 'Quando ti riguarda' },
     mark: (title: string) => `Segna come fatto: ${title}`, unmark: (title: string) => `Segna come da fare: ${title}`,
     learn: 'Scopri di più',
+    notify: 'Hoi ti ricorda inoltre ogni scadenza con una notifica una settimana e un giorno prima.',
     localRule: (canton: string, days: number) => `${canton}: entro ${days} giorni dal trasloco`,
     search: 'Cerca nella guida', searchLabel: 'Cerca numeri d’emergenza, spiegazioni, termini svizzeri e risposte',
     emergency: 'Numeri d’emergenza', none: 'Nessun risultato. Prova un’altra parola.',

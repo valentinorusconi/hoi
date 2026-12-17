@@ -2,10 +2,12 @@ import { useState, type ReactNode } from 'react'
 import { Check, ChevronRight, Settings2, Snowflake } from 'lucide-react'
 import { Art, courseArt } from './Art'
 import { daily, claimQuest, dateKey, monthlyQuests, promoteAt, quests, weekly, type Progress } from './progress'
-import { ChecklistCard, pressing } from './Handbook'
+import { ChecklistCard, pressing } from './Deadlines'
+import { useGuide } from './guide'
 import { Meter, type Page, useApp, Voice } from './ui'
 import { chime } from './study'
 import './shell.css'
+import { native } from './native'
 
 export const links = [
   ['lernen', 'home', 'learn'], ['ratgeber', 'clipboard', 'handbook'], ['ueben', 'practice', 'practice'], ['ranglisten', 'cup', 'leagues'],
@@ -13,15 +15,15 @@ export const links = [
 ] as const
 
 function Nav({ page }: { page: Page }) {
-  const { go, open, p, t } = useApp()
+  const { go, open, p, t, course } = useApp()
   const d = daily(p)
   const reward = quests.some(q => !d.claimed.includes(q.id) && d[q.id] >= q.target)
-  const deadline = !!pressing(p.newcomer)
+  const deadline = !!pressing(p.newcomer, useGuide(course.from))
   return <nav className="sidebar" aria-label={t.nav.menu}>
     <button className="logo" aria-label={t.nav.home} onClick={() => go('lernen')}>
       <img src="/logo.webp" alt=""/>hoi
     </button>
-    {links.map(([id, icon, key]) => {
+    {links.filter(([id]) => !native || id !== 'ranglisten').map(([id, icon, key]) => {
       const dot = id === 'missionen' ? reward : id === 'ratgeber' && deadline
       // The button's own label hides anything inside it from screen readers, so name the dot here.
       return <button key={id} aria-label={dot ? `${t.nav[key]}, ${id === 'ratgeber' ? t.nav.deadline : t.nav.reward}` : t.nav[key]}
@@ -163,7 +165,7 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
         <div className="rail-panels">
           {page !== 'ratgeber' && <ChecklistCard/>}
           {page !== 'missionen' && <Quests short/>}
-          {page !== 'ranglisten' && <LeagueCard/>}
+          {!native && page !== 'ranglisten' && <LeagueCard/>}
           {page !== 'missionen' && <WordCard/>}
           <footer className="rail-links">
             <button onClick={() => open('about')}>{t.nav.about}</button>

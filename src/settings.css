@@ -37,3 +37,8 @@ input[role=switch]:checked::before { transform: translateX(20px); }
   .user-head { gap: 6px; }
   .user-head > img,.user-head > svg { width: 58px; height: 58px; }
 }
+.about-links { flex-wrap: wrap; gap: 8px 18px; }
+.licenses summary { cursor: pointer; list-style: none; width: fit-content; }
+.licenses summary::-webkit-details-marker { display: none; }
+.licenses summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+.licenses pre { margin-top: 10px; max-height: 40vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.45; color: var(--muted); }

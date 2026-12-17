@@ -1,5 +1,7 @@
 // Client side of the service worker built by offline.mjs.
 
+import { native } from './native'
+
 const listeners = new Set<() => void>()
 let waiting: ServiceWorker | null = null
 let applying = false
@@ -7,6 +9,7 @@ let applying = false
 let replaced = false
 
 export function registerWorker() {
+  if (native) return
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
   // The first install also takes control; only an update replaces a worker.
   const updating = !!navigator.serviceWorker.controller
@@ -70,7 +73,7 @@ async function voiceFiles(course: string) {
 let warming = ''
 /** Download the audio of the active course in the background so it also plays offline. */
 export function warmCourse(course: string) {
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator) || warming === course) return
+  if (native || !import.meta.env.PROD || !('serviceWorker' in navigator) || warming === course) return
   if (!navigator.serviceWorker.controller) {
     // On the first visit the worker takes control a moment after it is installed.
     navigator.serviceWorker.addEventListener('controllerchange', () => warmCourse(course), { once: true })
@@ -91,6 +94,8 @@ export function warmCourse(course: string) {
 
 /** The app, the course and its audio (if it has any) are stored for offline use. */
 export async function offlineReady(course: string, audio = true) {
+  // The store apps carry everything inside.
+  if (native) return true
   if (!import.meta.env.PROD || !('serviceWorker' in navigator) || typeof caches === 'undefined') return false
   const registration = await navigator.serviceWorker.getRegistration()
   if (!registration?.active) return false

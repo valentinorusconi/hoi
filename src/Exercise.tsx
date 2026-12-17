@@ -7,6 +7,7 @@ import type { Messages } from './i18n'
 import { letters, locales, type Language } from './lang'
 import { answer, chime, grade, lexicon, shuffle, tokens, type Task, type Verdict } from './study'
 import { useApp, Voice } from './ui'
+import { native } from './native'
 
 function Transcript({ pairs, help }: { pairs: Pair[]; help: boolean }) {
   const { course } = useApp()
@@ -77,7 +78,8 @@ function Speaking({ lang, t, change, fallback }: { lang: Language; t: Messages; 
   }, [])
   function listen() {
     const host = window as Window & { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition }
-    const Engine = host.SpeechRecognition ?? host.webkitSpeechRecognition
+    // App web views don't offer reliable speech recognition, so the store apps type instead.
+    const Engine = native ? undefined : host.SpeechRecognition ?? host.webkitSpeechRecognition
     if (!Engine) return fallback()
     stopSpeech()
     try {
