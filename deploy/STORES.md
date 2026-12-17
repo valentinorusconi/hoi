@@ -6,8 +6,8 @@ The store apps wrap the production build with [Capacitor](https://capacitorjs.co
 | --- | --- |
 | App ID | `io.github.valentinorusconi.hoi` (both stores) |
 | Apple team | `L52U6YUS4D` |
-| Support page | https://valentinorusconi.github.io/hoi/ (`docs/`, GitHub Pages) |
-| Privacy policy | https://valentinorusconi.github.io/hoi/privacy.html, German `de/datenschutz.html` |
+| Website and support page | https://hoi.valentinorusconi.com/ (`docs/`, GitHub Pages; custom domain via a Netlify DNS CNAME `hoi` → `valentinorusconi.github.io`, HTTPS enforced). The old address https://valentinorusconi.github.io/hoi/ redirects there; builds up to 0.2.0 (1) and the store listings still use it. |
+| Privacy policy | https://hoi.valentinorusconi.com/privacy.html, German `de/datenschutz.html` |
 | Contact | vfrusconi@gmail.com |
 
 ## Build

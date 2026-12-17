@@ -48,7 +48,7 @@ Choose **Install app**, or **Share → Add to Home Screen** on iPhone. The app a
 
 ## Apps for iPhone, iPad and Android
 
-[Capacitor](https://capacitorjs.com) packages the same build as an app for the App Store and Google Play (`ios/`, `android/`). The apps need no server, so they leave out accounts, leaderboards and push: progress stays on the device and is also copied to the app's own files, reminders and checklist deadlines are local notifications, a problem report opens an email or a GitHub issue, and speaking exercises are typed. Android's back button closes dialogs and asks before leaving a lesson. [deploy/STORES.md](deploy/STORES.md) describes how to build, sign and release them, with the store texts; the [help](https://valentinorusconi.github.io/hoi/) and [privacy](https://valentinorusconi.github.io/hoi/privacy.html) pages are published from `docs/`.
+[Capacitor](https://capacitorjs.com) packages the same build as an app for the App Store and Google Play (`ios/`, `android/`). The apps need no server, so they leave out accounts, leaderboards and push: progress stays on the device and is also copied to the app's own files, reminders and checklist deadlines are local notifications, a problem report opens an email or a GitHub issue, and speaking exercises are typed. Android's back button closes dialogs and asks before leaving a lesson. [deploy/STORES.md](deploy/STORES.md) describes how to build, sign and release them, with the store texts; the [help](https://hoi.valentinorusconi.com/) and [privacy](https://hoi.valentinorusconi.com/privacy.html) pages are published from `docs/`.
 
 ## Data and privacy
 
@@ -60,7 +60,7 @@ Guest progress stays in the browser; export a backup before clearing site data. 
 
 See [server/README.md](server/README.md). Deleting an account removes it, its reports and its reminders from the server and keeps the progress on the device as a guest.
 
-The apps for iPhone, iPad and Android collect no data and send nothing anywhere; see their [privacy policy](https://valentinorusconi.github.io/hoi/privacy.html).
+The apps for iPhone, iPad and Android collect no data and send nothing anywhere; see their [privacy policy](https://hoi.valentinorusconi.com/privacy.html).
 
 ## Develop
 
