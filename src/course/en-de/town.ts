@@ -1,0 +1,116 @@
+import { bank, choice, gap, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+// Swiss German (recognition only, text only): Wo isch de Bahnhof?; Es isch nöd wiit;
+// Grad us und dänn links.
+const w = {
+  station: pair('der Bahnhof', 'the train station'),
+  lake: pair('der See', 'the lake'),
+  oldTown: pair('die Altstadt', 'the old town'),
+  bridge: pair('die Brücke', 'the bridge'),
+  where: pair('Wo ist der Bahnhof?', 'Where is the train station?'),
+  tram: pair('das Tram', 'the tram'),
+  stop: pair('die Haltestelle', 'the stop'),
+  velo: pair('das Velo', 'the bike'),
+  park: pair('parkieren', 'to park'),
+  sidewalk: pair('das Trottoir', 'the sidewalk'),
+  left: pair('links', 'left'),
+  right: pair('rechts', 'right'),
+  straight: pair('geradeaus', 'straight ahead'),
+  light: pair('die Ampel', 'the traffic light'),
+  getOff: pair('Wo muss ich aussteigen?', 'Where do I get off?'),
+  notFar: pair('Es isch nöd wiit.', 'It’s not far.'),
+  whereSG: pair('Wo isch de Bahnhof?', 'Where’s the train station?'),
+  howLake: pair('Wie komme ich zum See?', 'How do I get to the lake?'),
+  far: pair('Ist es weit?', 'Is it far?'),
+  foot: pair('zu Fuss', 'on foot'),
+  hairdresser: pair('der Coiffeur', 'the hairdresser'),
+  bus: pair('der Bus', 'the bus'),
+  street: pair('die Strasse', 'the street'),
+  thanksLot: pair('Vielen Dank!', 'Thanks a lot!'),
+}
+
+export const town: Unit = {
+  id: 'town',
+  title: 'Find your way',
+  tips: [
+    { title: 'Swiss street words', text: 'In Switzerland, the tram is “das Tram” (in Germany: “die Tram” or “die Strassenbahn”), a bike is a “Velo” (VEH-lo), and the sidewalk is the “Trottoir” (TROT-twahr). Swiss drivers and cyclists “parkieren,” where Germans “parken.”' },
+    { title: 'Asking the way', text: 'Start with “Entschuldigung” – or “Exgüsi” in Swiss German. Then ask “Wo ist …?” or “Wie komme ich zum …?” In the answer, listen for three words: “links,” “rechts” and “geradeaus.”' },
+    { title: 'Zum or zur?', text: '“Zu dem” shortens to “zum,” and “zu der” to “zur”: “zum See,” “zum Bahnhof,” but “zur Altstadt,” “zur Haltestelle.” For towns and cities, use “nach”: “nach Bern.”' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('town-places', 'Places in town', 'star', [
+      choice(w.station, ['the bus stop', 'the old town'], '“Bahn” means railway and “Hof” yard. The main station is the “Hauptbahnhof” – in Zurich, everyone just says “HB” (hah-BAY).'),
+      choice(w.lake, ['the sea', 'the bridge'], '“Der See” is a lake – Zurich, Lucerne and Geneva each sit on one. Careful: “die See” means the sea!'),
+      choice(w.oldTown, ['the new town', 'the main street'], '“Alt” means old and “Stadt” town. Bern’s Altstadt is a UNESCO World Heritage Site.'),
+      choice(w.bridge, ['the street', 'the lake'], '“Die Brücke” is the bridge. Lucerne’s wooden Kapellbrücke is one of the oldest covered bridges in Europe.'),
+      match([w.station, w.lake, w.oldTown, w.bridge], 'Learn the articles too: der Bahnhof, der See, die Altstadt, die Brücke.'),
+      speak(w.where, '“Wo” means “where” and sounds like “voh.” Let your voice drop at the end of a question with a question word.'),
+      bank(pair('Wo ist der See?', 'Where is the lake?'), ['wie', 'die'], '“Wo” asks “where.” And remember: the lake is “der See.”'),
+    ]),
+    lesson('town-transport', 'Tram, bus and Velo', 'star', [
+      choice(w.tram, ['the train', 'the bus'], 'In Switzerland it’s “das Tram” – Germans say “die Tram” or “die Strassenbahn.” Zurich, Bern and Basel all have big tram networks.'),
+      choice(w.stop, ['the station', 'the traffic light'], '“Halten” means to stop, and “Stelle” is a place. Every tram and bus stop has its own name.'),
+      choice(w.velo, ['the car', 'the scooter'], '“Velo” is the Swiss word for bike, from French “vélo.” Germans say “Fahrrad.” Say it with an English v: “VEH-lo.”'),
+      choice(w.park, ['to walk', 'to pay'], 'Swiss people “parkieren”; Germans “parken.” There are more -ieren verbs like this, such as “grillieren.”'),
+      gap(pair('Ich fahre mit dem Velo.', 'I’m going by bike.'), 'dem', ['der', 'das'], 'After “mit,” das words take “dem”: “mit dem Velo,” “mit dem Tram.”'),
+      choice(w.sidewalk, ['the bike lane', 'the crosswalk'], '“Trottoir” comes from French, like many Swiss words. Swiss people stress the start: “TROT-twahr.” Germans say “Bürgersteig” or “Gehweg.”'),
+      bank(pair('Ich fahre mit dem Tram.', 'I’m taking the tram.'), ['Velo', 'das'], '“Mit dem Tram” means by tram. “Fahre” is the ich form of “fahren,” to ride or drive.', 'Mit dem Tram fahre ich.'),
+    ]),
+    lesson('town-directions', 'Left or right?', 'headphones', [
+      choice(w.left, ['right', 'straight ahead'], '“Links” means left. Handy: both start with l.'),
+      choice(w.right, ['left', 'behind'], '“Rechts” means right – and both start with r.'),
+      choice(w.straight, ['back', 'around the corner'], '“Geradeaus” means straight ahead. In Swiss German you’ll hear “grad us.”'),
+      listen(pair('Gehen Sie geradeaus und dann links.', 'Go straight ahead and then left.'), ['rechts', 'bei'], 'The polite instruction starts with the verb: “Gehen Sie …” – “Go …”'),
+      choice(w.light, ['the bridge', 'the stop'], '“Die Ampel” is the traffic light. On Swiss road signs and in official texts, it’s a “Lichtsignal.”'),
+      listen(pair('Bei der Ampel rechts.', 'Right at the traffic light.'), ['links', 'die'], 'Directions often skip the verb. Swiss people tend to say “bei der Ampel,” where Germans say “an der Ampel.”'),
+      speak(pair('Geradeaus und dann rechts.', 'Straight ahead and then right.'), 'Stress the end of “geradeaus”: guh-rah-duh-OWSS. In “rechts,” the ch is a soft hiss.'),
+    ]),
+    lesson('town-oldtown', 'Murmi gets around', 'book', [
+      choice(w.getOff, ['Where can I buy a ticket?', 'When does the tram come?'], '“Aussteigen” means to get off. To get on is “einsteigen.”'),
+      scene('story', [
+        pair('Murmi sucht die Altstadt.', 'Murmi is looking for the old town.'),
+        pair('Entschuldigung, wo ist die Altstadt?', 'Excuse me, where is the old town?'),
+        pair('Eine Frau sagt: Grad us und dänn links. Es isch nöd wiit.', 'A woman says: Straight ahead and then left. It’s not far.'),
+        pair('Murmi geht geradeaus und dann links. Da ist die Altstadt!', 'Murmi goes straight ahead and then left. There’s the old town!'),
+      ], 'How does Murmi get to the old town?', 'Straight ahead, then left.', ['By tram.', 'Left, then right.'], 'The woman answers in Swiss German: “Grad us und dänn links” (grahd OOS oont den links) is “geradeaus und dann links.” So: straight ahead, then left.'),
+      choice(w.notFar, ['It’s very far.', 'It isn’t here.'], 'Say it “es ish nöd VEET.” It’s Swiss German for “Es ist nicht weit”: “isch” is “ist,” “nöd” is “nicht,” and “wiit” is “weit.”'),
+      scene('story', [
+        pair('Am Sonntag fährt Murmi mit dem Velo zum See.', 'On Sunday, Murmi rides the bike to the lake.'),
+        pair('Murmi parkiert das Velo auf dem Trottoir.', 'Murmi parks the bike on the sidewalk.'),
+        pair('Ein Mann sagt: Entschuldigung, hier ist kein Veloparkplatz.', 'A man says: Excuse me, this isn’t a place to park bikes.'),
+        pair('Der Veloparkplatz ist gleich rechts, bei der Brücke.', 'The bike parking is just to the right, by the bridge.'),
+      ], 'Where should Murmi park the bike?', 'By the bridge.', ['On the sidewalk.', 'At the train station.'], '“Bei der Brücke” means by the bridge. A “Veloparkplatz” is a place to park bikes.'),
+      choice(w.whereSG, ['When does the train leave?', 'Is the station far?'], 'Say it “voh ish duh BAHN-hohf.” “Isch” is “ist,” and “de” is “der.” Around Bern you’ll hear “Wo isch dr Bahnhof?”'),
+      gap(pair('Murmi fährt mit dem Velo zum See.', 'Murmi rides the bike to the lake.'), 'zum', ['zur', 'nach'], '“Der See” is a der word, so “to the lake” is “zum See.” Die words take “zur”: “zur Altstadt.” “Nach” is for towns and cities.'),
+      match([w.left, w.right, w.straight, w.notFar], '“Links,” “rechts” and “geradeaus” get you anywhere – and “Es isch nöd wiit” is always good news.'),
+    ]),
+    lesson('town-ask', 'Ask the way', 'talk', [
+      choice(w.howLake, ['Is the lake far?', 'Where is the lake?'], '“Wie komme ich …?” means “How do I get …?” “Zum” is short for “zu dem,” to the.'),
+      scene('dialogue', [
+        pair('Entschuldigung, wie komme ich zum See?', 'Excuse me, how do I get to the lake?'),
+        pair('Zum See? Zu Fuss sind es zwanzig Minuten, mit dem Tram nur fünf.', 'To the lake? It’s twenty minutes on foot, only five by tram.'),
+      ], 'You’re in a hurry. Ask where the stop is.', 'Wo ist die Haltestelle?', ['Wo ist der See?', 'Wie komme ich zum See?'], '“Die Haltestelle” is the stop. When you’re in a hurry, the tram is your friend.'),
+      choice(w.far, ['Is it expensive?', 'Is it open?'], '“Weit” means far. A happy answer: “Nein, gar nicht!” – “No, not at all!”'),
+      choice(w.foot, ['by bike', 'by tram'], '“Fuss” means foot, so “zu Fuss” is on foot. In Switzerland, it’s spelled with ss.'),
+      scene('dialogue', [
+        pair('Entschuldigung, wo ist die Haltestelle Bellevue?', 'Excuse me, where is the Bellevue stop?'),
+        pair('Gleich da vorne, links. Das Tram kommt in zwei Minuten.', 'Just up ahead, on the left. The tram comes in two minutes.'),
+      ], 'Thank the woman warmly.', 'Vielen Dank!', ['Gern geschehen!', 'Ist es weit?'], '“Vielen Dank!” is a warm “thanks a lot.” In Swiss German: “Merci vilmal!”'),
+      choice(pair('Wo ist der Coiffeur?', 'Where is the hairdresser?'), ['Where is the doctor?', 'Where is the bakery?'], '“Coiffeur” is the Swiss word for hairdresser, from French; a woman is a “Coiffeuse.” Swiss people say “KWAH-för,” stressing the start. Germans say “Friseur.”'),
+      speak(w.howLake, '“Komme” has a short o. “Zum See” sounds like “tsoom zay.”'),
+    ]),
+    lesson('town-review', 'Around town', 'trophy', [
+      match([w.bus, w.tram, w.velo, w.foot], 'Bus, tram, Velo or on foot: Swiss towns are easy to get around.'),
+      listen(pair('Die Haltestelle ist gleich links.', 'The stop is just on the left.'), ['rechts', 'der'], '“Gleich” means right here, just: “gleich links,” just on the left.'),
+      gap(pair('Wo ist die Haltestelle?', 'Where is the stop?'), 'die', ['der', 'das'], '“Haltestelle” is a die word: “die Haltestelle.”'),
+      choice(w.street, ['the square', 'the bridge'], '“Strasse” is spelled with ss in Switzerland: Zurich’s famous shopping street is the “Bahnhofstrasse.”'),
+      write(w.howLake, '“Wie komme ich zum See?” asks the way. “Wie komme ich an den See?” works too.',
+        'Wie komme ich an den See?', 'Wie gehe ich zum See?', 'Entschuldigung, wie komme ich zum See?'),
+      bank(pair('Ich fahre mit dem Velo in die Altstadt.', 'I’m riding my bike to the old town.'), ['zum', 'Tram'], '“In die Altstadt” means into the old town. “Mit dem Velo” says how you get there.',
+        'Mit dem Velo fahre ich in die Altstadt.', 'In die Altstadt fahre ich mit dem Velo.'),
+      speak(w.thanksLot, 'Two stresses: “FEE-len DAHNK” – v sounds like f. Say it warmly, and you’ll get a “Gärn gscheh!” back.', 'Danke vielmals!'),
+    ]),
+  ],
+}

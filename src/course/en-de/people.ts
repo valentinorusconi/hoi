@@ -1,0 +1,118 @@
+import { bank, choice, gap, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+// Swiss German (recognition only, text only): Ich bi de Reto; Vo wo chunsch?; Ich verstah nöd;
+// Chönd Sie bitte Hochdütsch rede?; Freut mi! Vo wo chömed Sie?
+const w = {
+  name: pair('Ich heisse Sam.', 'My name is Sam.'),
+  nameFormal: pair('Wie heissen Sie?', 'What’s your name? (formal)'),
+  nameInformal: pair('Wie heisst du?', 'What’s your name? (informal)'),
+  pleased: pair('Freut mich!', 'Nice to meet you!'),
+  reto: pair('Ich bi de Reto.', 'I’m Reto.'),
+  colleague: pair('der Kollege', 'the colleague (male)'),
+  colleagueF: pair('die Kollegin', 'the colleague (female)'),
+  job: pair('Was machst du beruflich?', 'What do you do for work?'),
+  hospital: pair('Ich arbeite im Spital.', 'I work at the hospital.'),
+  engineer: pair('Ich bin Ingenieurin.', 'I’m an engineer.'),
+  fromFormal: pair('Woher kommen Sie?', 'Where are you from? (formal)'),
+  fromInformal: pair('Woher kommst du?', 'Where are you from? (informal)'),
+  canada: pair('Ich komme aus Kanada.', 'I’m from Canada.'),
+  live: pair('Ich wohne in Zürich.', 'I live in Zurich.'),
+  vowo: pair('Vo wo chunsch?', 'Where are you from?'),
+  little: pair('Ich spreche ein bisschen Deutsch.', 'I speak a little German.'),
+  english: pair('Sprechen Sie Englisch?', 'Do you speak English?'),
+  learn: pair('Ich lerne Deutsch.', 'I’m learning German.'),
+  notUnderstand: pair('Ich verstehe nicht.', 'I don’t understand.'),
+  verstah: pair('Ich verstah nöd.', 'I don’t understand.'),
+  standard: pair('Können Sie bitte Hochdeutsch sprechen?', 'Could you please speak Standard German?'),
+  chond: pair('Chönd Sie bitte Hochdütsch rede?', 'Could you please speak Standard German?'),
+  slow: pair('Langsamer, bitte.', 'Slower, please.'),
+  pardon: pair('Wie bitte?', 'Pardon?'),
+}
+
+export const people: Unit = {
+  id: 'people',
+  title: 'Meet people',
+  tips: [
+    { title: 'No ß in Switzerland', text: 'Swiss Standard German never uses the letter ß. Where Germans write ß, the Swiss write ss: “heissen,” “Strasse,” “grüssen.” This course always uses ss, and it accepts ß if you type it.' },
+    { title: 'Swiss German in a nutshell', text: 'Swiss German puts an article before names: “Ich bi de Reto,” “Ich bi d Nina.” Many words sound different: “nicht” is “nöd” in Zurich and “nid” around Bern, and “kommst” is “chunsch.” In Swiss German, ch is always the throaty sound of Scottish “loch,” even at the start of a word: “chunsch” sounds like KHOONSH. You don’t need to speak it – recognizing it is a great start.' },
+    { title: 'Ask for Standard German', text: 'Swiss children learn Standard German at school, so people switch to it when you ask: “Können Sie bitte Hochdeutsch sprechen?” Many speak English too, but a few words of German always help.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('people-names', 'What’s your name?', 'star', [
+      choice(w.name, ['This is Sam.', 'Are you Sam?'], '“Ich heisse” plus your name means “My name is …” In Switzerland it’s spelled with ss; Germans write “heiße.”'),
+      choice(w.nameFormal, ['How are you? (formal)', 'Where do you live?'], 'Use “Sie” with adults you don’t know. With Sie, the verb ends in -en: “Wie heissen Sie?”'),
+      choice(w.nameInformal, ['What’s your name? (formal)', 'How old are you?'], 'With “du,” the verb ends in -t: “Wie heisst du?” Use it with children, friends and colleagues.'),
+      gap(pair('Ich heisse Nina. Und wie heisst du?', 'My name is Nina. And what’s your name?'), 'heisst', ['heisse', 'heissen'], 'After “du,” the verb ends in -t: “du heisst.” After “ich,” it ends in -e: “ich heisse.”'),
+      choice(w.pleased, ['Excuse me!', 'Thanks a lot!'], 'Say “Freut mich!” when you meet someone, usually with a handshake. In Swiss German: “Freut mi!” (froyt mee).'),
+      bank(pair('Freut mich, ich heisse Sam.', 'Nice to meet you, my name is Sam.'), ['heisst', 'du'], 'First “Freut mich,” then your name with “ich heisse.”', 'Ich heisse Sam, freut mich.'),
+      speak(w.nameFormal, 'The ei in “heissen” sounds like “eye”: “HY-sen.”'),
+    ]),
+    lesson('people-work', 'At work', 'star', [
+      choice(w.colleague, ['the boss', 'the neighbor'], '“Der Kollege” is a male colleague. Many Swiss teams say du to each other, so you’ll hear first names a lot.'),
+      choice(w.colleagueF, ['the colleague (male)', 'the boss (female)'], 'The ending -in makes many words female: “der Kollege,” “die Kollegin.”'),
+      choice(w.reto, ['I’m Reto’s friend.', 'Is this Reto?'], 'Say it “ish bee duh REH-toh.” Swiss German puts an article before names: “de Reto,” “d Nina.” In Standard German: “Ich bin Reto.” Giving your first name like this invites the other person to say du.'),
+      choice(w.job, ['Where do you live?', 'What are you doing today?'], '“Beruflich” means “for work.” With Sie, ask: “Was machen Sie beruflich?”'),
+      choice(w.hospital, ['I work at the bank.', 'I’m going to the hospital.'], '“Spital” is the Swiss word for hospital; Germans say “Krankenhaus.” It’s a das word: “im Spital,” at the hospital.'),
+      choice(w.engineer, ['I’m a nurse.', 'I work in an office.'], 'German needs no “a” before a job: “Ich bin Ingenieurin.” A man says “Ich bin Ingenieur.”'),
+      bank(pair('Ich arbeite im Büro.', 'I work at the office.'), ['Spital', 'bin'], '“Im” is short for “in dem”: “im Büro,” “im Spital.”', 'Im Büro arbeite ich.'),
+    ]),
+    lesson('people-origin', 'Where are you from?', 'headphones', [
+      choice(w.fromFormal, ['Where do you live? (formal)', 'Where are you going?'], '“Woher” means “where from.” Answer with “Ich komme aus …”'),
+      choice(w.canada, ['I live in Canada.', 'I’m going to Canada.'], 'Use “aus” with the place you come from. Some countries take an article, like Switzerland: “aus der Schweiz.” From the US? “Aus den USA.”'),
+      listen(w.canada, ['in', 'kommst'], '“Aus” comes right before the country.'),
+      choice(w.live, ['I’m from Zurich.', 'I work in Zurich.'], '“Wohnen” means to live somewhere. In German, Zurich is “Zürich,” with ü.'),
+      listen(pair('Ich komme aus Kanada und wohne in Zürich.', 'I’m from Canada and I live in Zurich.'), ['kommst', 'Bern'], '“Aus” is for where you’re from, and “in” for where you live now.'),
+      choice(w.vowo, ['How are you?', 'Where do you work?'], 'Swiss German for “Woher kommst du?” – literally “From where come you?” Say it “foh voh KHOONSH”: v sounds like f, and “chunsch” is “kommst.”'),
+      speak(w.live, '“Wohne” sounds like “VOH-neh.” For the ü in “Zürich,” say “ee” with rounded lips.'),
+    ]),
+    lesson('people-colleague', 'A new colleague', 'book', [
+      choice(w.fromInformal, ['Where are you from? (formal)', 'Where do you live?'], 'With du, the verb ends in -st: “Woher kommst du?” With Sie: “Woher kommen Sie?”'),
+      scene('story', [
+        pair('Im Büro ist heute eine neue Kollegin.', 'There’s a new colleague at the office today.'),
+        pair('Sie heisst Priya und kommt aus Indien.', 'Her name is Priya, and she’s from India.'),
+        pair('Murmi fragt: Sprichst du Deutsch?', 'Murmi asks: Do you speak German?'),
+        pair('Priya lacht: Ein bisschen! Ich lerne jeden Tag.', 'Priya laughs: A little! I study every day.'),
+      ], 'Where is Priya from?', 'India.', ['Canada.', 'Zurich.'], 'Priya “kommt aus Indien”: she’s from India. And she learns German every day, just like you.'),
+      choice(w.little, ['I speak German very well.', 'I don’t speak German.'], '“Ein bisschen” means “a little bit.” “Spreche” is the ich form of “sprechen,” to speak.'),
+      scene('story', [
+        pair('Am Mittag essen alle zusammen.', 'At lunchtime, everyone eats together.'),
+        pair('Reto erzählt etwas auf Schweizerdeutsch.', 'Reto tells a story in Swiss German.'),
+        pair('Priya sagt: Ich verstah nöd!', 'Priya says: I don’t understand!'),
+        pair('Alle lachen. Priya spricht ja schon Schweizerdeutsch!', 'Everyone laughs. Priya already speaks Swiss German!'),
+      ], 'Why does everyone laugh?', 'Priya says “I don’t understand” in Swiss German.', ['Reto speaks English.', 'Priya answers in French.'], '“Ich verstah nöd” is Swiss German for “Ich verstehe nicht.” Priya says she doesn’t understand Swiss German – in Swiss German!'),
+      choice(w.verstah, ['I don’t know.', 'I can’t come.'], 'Say it “ish fer-SHTAH nöd.” “Nöd” is Zurich’s word for “nicht.” Around Bern you’ll hear “nid” instead.'),
+      gap(pair('Priya kommt aus Indien.', 'Priya is from India.'), 'aus', ['in', 'zu'], '“Aus” tells where someone comes from. “In” would say where they are now: “Sie wohnt in Zürich.”'),
+      match([w.canada, w.live, w.little, w.verstah], '“Aus,” “in” and “ein bisschen” are small words that do a lot. “Ich verstah nöd.” is Swiss German.'),
+    ]),
+    lesson('people-languages', 'Which language?', 'talk', [
+      choice(w.english, ['Do you speak German?', 'Are you English?'], '“Sprechen” means to speak. Languages start with a capital letter: “Englisch,” “Deutsch,” “Französisch.”'),
+      choice(w.standard, ['Can you speak more slowly, please?', 'Do you speak Swiss German?'], '“Hochdeutsch” is Standard German. Swiss people learn it at school and switch to it when you ask.'),
+      scene('dialogue', [
+        pair('Grüezi! Ich bin Herr Brunner, der Hauswart.', 'Hello! I’m Mr. Brunner, the building superintendent.'),
+        pair('Grüezi, Herr Brunner. Ich heisse Sam.', 'Hello, Mr. Brunner. My name is Sam.'),
+        pair('Freut mi! Vo wo chömed Sie?', 'Nice to meet you! Where are you from?'),
+      ], 'You didn’t understand. Ask Mr. Brunner to speak Standard German.', 'Können Sie bitte Hochdeutsch sprechen?', ['Ich komme aus Kanada.', 'Freut mich!'], '“Freut mi! Vo wo chömed Sie?” (froyt mee, foh voh KHÖ-med zee) is Swiss German for “Freut mich! Woher kommen Sie?” Ask politely, and most Swiss people switch to Standard German right away – or to English.'),
+      choice(w.chond, ['Could you please speak English?', 'Could you please repeat that?'], 'This is how you ask for Standard German in Swiss German: “KHÖND zee BIT-teh HOKH-dütsch REH-deh?” In Bern: “Chöit Dir bitte Hochdütsch rede?” – Bernese uses “Dir” as the polite “you.”'),
+      choice(w.slow, ['Louder, please.', 'Faster, please.'], '“Langsam” means slow, and “langsamer” slower. With “bitte,” it’s a friendly request.'),
+      scene('dialogue', [
+        pair('Woher kommen Sie, Sam?', 'Where are you from, Sam?'),
+        w.canada,
+        pair('Ah, aus Kanada! Wohnen Sie schon lange hier, oder sind Sie nur für ein paar Monate in der Schweiz?', 'Oh, from Canada! Have you lived here long, or are you only in Switzerland for a few months?'),
+      ], 'That was long and fast. Ask Mr. Brunner to speak more slowly.', 'Langsamer, bitte.', ['Lauter, bitte.', 'Freut mich!'], '“Langsamer” means slower. “Lauter” would ask him to speak louder.'),
+      speak(w.standard, 'Take it slowly: “KÖ-nen zee BIT-teh HOHKH-doytsh SHPREH-khen?” For ö, say the e in “bed” with rounded lips.',
+        'Können Sie bitte Hochdeutsch reden?', 'Könnten Sie bitte Hochdeutsch sprechen?'),
+    ]),
+    lesson('people-review', 'Meet the team', 'trophy', [
+      match([w.nameFormal, w.nameInformal, w.fromFormal, w.fromInformal], 'With Sie the verb ends in -en, with du in -t or -st: heissen Sie, heisst du, kommen Sie, kommst du.'),
+      listen(pair('Ich lerne Deutsch und ein bisschen Schweizerdeutsch.', 'I’m learning German and a little Swiss German.'), ['spreche', 'nicht'], '“Lerne” is the ich form of “lernen,” to learn.'),
+      choice(w.pardon, ['How are you?', 'Where are you from?'], 'Say “Wie bitte?” when you didn’t catch something. It’s much politer than a plain “Was?”'),
+      choice(w.notUnderstand, ['I don’t know.', 'I’m not from here.'], '“Ich verstehe nicht” is the Standard German for Swiss German “Ich verstah nöd.”'),
+      write(w.name, '“Ich heisse Sam” is the classic. “Ich bin Sam” is just as natural.', 'Ich bin Sam.', 'Mein Name ist Sam.'),
+      bank(pair('Ich komme aus Kanada und arbeite im Spital.', 'I’m from Canada and I work at the hospital.'), ['wohne', 'in'], 'Join the two parts with “und.” You don’t need to repeat “ich.”',
+        'Ich arbeite im Spital und komme aus Kanada.'),
+      speak(w.notUnderstand, 'In “verstehe,” st sounds like “sht”: “fer-SHTAY-eh.”', 'Ich verstehe das nicht.'),
+    ]),
+  ],
+}

@@ -1,0 +1,113 @@
+import { bank, choice, gap, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+// Swiss German (recognition only, text only): Chunsch au?; Proscht!; Gäll?; Lueg!; Schöns Wuchenänd!
+const w = {
+  weekend: pair('das Wochenende', 'the weekend'),
+  friday: pair('am Freitag', 'on Friday'),
+  saturday: pair('am Samstag', 'on Saturday'),
+  sunday: pair('am Sonntag', 'on Sunday'),
+  free: pair('Hast du am Samstag Zeit?', 'Are you free on Saturday?'),
+  apero: pair('der Apéro', 'the Apéro (drinks and snacks)'),
+  coming: pair('Kommst du auch zum Apéro?', 'Are you coming to the Apéro too?'),
+  chunsch: pair('Chunsch au?', 'Are you coming too?'),
+  gladly: pair('Gern!', 'I’d love to!'),
+  cheers: pair('Zum Wohl!', 'Cheers!'),
+  proscht: pair('Proscht!', 'Cheers!'),
+  weather: pair('das Wetter', 'the weather'),
+  sun: pair('Die Sonne scheint.', 'The sun is shining.'),
+  rain: pair('Es regnet.', 'It’s raining.'),
+  cold: pair('Es ist kalt.', 'It’s cold.'),
+  hiking: pair('Wir gehen wandern.', 'We’re going hiking.'),
+  hike: pair('die Wanderung', 'the hike'),
+  gaell: pair('Gäll?', 'Right?'),
+  mountain: pair('der Berg', 'the mountain'),
+  cant: pair('Leider kann ich nicht.', 'Unfortunately, I can’t.'),
+  grill: pair('grillieren', 'to barbecue'),
+  niceWeekend: pair('Schönes Wochenende!', 'Have a nice weekend!'),
+  wuchenaend: pair('Schöns Wuchenänd!', 'Have a nice weekend!'),
+  seeYou: pair('Bis dann!', 'See you then!'),
+}
+
+export const plans: Unit = {
+  id: 'plans',
+  title: 'Make plans',
+  tips: [
+    { title: 'The Apéro', text: 'An Apéro (AH-peh-ro) is a Swiss institution: drinks and small snacks after work, before dinner or to celebrate. When you clink glasses, look each person in the eye and say “Zum Wohl!” or, among friends, “Proscht!”' },
+    { title: 'Greeting on the trail', text: 'On a hiking trail, people greet everyone they pass: “Grüezi” in most regions, “Grüessech” around Bern. Follow the yellow signposts – they show the walking time to the next places.' },
+    { title: 'Gäll and oder', text: 'Swiss speakers love a little question at the end of a sentence: “Schön, gäll?” in Swiss German, or “Schön, oder?” – which you’ll hear in Swiss German and Standard German alike. Both mean “Nice, isn’t it?” Just answer “Ja!”' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('plans-weekend', 'The weekend', 'star', [
+      choice(w.weekend, ['the evening', 'the holiday'], '“Woche” is week and “Ende” is end. In Swiss German it’s the “Wuchenänd.”'),
+      choice(w.friday, ['on Saturday', 'on Sunday'], 'Use “am” with days: “am Freitag,” on Friday.'),
+      choice(w.saturday, ['on Friday', 'on Monday'], '“Samstag” is Saturday – the big shopping day, because most shops close on Sunday.'),
+      choice(w.sunday, ['on Saturday', 'on Friday'], '“Sonntag” is the sun day. In Switzerland, it’s a quiet day: most shops are closed, except some at big train stations.'),
+      match([w.weekend, w.friday, w.saturday, w.sunday], '“Am” goes with days: am Freitag, am Samstag, am Sonntag.'),
+      choice(w.free, ['What time is it on Saturday?', 'Do you work on Saturday?'], '“Zeit haben” means to have time, to be free: “Hast du am Samstag Zeit?”'),
+      bank(pair('Am Samstag habe ich Zeit.', 'I’m free on Saturday.'), ['hast', 'Sonntag'], 'Start with the day, and the verb comes right after it: “Am Samstag habe ich …”', 'Ich habe am Samstag Zeit.'),
+    ]),
+    lesson('plans-apero', 'Apéro time', 'star', [
+      choice(w.apero, ['the lunch break', 'the meeting'], '“Apéro” comes from French “apéritif”: drinks and snacks, after work or before dinner. Swiss people stress the start: “AH-peh-ro.” Some say “das Apéro.”'),
+      choice(w.coming, ['Do you like the Apéro?', 'Where is the Apéro?'], '“Kommst du auch …?” – are you coming too? “Zum Apéro” means to the Apéro.'),
+      choice(w.chunsch, ['Are you hungry?', 'Is that you?'], 'Swiss German for “Kommst du auch?” Say it “KHOONSH ow”: “chunsch” is “kommst,” and “au” is “auch.”'),
+      choice(w.gladly, ['No, thanks!', 'Maybe!'], '“Gern!” is a warm yes. In Swiss German it’s “Gärn!”'),
+      choice(w.cheers, ['Enjoy your meal!', 'Bless you!'], '“Zum Wohl!” means “to your health.” When you clink glasses, look each person in the eye – that matters in Switzerland.'),
+      choice(w.proscht, ['Bless you!', 'Thanks a lot!'], 'Swiss German for “Prost!”, said “PROSHT.” Friends clink glasses with “Proscht!”; “Zum Wohl!” sounds a bit more formal.'),
+      bank(pair('Ja, gern! Ich komme auch.', 'Yes, I’d love to! I’m coming too.'), ['kommst', 'nicht'], '“Ich komme” means I’m coming, and “auch” means too.'),
+    ]),
+    lesson('plans-weather', 'Weather check', 'headphones', [
+      choice(w.weather, ['the wind', 'the weekend'], '“Wetter” sounds like “weather.” Mountain weather changes fast, so check the forecast before a hike.'),
+      choice(w.sun, ['It’s raining.', 'The sun is hot.'], '“Die Sonne” is the sun, and “scheint” means shines. It sounds like “shynt.”'),
+      listen(pair('Am Samstag scheint die Sonne.', 'On Saturday, the sun is shining.'), ['regnet', 'Sonntag'], 'The day comes first, so the verb “scheint” comes second.'),
+      choice(w.rain, ['It’s snowing.', 'It’s cold.'], '“Es regnet” means it’s raining. In Swiss German: “Es rägnet.”'),
+      choice(w.cold, ['It’s warm.', 'It’s windy.'], '“Kalt” sounds like “cold.” The opposite is “warm,” just like in English.'),
+      listen(pair('Es regnet und es ist kalt.', 'It’s raining and it’s cold.'), ['scheint', 'warm'], 'Two weather facts joined by “und.” Perfect weather for a fondue!'),
+      speak(w.sun, '“Sonne” has a short o, and “scheint” sounds like “shynt.”'),
+    ]),
+    lesson('plans-hike', 'A hike with Nina', 'book', [
+      choice(w.hiking, ['We’re going swimming.', 'We’re going home.'], '“Wandern” means to hike – a favorite Swiss pastime. Switzerland has about 65,000 kilometers of marked hiking trails.'),
+      scene('story', [
+        pair('Am Sonntag gehen Murmi und Nina wandern.', 'On Sunday, Murmi and Nina go hiking.'),
+        pair('Die Wanderung ist lang, aber das Wetter ist schön.', 'The hike is long, but the weather is nice.'),
+        pair('Auf dem Weg sagen alle: Grüezi!', 'On the trail, everyone says: Hello!'),
+        pair('Nina lacht: In den Bergen grüsst man alle, gäll?', 'Nina laughs: In the mountains, you greet everyone, right?'),
+      ], 'What do people do on the trail?', 'They greet everyone.', ['They walk in silence.', 'They only greet friends.'], 'On Swiss hiking trails, people greet everyone they pass: “Grüezi” in most regions, “Grüessech” around Bern.'),
+      choice(w.gaell, ['Hello?', 'Really?'], '“Gäll?” (sounds like “gell”) at the end of a sentence asks you to agree, like “right?” Around Bern it’s “gäu?” In Standard German, Swiss people say “oder?”'),
+      scene('story', [
+        pair('Oben essen Murmi und Nina Brot und Käse.', 'At the top, Murmi and Nina eat bread and cheese.'),
+        pair('Dann sagt Nina: Lueg! Bald regnet es.', 'Then Nina says: Look! It’s going to rain soon.'),
+        pair('Schnell zurück! Im Tal scheint schon wieder die Sonne.', 'Quick, back down! In the valley, the sun is already shining again.'),
+      ], 'Why do Murmi and Nina hurry back?', 'It’s going to rain.', ['It’s too cold.', 'Murmi is hungry.'], '“Lueg!” (LOO-ug) is Swiss German for “Look!” and “Bald regnet es” means it will rain soon. Mountain weather changes fast!'),
+      choice(w.mountain, ['the lake', 'the valley'], '“Der Berg” is the mountain. “In den Bergen” means in the mountains.'),
+      gap(pair('Am Sonntag gehen wir wandern.', 'On Sunday, we’re going hiking.'), 'gehen', ['geht', 'gehe'], 'With “wir,” the verb ends in -en: “wir gehen.” The day comes first, so the verb comes right after it.'),
+      match([w.hiking, w.mountain, w.hike, w.gaell], '“Wandern” is the verb, and “die Wanderung” the hike itself. “Gäll?” is Swiss German.'),
+    ]),
+    lesson('plans-invite', 'Yes or no?', 'talk', [
+      choice(w.cant, ['I don’t want to.', 'I don’t know yet.'], '“Leider” means unfortunately. It turns a plain no into a friendly one.'),
+      scene('dialogue', [
+        pair('Hoi! Am Freitag ist Apéro im Büro.', 'Hi! There’s an Apéro at the office on Friday.'),
+        w.coming,
+      ], 'You’d love to come. What do you say?', 'Ja, gern!', ['Leider kann ich nicht.', 'Zum Wohl!'], '“Ja, gern!” is a warm yes. “Zum Wohl!” comes later, when you clink glasses.'),
+      choice(w.grill, ['to go hiking', 'to cook pasta'], 'Swiss people “grillieren”; Germans “grillen.” In summer, many grill by a lake or river – often a cervelat, the Swiss national sausage.'),
+      scene('dialogue', [
+        pair('Hoi! Was machst du am Wochenende?', 'Hi! What are you doing on the weekend?'),
+        pair('Wir grillieren am Samstag am See. Chunsch au?', 'We’re having a barbecue by the lake on Saturday. Are you coming too?'),
+      ], 'You can’t come on Saturday. Say no politely.', 'Leider kann ich nicht.', ['Ja, gern!', 'Proscht!'], '“Leider kann ich nicht” is a polite no. Add a reason if you like, or suggest another day.'),
+      choice(w.niceWeekend, ['Have a nice evening!', 'See you on the weekend!'], 'On Friday afternoon, everyone wishes everyone a “Schönes Wochenende!”'),
+      choice(w.wuchenaend, ['Nice weather!', 'Happy birthday!'], 'Swiss German for “Schönes Wochenende!” Say it “shöns VOO-khen-end.” The usual answer: “Merci, gliichfalls!” – thanks, you too!'),
+      speak(w.cant, '“Leider” sounds like “LY-der.” Say it with a sorry smile.', 'Ich kann leider nicht.'),
+    ]),
+    lesson('plans-review', 'Plans with friends', 'trophy', [
+      match([w.gladly, w.cant, w.free, w.seeYou], '“Gern!” says yes, and “Leider kann ich nicht” says no. “Bis dann!” closes the plan.'),
+      listen(pair('Am Freitag ist Apéro und am Samstag gehen wir wandern.', 'On Friday there’s an Apéro, and on Saturday we’re going hiking.'), ['Sonntag', 'regnet'], 'Two plans on two days, joined by “und.”'),
+      gap(pair('Kommst du auch zum Apéro?', 'Are you coming to the Apéro too?'), 'Kommst', ['Komme', 'Kommt'], 'With “du,” the verb ends in -st: “Kommst du …?”'),
+      write(w.free, '“Hast du am Samstag Zeit?” is the friendly way to ask. “Bist du am Samstag frei?” works too.',
+        'Hast du Zeit am Samstag?', 'Bist du am Samstag frei?', 'Hast du am Samstag frei?'),
+      bank(pair('Wir grillieren am Samstag am See.', 'We’re having a barbecue by the lake on Saturday.'), ['im', 'Berg'], 'German puts the time before the place: “am Samstag am See.”',
+        'Am Samstag grillieren wir am See.', 'Am See grillieren wir am Samstag.'),
+      speak(pair('Schönes Wochenende und bis dann!', 'Have a nice weekend, and see you then!'), '“Wochenende” is stressed at the start: VO-khen-en-deh.'),
+    ]),
+  ],
+}
