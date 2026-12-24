@@ -78,7 +78,42 @@ Category: Education (iOS secondary: Reference). Age rating: App Store 13+, Googl
 
 ## Review notes
 
-The app needs no login. It has no server: all content is inside the app and works offline. Notifications are local reminders the learner turns on in the settings or with the checklist.
+In App Store Connect (App Review Information › Notes) since 2026-12-18, after App Review asked for more information (see below):
+
+> Hoi is a free app for people moving to Switzerland. No login, account or setup is needed: open the app and tap the highlighted lesson on the Learn path.
+>
+> Main features:
+> - Learn (first tab): short lessons on how Switzerland works and on Swiss German. After each answer, Murmi explains it and names the source, usually an official Swiss page.
+> - Handbook (second tab) > Checklist: enter an arrival date, a canton and the situation, then tap "Show my checklist" to see the tasks with their deadlines. "Add deadlines to my calendar" exports a calendar file. Look up: explanations and Swiss terms (try "Halbtax") and the emergency numbers. My canton: the offices of each of the 26 cantons.
+> - More (last tab) > Settings: daily reminder. With a checklist, Hoi also reminds a week and a day before each deadline (local notifications). More > About Hoi: privacy policy and licences.
+> - English and German, following the device language.
+>
+> External services: none. No server, account system, analytics, ads or third-party SDKs; the content and its audio are inside the app and work offline. Links open official websites in the browser, calendar export and backups use the share sheet, and "Report a problem" opens the email app with a prepared message.
+>
+> Regions: the app works the same everywhere; its content is about living in Switzerland, and the checklist adapts to the chosen canton.
+> Regulated industries or third-party material: not applicable. Hoi is an independent project, not an official service, and says so in the app.
+> In-App Purchase: none. No ads or subscriptions.
+
+### App Review request for 0.2.0 (2026-12-17)
+
+Guideline 2.1, Information Needed: App Review wants, as a reply in App Store Connect and in the notes above, (1) a screen recording on a physical device with the latest iOS that starts with launching the app and shows the typical flow, (2) purpose and audience, (3) how to reach the main features, (4) external services, (5) regional differences, (6) documentation for regulated or third-party material, (7) in-app purchases. Points 2–7 are answered in the notes. Still missing: the screen recording (iPhone with the TestFlight build): launch, a lesson with one wrong answer and its explanation, the checklist set up and one task opened, Look up "Halbtax", My canton, More › Settings (reminder), More › About Hoi › privacy policy.
+
+Reply to send with the recording, then resubmit the version:
+
+> Hello,
+>
+> Thank you for reviewing Hoi. Here is the information you asked for; I've also added it to the Notes field of the App Review Information.
+>
+> 1. Screen recording: attached, recorded on [iPhone model] with iOS [version], starting with launching the app. It shows a lesson with an explained answer and its source, setting up the arrival checklist, the handbook (Look up and My canton), the daily reminder in Settings, and About Hoi with the privacy policy. Hoi has no account registration or login, no user-generated content and no paid content, so there are no such flows to show.
+> 2. Purpose and audience: Hoi is a free app for people moving to Switzerland: new residents, international employees, students and their families. Moving here comes with deadlines and rules that differ by canton, such as registering with the commune, taking out health insurance within three months or exchanging a foreign driving licence. Hoi turns these into a personal checklist with deadlines and reminders, answers everyday questions in a handbook that links the offices of all 26 cantons, and explains in short lessons how Switzerland works and the Swiss German people hear every day. Every answer names its source, usually an official Swiss page.
+> 3. Setup and access: no login or setup is needed. Learn (first tab): tap the highlighted lesson on the path. Handbook (second tab) > Checklist: enter an arrival date, a canton and the situation, then tap "Show my checklist"; "Add deadlines to my calendar" exports a calendar file. Handbook > Look up: explanations, Swiss terms and the emergency numbers; Handbook > My canton: the offices of the chosen canton. More (last tab) > Settings: a daily reminder; with a checklist, Hoi also reminds a week and a day before each deadline (local notifications). More > About Hoi: privacy policy and licences. The app is in English and German and follows the device language.
+> 4. External services: none. Hoi has no server, no account system, no analytics, no ads and no third-party SDKs. The course content and its audio are inside the app and work offline. Links open official websites in the browser, calendar export and backups use the iOS share sheet, and "Report a problem" opens the user's email app with a prepared message. No AI service is used in the app.
+> 5. Regional differences: none. The app works the same in all regions; its content is about living in Switzerland, and the checklist adapts to the canton the user chooses.
+> 6. Regulated industries or protected third-party material: not applicable. Hoi is an independent project, not an official service, and says so in the app; it links to official sources. The fonts are under the SIL Open Font License, the German audio was generated in advance with the openly licensed Piper voice Thorsten, and the illustrations were made for Hoi.
+> 7. In-App Purchase: none. Hoi is free, with no ads, subscriptions or in-app purchases.
+>
+> Best regards,
+> Valentino Rusconi
 
 ## Google Play
 
