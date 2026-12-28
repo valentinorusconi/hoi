@@ -1,6 +1,16 @@
-// Hoi website: the try-it question and gentle entrances. Without JavaScript the page is complete:
+// Hoi website: the try-it question, printable handout and gentle entrances. Without JavaScript the page is complete:
 // the question shows its answer in a <details>, and every section is visible.
 document.documentElement.classList.add('js')
+
+const printSample = document.querySelector('.print-sample')
+if (printSample && window.print) {
+  printSample.hidden = false
+  printSample.addEventListener('click', () => {
+    document.body.classList.add('printing-sheet')
+    window.addEventListener('afterprint', () => document.body.classList.remove('printing-sheet'), { once: true })
+    window.print()
+  })
+}
 
 const quiz = document.querySelector('.quiz')
 if (quiz) {

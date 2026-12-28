@@ -16,10 +16,10 @@ A free, open-source app in English and German that helps newcomers feel at home 
 
 ## Learn
 
-- **Welcome:** pick a course, a daily goal and a reminder. Newcomers start with the first lesson; people who know some basics take a short placement test. A German browser shows the German interface and course first.
+- **Welcome:** go straight to the checklist, look up an office or call an emergency number, in English or German. To start a course, choose a daily goal, a first lesson or placement test, and an optional reminder. A German browser shows the German interface and course first.
 - **In English and German:** the interface, the guide course, the checklist, the emergency numbers and the canton pages exist in both languages, with sources in the reader's language where the office offers one. The deadlines and rules behind them are shared, so both languages give the same dates.
-- **Arrival checklist:** enter the day you arrived (or will arrive), your canton and your situation — EU/EFTA citizen or not, employed, self-employed or not working, car, children, dog — and Hoi lists what applies to you: registering, permits, health and accident insurance, the driving licence, school, taxes and more. Each task shows its deadline, counted from your arrival (a canton's shorter registration deadline included), what to bring, an official source, your canton's office and the lesson that explains it. Tick tasks off, add the deadlines with reminders to your calendar, and see what's due next to the path; the navigation and the daily reminder point out a deadline that is close or past.
-- **Handbook:** search every explanation, Swiss term and answer of the guide course, with its source, and call the emergency numbers with a tap. **My canton** links the canton's website and its offices for newcomers, migration, road traffic, taxes, premium reductions and schools, and says what is different there, such as minimum wages, premium reduction deadlines or kindergarten years.
+- **Arrival checklist:** enter your arrival or move-in date and canton to preview the local registration deadline. Citizenship, work, car, children and pets determine which tasks apply. See what to bring, official sources, local offices and related lessons. Filter by open deadlines or completed tasks, undo a tick, add open deadlines and reminders to your calendar, or print the full checklist in the browser. The navigation and daily reminder flag deadlines that are close or past.
+- **Handbook:** search the guide's explanations, Swiss terms, answers, emergency numbers, local rules and offices across all 26 cantons. Try “migration Zürich”, “GE tax” or “Vaud registration” without changing your saved canton. **My canton** links the canton's offices and explains local differences, such as minimum wages, premium reduction deadlines or kindergarten years.
 - **Path:** guides, six lessons per unit and a treasure chest, along twelve Swiss landmarks.
 - **Living in Switzerland:** questions, true-or-false statements, sentences to complete, terms to match and everyday situations. After each answer Murmi explains it and links the source. A glossary explains Swiss terms such as Gemeinde, Halbtax, Franchise and Waschküche.
 - **Swiss German & German:** translation choices, word tiles, typing, gaps, matching pairs, listening, speaking, stories and conversations. Answers ignore case and punctuation; a missing umlaut or one slip in a longer word is accepted with a hint, and Swiss spelling (ss) always counts. Swiss German lines are shown as text with pronunciation tips, because no available voice reads them correctly.
@@ -30,7 +30,9 @@ A free, open-source app in English and German that helps newcomers feel at home 
 
 ## Try it
 
-Use **Node.js 22.13+**:
+**[Open Hoi in your browser](https://hoi.valentinorusconi.com/app/)** or [auf Deutsch starten](https://hoi.valentinorusconi.com/app/?lang=de). The public app saves your checklist and progress in this browser. You can also [print a Zurich welcome sheet](https://hoi.valentinorusconi.com/#sample) or [request a bilingual pack for your team](https://hoi.valentinorusconi.com/#employers).
+
+To run your own copy with optional accounts, use **Node.js 22.13+**:
 
 ```sh
 npm ci
@@ -40,7 +42,9 @@ npm start
 
 Open **[http://127.0.0.1:4317](http://127.0.0.1:4317)**. Node 22 may print an experimental SQLite warning. `npm run dev` starts a development server with hot reload.
 
-To use Hoi on your phone, install it from an HTTPS address: [deploy/README.md](deploy/README.md) walks you through a small server with Docker and automatic HTTPS. You can also serve `dist/` from any static host; everything except accounts, leaderboards, reports and push reminders then works too.
+To use Hoi on your phone, install it from an HTTPS address: [deploy/README.md](deploy/README.md) walks you through a small server with Docker and automatic HTTPS.
+
+`npm run build:pages` builds the public site from `docs/` and the web app under `/app/` in `build/pages/`. CI publishes that directory to GitHub Pages after the main branch passes its checks. This static build hides accounts, leaderboards and push reminders, offers reports by email, and caches the app separately from the website. Use calendar export for deadline alerts.
 
 ## Install and use offline
 
