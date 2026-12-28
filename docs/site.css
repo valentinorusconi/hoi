@@ -242,6 +242,10 @@ p { margin: 0; }
 .faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; translate: 0 -52%; font: 700 30px/1 var(--display); color: var(--deep); transition: rotate .2s; }
 .faq details[open] summary::after { rotate: 45deg; }
 .faq details p { padding: 0 0 22px; max-width: 62ch; }
+.test-invite { scroll-margin-top: 32px; margin-top: 40px; }
+.test-invite h3 { font-size: 30px; }
+.test-invite p { margin-top: 12px; max-width: 58ch; }
+.test-invite a { display: inline-block; margin-top: 16px; }
 .contact { position: sticky; top: 24px; background: var(--coral); color: var(--coral-ink); border-radius: var(--radius); padding: 32px 28px; }
 .contact h3 { font-size: 34px; color: var(--cream); margin-bottom: 12px; }
 .contact p { font-weight: 650; }
