@@ -93,8 +93,11 @@
 }
 @media(max-width: 1080px) {
   .shell { --nav: 90px; }
-  .nav-item { justify-content: center; padding: 6px; }
-  .nav-item span { display: none; }
+  .nav-item {
+    flex-direction: column; justify-content: center; padding: 5px 0; gap: 3px;
+    letter-spacing: 0; text-transform: none; font-size: 11.5px; line-height: 1.15;
+  }
+  .nav-settings span { display: none; }
   .logo { padding: 0; font-size: 0; gap: 0; }
 }
 @media(max-width: 900px) {
@@ -112,17 +115,18 @@
   .sidebar {
     border: 0; border-top: 2px solid var(--line); width: 100%; height: auto;
     inset: auto 0 0; flex-direction: row; justify-content: space-around; gap: 2px;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
   }
   /* Leaderboards stay one tap away under More. */
   .sidebar .logo, .nav-settings, .nav-shop, .nav-ranglisten { display: none; }
-  .nav-item { min-height: 50px; flex: 0 1 56px; border-radius: 14px; }
-  .nav-item svg { width: 31px; }
+  .nav-item { min-height: 54px; min-width: 44px; flex: 1 0 auto; border-radius: 12px; }
+  .nav-item svg { width: 27px; height: 27px; }
   .stats button { gap: 5px; font-size: 18.5px; padding: 5px; }
   .stats button svg { width: 27px; }
   .reward-dot { left: 65%; }
 }
 @media(max-width: 365px) {
+  .nav-item { font-size: 11px; }
   .quest { gap: 7px; }
 }
 

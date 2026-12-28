@@ -1,5 +1,5 @@
 import { preferredUi } from '../lang'
-import { native } from '../native'
+import { hasServer } from '../native'
 import { fresh, parseProgress } from '../progress'
 
 /** `message` is a code from the `errors` messages, or a localised server message. */
@@ -16,8 +16,7 @@ export function setApiLanguage(lang: string) {
 }
 
 export async function api<T>(path: string, body?: object, method = body ? 'POST' : 'GET'): Promise<T> {
-  // The store apps have no server: behave as if it were out of reach, which every caller handles.
-  if (native) throw new ApiError(0, 'offline')
+  if (!hasServer) throw new ApiError(0, 'offline')
   let response: Response
   try {
     response = await fetch(path, {

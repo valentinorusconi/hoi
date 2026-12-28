@@ -68,8 +68,8 @@ export const arrival: Unit = {
   title: 'Arriving and settling in',
   tips: [
     {
-      title: 'Register within 14 days',
-      text: 'Register with your commune (Gemeinde) within 14 days of arriving, and before your first day of work. Bring a valid passport (EU/EFTA citizens can use their ID card) and, if you come to work, your employment contract. Ask your commune what else it needs: the details and fees vary.',
+      title: 'Check your registration deadline',
+      text: 'Register before your first day of work and usually within 14 days of arriving. Some cantons give you less time. Check “My canton” in the handbook for the deadline and where to register, usually your commune (Gemeinde). Bring a valid passport (EU/EFTA citizens can use their ID card) and, if you come to work, your employment contract. Ask the office what else it needs: the documents and fees vary.',
       source: working,
     },
     {
@@ -95,7 +95,7 @@ export const arrival: Unit = {
         'In general, you’re expected to register with your new commune within 14 days of the move. Check your commune’s website for its exact rules.',
         moving),
       fact('If you move here for a long-term job, you can start work first and register with the commune later.', false,
-        'Register before your first working day: you can’t start work until you’ve registered with your commune and applied for your permit. Plan the appointment into your first days.',
+        'Register before your first working day: you can’t start work until you’ve registered and applied for your permit. Plan the appointment into your first days.',
         working),
       quiz('An EU citizen registers for a new job. What must they show?', 'A valid passport or ID card and written proof of the job', ['A Swiss bank statement and a reference letter', 'A driving licence and an electricity bill'],
         'EU/EFTA citizens show a valid ID or passport and written confirmation of employment, such as the contract, stating how long the job lasts and the working hours. The permit is then issued according to the length of the job.',

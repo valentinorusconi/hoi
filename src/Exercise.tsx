@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ExternalLink, Flag, Keyboard, Lightbulb, Mic, Turtle, Volume2, X } from 'lucide-react'
 import { Art } from './Art'
+import { asset } from './config'
 import { speak, stopSpeech } from './audio'
 import type { Pair } from './course/types'
 import type { Messages } from './i18n'
@@ -102,8 +103,8 @@ function Speaking({ lang, t, change, fallback }: { lang: Language; t: Messages; 
 }
 
 /** Murmi reacts to the answer: cheering, thinking about a small slip, or encouraging after a mistake. */
-const reaction = (verdict: Verdict | null) => verdict === null ? '/mascot.webp' :
-  verdict === 'right' ? '/mascot-happy.webp' : verdict === 'wrong' ? '/mascot-oops.webp' : '/mascot-think.webp'
+const reaction = (verdict: Verdict | null) => asset(verdict === null ? 'mascot.webp' :
+  verdict === 'right' ? 'mascot-happy.webp' : verdict === 'wrong' ? 'mascot-oops.webp' : 'mascot-think.webp')
 
 export function Question({ task: e, hard, verdict, onGrade, onNext, onReport, repeat }: {
   task: Task; hard: boolean; verdict: Verdict | null; onGrade: (v: Verdict, answer: string) => void
@@ -173,7 +174,7 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, onReport, re
         : t.exercise.heading[k === 'speak' && typing ? 'copy' : k](course.to)}</h1>
       <div className="challenge">
         {k === 'listen' ? <div className="hear">
-          <img alt="" src={checked ? reaction(verdict) : '/listen.webp'}/>
+          <img alt="" src={checked ? reaction(verdict) : asset('listen.webp')}/>
           <button className="hear-btn" aria-label={t.common.listen} onClick={() => speak(e.phrase)}><Volume2 size={38}/></button>
           <button className="hear-btn slow" aria-label={t.common.slow} onClick={() => speak(e.phrase, true)}><Turtle size={29}/></button>
         </div> : k === 'match' ? null : k === 'image' && e.image ?

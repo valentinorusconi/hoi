@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Flag } from 'lucide-react'
 import { contact, repository } from './config'
-import { native } from './native'
+import { hasServer } from './native'
 import { errorText } from './i18n'
 import { cleanReport, reasons, sendReport, type Reason } from './outbox'
 import { answer, type Task } from './study'
@@ -20,13 +20,13 @@ export function Report({ task, answer: given }: { task: Task; answer: string }) 
   const title = `[${course.id}] ${task.key}: ${t.report.reasons[reason]}`
   const body = `Course: ${entry.course}\nExercise: ${entry.exercise}\nPrompt: ${entry.prompt}\nExpected: ${entry.expected}\nAnswer: ${entry.answer}\n\n${entry.comment}`
   const issue = repository && `${repository}/issues/new?${new URLSearchParams({ title, body })}`
-  // The store apps have no server to collect reports: they go by email, or else to GitHub.
+  // Without a server, reports go by email, or else to GitHub.
   const email = contact && `mailto:${contact}?subject=${encodeURIComponent(`Hoi ${title}`)}&body=${encodeURIComponent(body)}`
-  if (native && !email && !issue) return null
+  if (!hasServer && !email && !issue) return null
   return <Dialog title={t.report.title} close={() => open(null)}>
     <form className="group" onSubmit={async e => {
       e.preventDefault()
-      if (native) {
+      if (!hasServer) {
         window.open(email || issue, '_blank')
         open(null)
         return
@@ -54,8 +54,8 @@ export function Report({ task, answer: given }: { task: Task; answer: string }) 
         <textarea className="writing" rows={3} maxLength={1000} value={comment} onChange={e => setComment(e.target.value)}/>
       </label>
       {error && <p role="alert" className="alert">{error}</p>}
-      <button className="primary" disabled={busy}><Flag size={18}/>{native ? email ? t.report.email : t.report.onGithub : t.common.send}</button>
-      {issue && (!native || email) && <a className="link center" href={issue} target="_blank" rel="noopener">{t.report.github}</a>}
+      <button className="primary" disabled={busy}><Flag size={18}/>{hasServer ? t.common.send : email ? t.report.email : t.report.onGithub}</button>
+      {issue && (hasServer || email) && <a className="link center" href={issue} target="_blank" rel="noopener">{t.report.github}</a>}
     </form>
   </Dialog>
 }

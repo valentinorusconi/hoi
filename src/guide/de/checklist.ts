@@ -1,7 +1,8 @@
 import type { Source } from '../../course/types'
 import type { Translation } from '../types'
+export { emergencies } from './emergencies'
 
-// German texts for the arrival checklist and the emergency numbers, keyed like the English data. Each source is the
+// German texts for the arrival checklist, keyed like the English data. Each source is the
 // German version of the English one, found with the site's language switcher; where the German page differs from the
 // English one, the text follows the German page and a comment says so.
 
@@ -61,23 +62,18 @@ const src = {
     label: 'ch.ch: Ab- und Anmelden beim Umzug',
     url: 'https://www.ch.ch/de/wohnen/umzug/ab-und-anmelden-bei-der-wohngemeinde/',
   },
-  emergencies: { label: 'ch.ch: Notfälle und Gefahren', url: 'https://www.ch.ch/de/sicherheit-und-recht/gefahren-und-notfalle/' },
-  rega: { label: 'Rega: Alarmnummern', url: 'https://www.rega.ch/ueber-uns/alarmnummern' },
-  poison: { label: 'Tox Info Suisse: Notruf 145', url: 'https://www.toxinfo.ch/notruf-145' },
-  // The helpline's German page: the service in German, French and Italian; its English line doesn't concern German speakers.
-  helpline: { label: '143.ch: Kontaktmöglichkeiten', url: 'https://www.143.ch/hilfesuchende/hilfesuchende-kontakt/' },
 } satisfies Record<string, Source>
 
 export const tasks: Translation['tasks'] = {
   // Before you move.
   'work-permit': {
     title: 'Arbeitsbewilligung beantragen lassen',
-    text: 'Ohne EU/EFTA-Staatsangehörigkeit brauchst du auch für eine kurze Anstellung eine Arbeitsbewilligung, und die Zahl der Bewilligungen ist beschränkt. Dein künftiger Arbeitgeber beantragt sie vor deinem Umzug bei den kantonalen Behörden; nach der Ankunft darfst du erst arbeiten, wenn du dich bei deiner Gemeinde angemeldet hast. Wer mit einer Schweizerin, einem Schweizer oder einer Person mit Niederlassungsbewilligung C verheiratet ist, braucht keine Arbeitsbewilligung.',
+    text: 'Ohne EU/EFTA-Staatsangehörigkeit brauchst du auch für eine kurze Anstellung eine Arbeitsbewilligung, und die Zahl der Bewilligungen ist beschränkt. Dein künftiger Arbeitgeber beantragt sie vor deinem Umzug bei den kantonalen Behörden; nach der Ankunft darfst du erst arbeiten, wenn du dich angemeldet hast. Wer mit einer Schweizerin, einem Schweizer oder einer Person mit Niederlassungsbewilligung C verheiratet ist, braucht keine Arbeitsbewilligung.',
     source: src.working,
   },
   'self-employed-permit': {
     title: 'Bewilligung für Selbstständige beantragen',
-    text: 'Ohne EU/EFTA-Staatsangehörigkeit brauchst du auch für eine selbstständige Erwerbstätigkeit eine Bewilligung, und die Zahl der Bewilligungen ist beschränkt. Anders als Angestellte beantragst du sie selbst, bei der kantonalen Migrations- und Arbeitsmarktbehörde. Nach der Ankunft darfst du erst arbeiten, wenn du dich bei deiner Gemeinde angemeldet hast.',
+    text: 'Ohne EU/EFTA-Staatsangehörigkeit brauchst du auch für eine selbstständige Erwerbstätigkeit eine Bewilligung, und die Zahl der Bewilligungen ist beschränkt. Anders als Angestellte beantragst du sie selbst, bei der kantonalen Migrations- und Arbeitsmarktbehörde. Nach der Ankunft darfst du erst arbeiten, wenn du dich angemeldet hast.',
     source: src.working,
   },
   // The German page also asks for adequate accommodation, and speaks of admission to a school without "recognised".
@@ -104,13 +100,13 @@ export const tasks: Translation['tasks'] = {
     source: src.dogs,
   },
   register: {
-    title: 'Bei der Gemeinde anmelden',
-    text: 'Melde dich bei der Einwohnerkontrolle deiner Gemeinde an, in der Regel innert 14 Tagen nach der Ankunft und vor deinem ersten Arbeitstag. Bring einen gültigen Pass mit (EU/EFTA-Staatsangehörige können auch die Identitätskarte verwenden) und, wenn du zum Arbeiten gekommen bist, deinen Arbeitsvertrag. Frag deine Gemeinde, was sie sonst noch braucht: Einzelheiten und Gebühren sind je nach Gemeinde verschieden.',
+    title: 'Ankunft melden',
+    text: 'In den meisten Kantonen meldest du dich bei der Einwohnerkontrolle deiner Gemeinde an. Melde dich vor deinem ersten Arbeitstag an, auch wenn er vor Ablauf der Frist liegt. Bring einen gültigen Pass mit (EU/EFTA-Staatsangehörige können auch die Identitätskarte verwenden) und, wenn du zum Arbeiten gekommen bist, deinen Arbeitsvertrag. Frag die zuständige Stelle, was sie sonst noch braucht: Unterlagen und Gebühren sind je nach Ort verschieden.',
     source: src.working,
   },
   'eu-permit': {
     title: 'EU/EFTA-Bewilligung beantragen',
-    text: 'Wenn du dich bei der Gemeinde anmeldest, beantragst du gleichzeitig deine Aufenthaltsbewilligung und zeigst dazu deinen Pass oder deine Identitätskarte. Angestellte bringen ihren Arbeitsvertrag mit: Eine Stelle von mehr als drei Monaten, aber weniger als einem Jahr führt zu einer Kurzaufenthaltsbewilligung L, eine Stelle ab einem Jahr oder eine unbefristete zu einer Aufenthaltsbewilligung B. Selbstständige weisen ihre selbstständige Erwerbstätigkeit nach, Nichterwerbstätige genug Geld sowie eine Kranken- und Unfallversicherung. Für Stellen bis drei Monate braucht es keine Bewilligung, nur eine Online-Meldung durch den Arbeitgeber.',
+    text: 'Wenn du dich anmeldest, beantragst du gleichzeitig deine Aufenthaltsbewilligung und zeigst dazu deinen Pass oder deine Identitätskarte. Angestellte bringen ihren Arbeitsvertrag mit: Eine Stelle von mehr als drei Monaten, aber weniger als einem Jahr führt zu einer Kurzaufenthaltsbewilligung L, eine Stelle ab einem Jahr oder eine unbefristete zu einer Aufenthaltsbewilligung B. Selbstständige weisen ihre selbstständige Erwerbstätigkeit nach, Nichterwerbstätige genug Geld sowie eine Kranken- und Unfallversicherung. Für Stellen bis drei Monate braucht es keine Bewilligung, nur eine Online-Meldung durch den Arbeitgeber.',
     source: src.freeMovement,
   },
   'health-insurance': {
@@ -233,44 +229,5 @@ export const tasks: Translation['tasks'] = {
     title: 'Späteren Umzug melden',
     text: 'Wenn du innerhalb der Schweiz umziehst, meldest du dich bei der alten Gemeinde ab und bei der neuen an, in der Regel innert 14 Tagen; in vielen Kantonen geht beides online mit eUmzugCH. Ziehst du innerhalb derselben Gemeinde um, meldest du einfach deine neue Adresse. Hast du einen Hund, melde auch ihn bei der alten Gemeinde ab und bei der neuen an.',
     source: src.moving,
-  },
-}
-
-export const emergencies: Translation['emergencies'] = {
-  '112': {
-    label: 'Europäische Notrufnummer',
-    text: 'In jedem Notfall: Die Nummer verbindet dich mit der Alarmzentrale der Polizei, auch mit einer ausländischen SIM-Karte oder einer Prepaid-Karte ohne Guthaben.',
-    source: src.emergencies,
-  },
-  '117': {
-    label: 'Polizei',
-    text: 'Wenn du dringend die Polizei brauchst, zum Beispiel nach einer Straftat oder einem Verkehrsunfall.',
-    source: src.emergencies,
-  },
-  '118': {
-    label: 'Feuerwehr',
-    text: 'Wenn es brennt: zuerst anrufen, dann Menschen warnen und retten, ohne dich selbst zu gefährden.',
-    source: src.emergencies,
-  },
-  '144': { label: 'Ambulanz', text: 'Bei einem medizinischen Notfall, wenn jemand schwer krank oder verletzt ist.', source: src.emergencies },
-  '145': {
-    label: 'Tox Info Suisse',
-    text: 'Tag und Nacht, wenn jemand etwas Giftiges geschluckt, eingeatmet oder berührt haben könnte; ist die Person bewusstlos oder atmet sie nicht, ruf stattdessen 144 an.',
-    source: src.poison,
-  },
-  '1414': {
-    label: 'Rega',
-    text: 'Für eine Rettung aus der Luft, zum Beispiel nach einem Unfall in den Bergen; im Kanton Wallis wählst du 144.',
-    source: src.rega,
-  },
-  '143': {
-    label: 'Die Dargebotene Hand',
-    text: 'Wenn du jemanden zum Reden brauchst, egal worum es geht: rund um die Uhr, anonym und vertraulich; auf 143.ch auch per Chat oder Mail.',
-    source: src.helpline,
-  },
-  '147': {
-    label: 'Pro Juventute Beratung + Hilfe 147',
-    text: 'Für Kinder und Jugendliche, die Rat oder jemanden zum Reden brauchen.',
-    source: src.emergencies,
   },
 }

@@ -4,30 +4,36 @@ import { useLearner, type Learner } from './account'
 import { setApiLanguage } from './account/api'
 import { selectVoice, stopSpeech } from './audio'
 import { Auth, Leagues, Profile } from './Community'
+import { asset } from './config'
 import { courseIds, languages, loadCourse } from './course'
 import { messages } from './i18n'
 import { locales, preferredUi } from './lang'
-import { LessonView, Results } from './Lesson'
 import { savePrefs, warmCourse, onUpdate, applyUpdate } from './offline'
 import { CourseOverview, Guide, LessonInfo, Path, placement, Treasure } from './Path'
 import { dayName, pressing } from './Deadlines'
-import { native, onBack, schedule, systemBars } from './native'
+import { EmergencyButton, EmergencyDialog } from './Emergency'
+import { hasServer, native, onBack, schedule, systemBars } from './native'
 import { reminders } from './reminders'
 import { useGuide } from './guide'
-import { Practice } from './practice'
 import { complete, courseOf, daily, dateKey, type Result } from './progress'
 import { markPracticed, updatePush } from './push'
 import { Report } from './Report'
 import { About, Hearts, More, Settings, Setup, Shop, Streak } from './Settings'
 import { Missions, Shell } from './Shell'
 import { chime, lessonTasks, type Session } from './study'
-import { AppContext, type Overlay, type Page, pages } from './ui'
+import { AppContext, handbookTabs, handbookUrl, type HandbookTab, type Overlay, type Page, pages } from './ui'
 import { Welcome, type Begin } from './Welcome'
+// Welcome and settings also use the lesson answer buttons and mascot sizing.
+import './lesson.css'
 
 const Conversation = lazy(() => import('./conversation').then(m => ({ default: m.Conversation })))
 const Handbook = lazy(() => import('./Handbook').then(m => ({ default: m.Handbook })))
+const Practice = lazy(() => import('./practice').then(m => ({ default: m.Practice })))
+const LessonView = lazy(() => import('./Lesson').then(m => ({ default: m.LessonView })))
+const Results = lazy(() => import('./Lesson').then(m => ({ default: m.Results })))
 
 function PopUp({ content }: { content: Overlay }) {
+  if (content === 'emergency') return <EmergencyDialog/>
   if (typeof content === 'string') {
     const Component = { more: More, hearts: Hearts, streak: Streak, about: About, auth: Auth, setup: Setup, course: CourseOverview }[content]
     return <Component/>
@@ -40,7 +46,13 @@ function PopUp({ content }: { content: Overlay }) {
 
 function pageFromUrl() {
   const route = location.hash.slice(1).split('?')[0]
+  if (!hasServer && route === 'ranglisten') return 'lernen'
   return pages.find(p => p === route) ?? 'lernen'
+}
+
+function tabFromUrl() {
+  const tab = new URLSearchParams(location.hash.split('?')[1]).get('tab')
+  return handbookTabs.find(id => id === tab) ?? 'checklist'
 }
 
 /** Follows the system setting unless the learner picked light or dark. */
@@ -85,21 +97,26 @@ export function App() {
   const [fresh, setFresh] = useState(false)
   useTheme(p.settings.theme)
   useEffect(() => onUpdate(() => setFresh(true)), [])
-  const t = messages[p.welcomed ? languages(available(p.course)).from : preferredUi()]
+  const lang = p.welcomed ? languages(available(p.course)).from : preferredUi()
+  const t = messages[lang]
   // Offered on every screen, also the welcome and error screens.
   const update = fresh && <div className="update" role="status">
     <span>{t.update.text}</span>
     <button className="link" onClick={() => applyUpdate()}>{t.update.reload}</button>
   </div>
-  if (!p.welcomed) return <><Welcome learner={learner} done={setBegin}/>{update}</>
   return <>
     <Boundary fallback={retry => <main className="splash">
-      <img src="/read.webp" alt=""/><p role="alert">{t.course.failed}</p>
-      <button className="primary" onClick={retry}><RefreshCw size={20}/>{t.course.retry}</button>
+      <img src={asset('read.webp')} alt=""/><p role="alert">{t.course.failed}</p>
+      {/* React.lazy remembers rejected downloads until the page reloads. Keep local help if still offline. */}
+      <button className="primary" onClick={() => navigator.onLine && !native ? location.reload() : retry()}>
+        <RefreshCw size={20}/>{t.course.retry}
+      </button>
+      <EmergencyButton lang={lang}/>
     </main>}>
-      <Suspense fallback={<main className="splash" aria-busy="true"><img src="/mascot.webp" alt=""/><p>{t.course.loading}</p></main>}>
-        <Main learner={learner} begin={begin} started={() => setBegin(null)}/>
-      </Suspense>
+      {!p.welcomed ? <Welcome learner={learner} done={setBegin}/> :
+        <Suspense fallback={<main className="splash" aria-busy="true"><img src={asset('mascot.webp')} alt=""/><p>{t.course.loading}</p></main>}>
+          <Main learner={learner} begin={begin} started={() => setBegin(null)}/>
+        </Suspense>}
     </Boundary>
     {update}
   </>
@@ -113,6 +130,7 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
   const course = use(loadCourse(shown))
   const t = messages[course.from]
   const [page, setPage] = useState<Page>(pageFromUrl)
+  const [tab, setTab] = useState(tabFromUrl)
   const [target, setTarget] = useState<{ unit: number | null }>({ unit: null })
   const [modal, open] = useState<Overlay | null>(null)
   const [activity, setActivity] = useState<Active | null>(null)
@@ -129,10 +147,13 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
     setActivity(null)
     setTarget({ unit: index })
     setPage(next)
+    setTab(tabFromUrl())
     window.scrollTo(0, 0)
   }
-  function go(next: Page) {
-    if (pageFromUrl() !== next) history.pushState(null, '', `#${next}`)
+  function go(next: Page, section: HandbookTab = 'checklist') {
+    if (pageFromUrl() !== next || next === 'ratgeber' && section !== tabFromUrl()) {
+      history.pushState(null, '', next === 'ratgeber' ? handbookUrl(section) : `#${next}`)
+    }
     show(next)
   }
   function jump(index: number) {
@@ -213,6 +234,7 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
   }, [])
   useEffect(() => {
     // The daily notification names a checklist deadline that has passed or is due within a week.
+    if (!hasServer) return
     const next = pressing(p.newcomer, guide)
     savePrefs(next?.due ? { title: t.reminder.checklist, body: `${t.handbook.by(dayName(next.due, t.locale))}: ${next.task.title}` }
       : { title: t.reminder.title, body: t.reminder.body })
@@ -255,16 +277,17 @@ function Main({ learner, begin, started }: { learner: Learner; begin: Begin | nu
     return () => window.clearInterval(id)
   }, [p, t, course])
   const c = courseOf(p, course.id)
+  const pending = <p role="status" className="sub">{t.common.wait}</p>
   const screens = {
     lernen: <Path target={target}/>, ranglisten: <Leagues/>,
-    ratgeber: <Suspense fallback={<p role="status" className="sub">{t.course.loading}</p>}><Handbook/></Suspense>, missionen: <Missions/>, shop: <Shop/>,
+    ratgeber: <Handbook tab={tab}/>, missionen: <Missions/>, shop: <Shop/>,
     profil: <Profile/>, einstellungen: <Settings key={learner.username}/>,
     ueben: <Practice p={p} state={c} update={update} course={course} t={t} study={(title, exercises, mode = 'practice') =>
       start({ course: course.id, title, exercises, mode, id: 'practice' })} onTalk={() => start({ conversation: Date.now() })}/>,
   }
   return <AppContext.Provider value={{ ...learner, course, t, go, jump, open, start, toast, switchCourse }}>
-    <Suspense fallback={<div className="center" role="status">{t.talk.loading}</div>}>
-      {!activity ? <Shell page={page}>{screens[page]}</Shell> :
+    <Suspense fallback={<div className="center" role="status">{activity && 'conversation' in activity ? t.talk.loading : t.common.wait}</div>}>
+      {!activity ? <Shell page={page}><Suspense fallback={pending}>{screens[page]}</Suspense></Shell> :
         'result' in activity ? <Results {...activity} exit={exit}/> :
           'conversation' in activity ? <Conversation t={t} scenarios={course.talks} lang={course.to}
             sound={p.settings.autoSpeak} bilingual={course.kind !== 'guide'} silent={course.silent} onExit={exit}

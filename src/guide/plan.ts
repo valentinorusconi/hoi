@@ -70,22 +70,46 @@ function fold(line: string) {
   return [...parts, part].join('\r\n ')
 }
 
+export function openDeadline(item: Item) {
+  return !!item.due && item.status !== 'done'
+}
+
+interface LocalInfo {
+  canton: Canton
+  localRule: (name: string, days: number) => string
+}
+
+function description({ task, local }: Item, info?: LocalInfo) {
+  const office = task.office && info?.canton.offices[task.office]
+  const residents = task.registration && info?.canton.residents
+  const link = (source: Source) => `${source.label}: ${source.url}`
+  return [
+    local && info && info.localRule(info.canton.name, local.days),
+    local && link(local.source),
+    residents && residents.text,
+    residents && link(residents.source),
+    task.text,
+    office && link(office),
+    link(task.source),
+  ].filter(Boolean).join('\n')
+}
+
 /** Open tasks with a deadline as all-day events, for any calendar app, with reminders a week and a day before at 9:00. */
-export function calendar(items: Item[], app: string, stamp = new Date()): string {
+export function calendar(items: Item[], app: string, stamp = new Date(), info?: LocalInfo): string {
   const day = (key: string) => key.replaceAll('-', '')
   const next = (key: string) => day(dateKey(new Date(`${key}T12:00:00`).getTime(), 1))
   const utc = stamp.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')
-  const events = items.filter(item => item.due && item.status !== 'done').flatMap(({ task, due }) => [
+  const events = items.filter(openDeadline).flatMap(item => [
     'BEGIN:VEVENT',
-    `UID:${task.id}@${app.toLowerCase()}`,
+    `UID:${item.task.id}@${app.toLowerCase()}`,
     `DTSTAMP:${utc}`,
-    `DTSTART;VALUE=DATE:${day(due!)}`,
-    `DTEND;VALUE=DATE:${next(due!)}`,
-    `SUMMARY:${escape(`${app}: ${task.title}`)}`,
-    `DESCRIPTION:${escape(`${task.text}\n${task.source.label}: ${task.source.url}`)}`,
+    `DTSTART;VALUE=DATE:${day(item.due!)}`,
+    `DTEND;VALUE=DATE:${next(item.due!)}`,
+    `SUMMARY:${escape(`${app}: ${item.task.title}`)}`,
+    `DESCRIPTION:${escape(description(item, info))}`,
     // Triggers count from midnight at the start of the deadline's day.
     ...['-P6DT15H', '-PT15H'].flatMap(trigger => [
-      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escape(task.title)}`, `TRIGGER:${trigger}`, 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escape(item.task.title)}`, `TRIGGER:${trigger}`, 'END:VALARM',
     ]),
     'END:VEVENT',
   ])

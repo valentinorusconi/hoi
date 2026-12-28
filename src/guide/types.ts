@@ -1,7 +1,7 @@
 import type { Source } from '../course/types'
 
 // Practical data for newcomers: the arrival checklist, the cantons and emergency numbers.
-// Everything here is in English for now and names an official source.
+// English and German share the rules; each language names its own official sources.
 
 /** The learner's situation; a task can be limited to some situations. */
 export interface Situation {
@@ -64,8 +64,8 @@ export interface Canton {
    */
   register?: { days: number; source: Source }
   /**
-   * Where newcomers register, if it isn't the residents' office of their commune (for example
-   * a cantonal office for some or all communes): one or two sentences.
+   * Special registration instructions, e.g. a city appointment or a cantonal office
+   * that handles registration for some or all communes.
    */
   residents?: Note
   /** Up to three differences from other cantons that matter to newcomers, each one or two sentences. */

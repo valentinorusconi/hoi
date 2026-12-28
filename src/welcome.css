@@ -1,21 +1,100 @@
+.arrival {
+  width: min(1100px, 100% - 64px); min-height: 100dvh; margin: auto; padding: calc(24px + var(--safe-top)) 0 calc(24px + env(safe-area-inset-bottom));
+  display: grid; grid-template-rows: auto 1fr; gap: 36px;
+}
+.wordmark { display: flex; gap: 6px; align-items: center; font: 700 40px/1 'Fredoka Variable', sans-serif; letter-spacing: -.04em; color: var(--shade); }
+.wordmark img { width: 50px; }
+.welcome-tools, .welcome-tools button, .quick-links, .quick-links button { display: flex; align-items: center; }
+.welcome-tools { gap: 20px; }
+.welcome-tools button, .quick-links button { min-height: 44px; gap: 7px; font-weight: 850; }
+.welcome-tools .sign-in { border-radius: 14px; background: var(--pale); padding-inline: 20px; }
+.welcome-tools button:hover { color: var(--link); }
+/* 12 columns: at 1100px two 542px halves share a 16px gutter. */
+.arrival-grid {
+  align-self: center; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px;
+  padding-bottom: clamp(20px, 8vh, 96px);
+}
+.greeting {
+  grid-column: span 6; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 28px 20px; border-radius: 32px; background: color-mix(in srgb, var(--select-bg) 57%, var(--bg));
+}
+.greeting h1 { font: 650 32px/1.1 'Fredoka Variable', sans-serif; letter-spacing: -.025em; }
+.greeting p { margin: 10px auto 0; max-width: 34ch; text-wrap: balance; font-size: 18px; line-height: 1.4; }
+.swiss-scene { margin-top: 20px; width: 94%; max-width: 440px; position: relative; aspect-ratio: 1.28; }
+.swiss-scene img { position: absolute; bottom: 0; }
+.swiss-scene img:first-child { width: 88%; right: 0; bottom: 6%; }
+.swiss-scene img:last-child { width: 42%; left: 1%; }
+.welcome-actions { grid-column: span 6; align-self: center; padding: 4px 0 4px clamp(12px, 3vw, 40px); }
+.create-plan {
+  display: flex; align-items: center; gap: 16px; width: 100%; padding: 20px; text-align: left;
+  background: var(--brand); color: #452000; border-radius: 20px;
+}
+.create-plan span { flex: 1; }
+.create-plan b, .create-plan small, .course-choice small { display: block; }
+.create-plan b { font-size: 21px; letter-spacing: -.015em; }
+.create-plan small { font-size: 15px; }
+.create-plan:hover { background: #ff952f; }
+.create-plan > svg:last-child, .course-choice > svg:last-child { transition: transform .16s; }
+:is(.create-plan, .course-choice):hover > svg:last-child { transform: translateX(3px); }
+.quick-links { flex-wrap: wrap; justify-content: space-between; column-gap: 12px; font-size: 15px; margin: 8px 0 24px; }
+.quick-links > :first-child { color: var(--link); }
+.quick-links button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.welcome-actions section { margin-top: 16px; }
+.welcome-actions h3 { font-size: 15px; color: var(--muted); margin-bottom: 9px; font-weight: 800; }
+@media (max-width: 930px) {
+  .arrival { width: min(560px, 100% - 40px); gap: 24px; padding-top: calc(16px + var(--safe-top)); }
+  .arrival-grid { display: flex; flex-direction: column; padding-bottom: 0; }
+  .greeting { flex-direction: row; justify-content: space-between; text-align: left; padding: 18px 20px; border-radius: 22px; }
+  .greeting h1 { font-size: 28px; text-wrap: balance; }
+  .greeting p { font-size: 16px; margin: 6px 0 0; text-wrap: pretty; }
+  .swiss-scene { width: 38%; margin: 0; flex: none; }
+  .swiss-scene img:last-child { width: 50%; }
+  .welcome-actions { width: 100%; padding: 0; }
+  .quick-links { margin: 4px 0 16px; }
+}
+@media (max-width: 520px) {
+  .arrival { width: calc(100% - 32px); gap: 16px; }
+  .wordmark { font-size: 32px; gap: 3px; }
+  .wordmark img { width: 40px; }
+  .welcome-tools { gap: 14px; font-size: 14px; }
+  .welcome-tools .sign-in { padding-inline: 12px; }
+  .greeting { padding: 16px; }
+  .greeting h1 { font-size: 25px; }
+  .greeting p { font-size: 15px; }
+  .swiss-scene { width: 30%; aspect-ratio: .88; }
+  .swiss-scene img:first-child { display: none; }
+  .swiss-scene img:last-child { width: 100%; }
+  .create-plan { padding: 14px 12px; gap: 10px; border-radius: 16px; }
+  .create-plan b { font-size: 18px; }
+  .create-plan small { font-size: 14px; }
+  .create-plan > svg:first-child { width: 38px; }
+  .quick-links { column-gap: 4px; font-size: 14px; margin-block: 6px 14px; }
+  .quick-links button { justify-content: center; flex: 1; gap: 6px; text-wrap: balance; }
+  .welcome-actions h2 { font-size: 20px; }
+  .welcome-actions section { margin-top: 12px; }
+  .welcome-actions h3 { margin-bottom: 6px; }
+  .arrival .course-choice { gap: 10px; padding: 12px 10px; }
+  .arrival .course-choice b { font-size: 16px; }
+  .arrival .course-choice > svg:first-child { width: 36px; }
+  .arrival .course-choice > svg:last-child { width: 18px; }
+}
+
 .welcome { min-height: 100dvh; display: grid; place-items: center; padding: calc(24px + var(--safe-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
 .welcome-card { width: min(520px, 100%); display: flex; flex-direction: column; gap: 18px; }
 .welcome-card > header { min-height: 44px; }
 .welcome-mascot { width: 128px; margin: 0 auto; animation: appear .3s ease-out; }
 .welcome-card h1 { font-size: 28px; text-align: center; }
-.welcome-card h2 { font-size: 20px; margin-top: 4px; }
 .welcome-card > p { text-align: center; color: var(--muted); }
-.welcome-card h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
 .welcome-card .answer-option { width: 100%; }
 .welcome-card .level { flex-direction: column; align-items: flex-start; gap: 2px; }
 .welcome-card .level small { font-size: 15px; font-weight: 700; }
 .course-list { display: grid; gap: 10px; }
 .course-choice {
-  border: 2px solid var(--line); border-radius: 16px; padding: 10px 14px; box-shadow: 0 3px var(--line);
+  border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px;
   background: var(--surface);
 }
 .course-choice + .course-choice { border-top: 2px solid var(--line); }
-.course-choice:hover:not(:disabled) { background: var(--pale); color: inherit; }
+.course-choice:hover:not(:disabled) { background: var(--pale); border-color: var(--faint); color: inherit; }
 .course-choice[aria-pressed=true] { border-color: var(--select-line); background: var(--select-bg); }
 .course-choice > svg:not(:first-child) { color: var(--muted); }
 .course-choice b { font-size: 18px; }

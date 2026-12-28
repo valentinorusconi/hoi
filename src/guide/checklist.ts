@@ -1,7 +1,8 @@
 import type { Source } from '../course/types'
-import type { Emergency, Task } from './types'
+import type { Task } from './types'
+export { emergencies } from './emergencies'
 
-// The arrival checklist and the emergency numbers. Each task keeps to what its source says;
+// The arrival checklist. Each task keeps to what its source says;
 // deadlines come from federal rules unless the text says they vary by canton or commune.
 
 const src = {
@@ -69,11 +70,6 @@ const src = {
     label: 'ch.ch: Notifying a move',
     url: 'https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration/',
   },
-  emergencies: { label: 'ch.ch: Emergencies and danger', url: 'https://www.ch.ch/en/safety-and-justice/emergencies-and-danger/' },
-  rega: { label: 'Rega: Emergency numbers', url: 'https://www.rega.ch/en/about-us/contact/emergency-numbers' },
-  poison: { label: 'Tox Info Suisse: Emergency 145', url: 'https://www.toxinfo.ch/notruf-145_en' },
-  // The helpline's own English pages: its English name and its English-language line.
-  helpline: { label: '143.ch: Contact options', url: 'https://www.143.ch/en/a-conversation-often-helps/' },
 } satisfies Record<string, Source>
 
 export const tasks: Task[] = [
@@ -81,7 +77,7 @@ export const tasks: Task[] = [
   {
     id: 'work-permit',
     title: 'Get your work permit approved',
-    text: 'Without EU/EFTA citizenship, you need a work permit even for a short job, and the number of permits is limited. Your future employer applies for it at the cantonal authorities before you move, and once you arrive, you can only start work after registering with your commune. Spouses of Swiss citizens or of C permit holders don’t need a work permit.',
+    text: 'Without EU/EFTA citizenship, you need a work permit even for a short job, and the number of permits is limited. Your future employer applies for it at the cantonal authorities before you move, and once you arrive, you can only start work after registering your arrival. Spouses of Swiss citizens or of C permit holders don’t need a work permit.',
     due: 'before',
     when: { origin: 'other', work: 'employed' },
     office: 'migration',
@@ -91,7 +87,7 @@ export const tasks: Task[] = [
   {
     id: 'self-employed-permit',
     title: 'Apply for a self-employment permit',
-    text: 'Without EU/EFTA citizenship, you also need a permit to work as a self-employed person, and the number of permits is limited. Unlike employees, you apply for it yourself, at the cantonal immigration and labour market authorities. Once you arrive, you can only start working after registering with your commune.',
+    text: 'Without EU/EFTA citizenship, you also need a permit to work as a self-employed person, and the number of permits is limited. Unlike employees, you apply for it yourself, at the cantonal immigration and labour market authorities. You can only start working after registering your arrival.',
     due: 'before',
     when: { origin: 'other', work: 'self' },
     office: 'migration',
@@ -135,8 +131,8 @@ export const tasks: Task[] = [
   },
   {
     id: 'register',
-    title: 'Register with your commune',
-    text: 'Register at your commune’s residents’ office, generally within 14 days of arriving, and before your first day of work. Bring a valid passport (EU/EFTA citizens can use their ID card) and, if you’ve come to work, your employment contract. Ask your commune what else it needs: the details and fees vary.',
+    title: 'Register your arrival',
+    text: 'In most cantons you register at your commune’s residents’ office. Register before your first day of work, even if it’s earlier than the deadline. Bring a valid passport (EU/EFTA citizens can use their ID card) and, if you’ve come to work, your employment contract. Ask the office what else it needs: the documents and fees vary.',
     due: { days: 14 },
     learn: 'arrival',
     registration: true,
@@ -145,7 +141,7 @@ export const tasks: Task[] = [
   {
     id: 'eu-permit',
     title: 'Apply for your EU/EFTA permit',
-    text: 'When you register with your commune, you also apply for your residence permit, showing your passport or ID card. Employees bring their contract: a job of more than three months but less than a year leads to an L permit, one of a year or more, or open-ended, to a B permit. The self-employed show proof of their business, and people who won’t work show that they have enough money and adequate health and accident insurance. Jobs of up to three months need no permit, only an online notification by your employer.',
+    text: 'When you register your arrival, you also apply for your residence permit, showing your passport or ID card. Employees bring their contract: a job of more than three months but less than a year leads to an L permit, one of a year or more, or open-ended, to a B permit. The self-employed show proof of their business, and people who won’t work show that they have enough money and adequate health and accident insurance. Jobs of up to three months need no permit, only an online notification by your employer.',
     due: { days: 14 },
     when: { origin: 'eu' },
     office: 'migration',
@@ -343,46 +339,5 @@ export const tasks: Task[] = [
     due: 'ongoing',
     learn: 'arrival',
     source: src.moving,
-  },
-]
-
-export const emergencies: Emergency[] = [
-  {
-    number: '112',
-    label: 'European emergency number',
-    text: 'In any emergency: it reaches the police emergency centre, even from a foreign SIM card or a prepaid phone with no credit.',
-    source: src.emergencies,
-  },
-  { number: '117', label: 'Police', text: 'When you need the police urgently, for example after a crime or a traffic accident.', source: src.emergencies },
-  {
-    number: '118',
-    label: 'Fire service',
-    text: 'If there’s a fire: call first, then warn and rescue people without putting yourself in danger.',
-    source: src.emergencies,
-  },
-  { number: '144', label: 'Ambulance', text: 'For a medical emergency, when someone is seriously ill or injured.', source: src.emergencies },
-  {
-    number: '145',
-    label: 'Poison control (Tox Info Suisse)',
-    text: 'Day and night, if someone may have swallowed, inhaled or touched something poisonous; if they’re unconscious or not breathing, call 144 instead.',
-    source: src.poison,
-  },
-  {
-    number: '1414',
-    label: 'Rega air rescue',
-    text: 'For an air rescue, for example after an accident in the mountains; in the canton of Valais, call 144.',
-    source: src.rega,
-  },
-  {
-    number: '143',
-    label: 'Heart2Heart (Die Dargebotene Hand)',
-    text: 'If you need someone to talk to: day and night in German, French or Italian, and in English on 0800 143 000 from 6 to 11 pm.',
-    source: src.helpline,
-  },
-  {
-    number: '147',
-    label: 'Pro Juventute helpline',
-    text: 'For children and young people who need advice or someone to talk to.',
-    source: src.emergencies,
   },
 ]

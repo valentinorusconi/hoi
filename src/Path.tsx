@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowLeft, BookOpen, BookOpenText, Check, ChevronRight, Dumbbell, Headphones, LockKeyhole, MessagesSquare, Trophy } from 'lucide-react'
 import { Art, courseArt } from './Art'
+import { asset } from './config'
 import { courseIds, courseMeta } from './course'
 import type { Course, Lesson, Unit } from './course/types'
 import { speak } from './audio'
@@ -60,12 +61,12 @@ function Section({ unit, index, next }: { unit: Unit; index: number; next?: stri
       {!audible(course, phrase) ? <div className="friend">
         {/* Murmi greets in Swiss German, which no available voice reads correctly. */}
         <strong lang={course.kind === 'guide' ? 'gsw' : course.to}>{phrase}</strong>
-        <img src={`/${poses[index % poses.length]}.webp`} alt="" loading={index > 0 ? 'lazy' : 'eager'}/>
+        <img src={asset(`${poses[index % poses.length]}.webp`)} alt="" loading={index > 0 ? 'lazy' : 'eager'}/>
       </div> : <button className="friend" onClick={() => speak(phrase)} aria-label={t.path.hear(phrase)}>
         <strong lang={course.to}>{phrase}</strong>
-        <img src={`/${poses[index % poses.length]}.webp`} alt="" loading={index > 0 ? 'lazy' : 'eager'}/>
+        <img src={asset(`${poses[index % poses.length]}.webp`)} alt="" loading={index > 0 ? 'lazy' : 'eager'}/>
       </button>}
-      <img className={'landmark ' + (index % scenes.length === 0 ? 'tall' : '')} src={`/${scenes[index % scenes.length]}.webp`} alt=""
+      <img className={'landmark ' + (index % scenes.length === 0 ? 'tall' : '')} src={asset(`${scenes[index % scenes.length]}.webp`)} alt=""
         loading={index > 0 ? 'lazy' : 'eager'}/>
       {items.map((lesson, i) => {
         const pos = { left: `${50 + stops[i]}%` }

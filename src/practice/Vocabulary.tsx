@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { asset } from '../config'
 import { Check, ChevronDown, Layers, RotateCcw, Search, Star, Turtle, Volume2 } from 'lucide-react'
 import { speak, stopSpeech } from '../audio'
 import type { Messages } from '../i18n'
@@ -124,7 +125,7 @@ function Cards({ state, update, cards, play, study, d, t }: Omit<VocabularyProps
   if (!card) {
     return (
       <section className="practice-box practice-empty">
-        <img src="/win.webp" alt="" />
+        <img src={asset('win.webp')} alt="" />
         <h2 tabIndex={-1} ref={focus}>{t.vocab.done}</h2>
         <p>{t.vocab.score(total - round.missed.length, total, round.missed.length)}</p>
         <button className="primary" onClick={() => study(t.practice.words, wordRound(d, cards), 'practice')}>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Bell, ChevronRight, Download, Info, KeyRound, LogOut, Map, Settings2, Snowflake, Timer, Trash2, Upload } from 'lucide-react'
+import { Bell, ChevronRight, Download, Info, KeyRound, LogOut, Map, Phone, Settings2, Snowflake, Timer, Trash2, Upload } from 'lucide-react'
 import { Art } from './Art'
 import { Avatar, avatars } from './Community'
-import { repository, site } from './config'
+import { asset, repository, site } from './config'
 import { errorText } from './i18n'
 import { offlineReady } from './offline'
 import { buy, daily, fresh, parseProgress, prices, type Item, type Progress } from './progress'
@@ -11,7 +11,7 @@ import { Calendar } from './Shell'
 import { chime } from './study'
 import { Dialog, Meter, useApp } from './ui'
 import './settings.css'
-import { native, notificationsAllowed, saveFile } from './native'
+import { hasServer, native, notificationsAllowed, saveFile } from './native'
 
 export function Shop() {
   const { p, update, toast, t } = useApp()
@@ -65,7 +65,7 @@ export function Setup() {
   const { p, update, open, toast, t } = useApp()
   const [goal, setGoal] = useState(p.settings.goal)
   return <Dialog title={t.goal.title} close={() => open(null)}>
-    <img src="/read.webp" alt="" className="mini-mascot"/>
+    <img src={asset('read.webp')} alt="" className="mini-mascot"/>
     <p>{t.goal.text}</p>
     <div className="group">
       {[15, 30, 50, 100].map((n, i) => <button key={n} className="answer-option spread" aria-pressed={n === goal} onClick={() => setGoal(n)}>
@@ -83,8 +83,9 @@ export function More() {
   const { open, go, t } = useApp()
   return <Dialog title={t.more.title} close={() => open(null)}>
     <div>
+      <button className="list-item" onClick={() => open('emergency')}><Phone color="var(--bad-ink)"/><div>{t.handbook.emergency}</div><ChevronRight/></button>
       <button className="list-item" onClick={() => open('course')}><Map color="var(--mint)"/><div>{t.more.course}</div><ChevronRight/></button>
-      {!native && <button className="list-item" onClick={() => go('ranglisten')}><Art name="cup" size={25}/><div>{t.more.leagues}</div><ChevronRight/></button>}
+      {hasServer && <button className="list-item" onClick={() => go('ranglisten')}><Art name="cup" size={25}/><div>{t.more.leagues}</div><ChevronRight/></button>}
       <button className="list-item" onClick={() => go('shop')}><Art name="shop" size={25}/><div>{t.nav.shop}</div><ChevronRight/></button>
       <button className="list-item" onClick={() => open('setup')}><Timer color="var(--sky)"/><div>{t.more.goal}</div><ChevronRight/></button>
       <button className="list-item" onClick={() => go('einstellungen')}><Settings2/><div>{t.nav.settings}</div><ChevronRight/></button>
@@ -106,15 +107,15 @@ export function About() {
     return () => { active = false; clearTimeout(timer) }
   }, [course])
   return <Dialog title={t.about.title} close={() => open(null)}>
-    <img src="/mascot.webp" className="mini-mascot" alt={t.about.alt}/>
+    <img src={asset('mascot.webp')} className="mini-mascot" alt={t.about.alt}/>
     <p>{t.about.hello}</p>
-    <p>{native ? t.about.freeApp : t.about.free}</p>
+    <p>{hasServer ? t.about.free : t.about.freeApp}</p>
     {!native && <><h3>{t.about.phone}</h3><p>{t.about.install}</p></>}
     <p role="status" className="sub">{offline ? t.about.ready : t.about.pending}</p>
     <div className="row about-links">
-      {import.meta.env.PROD && !native && <a className="link" href="/licenses.txt" target="_blank" rel="noopener">{t.about.licenses}</a>}
+      {import.meta.env.PROD && !native && <a className="link" href={asset('licenses.txt')} target="_blank" rel="noopener">{t.about.licenses}</a>}
       {repository && <a className="link" href={repository} target="_blank" rel="noopener">{t.about.source}</a>}
-      {native && site && <a className="link" href={site + t.about.privacyPage} target="_blank" rel="noopener">{t.about.privacy}</a>}
+      {!hasServer && site && <a className="link" href={site + t.about.privacyPage} target="_blank" rel="noopener">{t.about.privacy}</a>}
     </div>
     {native && <Licenses/>}
     <button className="primary" onClick={() => open('course')}>{t.about.toCourse}</button>
@@ -126,7 +127,7 @@ function Licenses() {
   const { t } = useApp()
   const [text, setText] = useState('')
   return <details className="licenses" onToggle={e => {
-    if (e.currentTarget.open && !text) void fetch('/licenses.txt').then(r => r.text()).then(setText).catch(() => {})
+    if (e.currentTarget.open && !text) void fetch(asset('licenses.txt')).then(r => r.text()).then(setText).catch(() => {})
   }}>
     <summary className="link">{t.about.licenses}</summary>
     <pre tabIndex={0}>{text || t.common.wait}</pre>

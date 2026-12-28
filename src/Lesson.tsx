@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Clock, Infinity, X } from 'lucide-react'
 import { Art } from './Art'
+import { asset } from './config'
 import { Question } from './Exercise'
 import { buy, daily, loseHeart, prices, rememberMiss, type Result } from './progress'
 import { Calendar } from './Shell'
 import { advance, chime, initialRound, type Session, type Verdict } from './study'
 import { Dialog, Meter, useApp } from './ui'
-import './lesson.css'
 
 export function LessonView({ session, exit, finish }: {
   session: Session; exit: () => void; finish: (result: Result) => void
@@ -80,13 +80,13 @@ export function LessonView({ session, exit, finish }: {
       verdict={verdict} onGrade={check} onNext={next} repeat={round.missed.includes(task.key)}
       onReport={() => open({ report: task, answer: reply })}/>}
     {quit && !empty && <Dialog title={t.lesson.quitTitle} close={() => setQuit(false)}>
-      <img className="mini-mascot" src="/mascot-oops.webp" alt=""/>
+      <img className="mini-mascot" src={asset('mascot-oops.webp')} alt=""/>
       <p>{t.lesson.quitText}</p>
       <button className="primary" onClick={() => setQuit(false)}>{t.lesson.keep}</button>
       <button className="link" onClick={exit}>{t.lesson.quit}</button>
     </Dialog>}
     {empty && <Dialog title={t.lesson.noHearts} close={exit}>
-      <img className="mini-mascot" src="/heart.webp" alt=""/>
+      <img className="mini-mascot" src={asset('heart.webp')} alt=""/>
       <p>{t.lesson.noHeartsText}</p>
       <button className="primary" disabled={p.gems < prices.refill} onClick={() => update(p => buy(p, 'refill'))}>{t.lesson.refill(prices.refill)}<Art name="gem" size={22}/></button>
       <button className="secondary" onClick={() => go('ueben')}>{t.lesson.practiceFree}</button>
@@ -113,7 +113,7 @@ export function Results({ result, xp, gems, streak, exit }: {
     <button autoFocus className="primary" onClick={exit}>{t.common.next}</button>
   </main>
   return <main className="results">
-    <img src={!passed ? '/read.webp' : percentage === 100 ? '/win.webp' : '/mascot-happy.webp'} alt="Murmi"/>
+    <img src={asset(!passed ? 'read.webp' : percentage === 100 ? 'win.webp' : 'mascot-happy.webp')} alt="Murmi"/>
     <h1>{heading}</h1>
     <p>{!passed ? result.mode === 'placement' ? t.results.needTest :
       result.mode === 'legend' ? t.results.needGold : t.results.needTime :

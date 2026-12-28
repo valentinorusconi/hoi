@@ -6,7 +6,8 @@ import { errorText, type Messages } from './i18n'
 import { courseOf, promoteAt, weekly } from './progress'
 import { LeagueBadge } from './Shell'
 import { Dialog, Meter, useApp } from './ui'
-import { native } from './native'
+import { hasServer } from './native'
+import { asset } from './config'
 
 export const avatars = ['mascot', 'profile', 'ice', 'cup', 'bolt', 'heart', 'book', 'gem'] as const
 
@@ -15,7 +16,7 @@ function invitation() {
 }
 export function Avatar({ avatar, size = 46 }: { avatar: string; size?: number }) {
   const icon = avatars.find(item => item === avatar) ?? 'mascot'
-  return icon === 'mascot' ? <img alt="" width={size} height={size} src="/logo.webp"/> : <Art name={icon} size={size}/>
+  return icon === 'mascot' ? <img alt="" width={size} height={size} src={asset('logo.webp')}/> : <Art name={icon} size={size}/>
 }
 
 /** Registration and sign-in, used in a dialog and on the welcome screen. */
@@ -232,9 +233,8 @@ export function Profile() {
         {username && <button className="icon-btn" aria-label={t.profile.sync} onClick={retry}><RefreshCw size={19}/></button>}
       </header>
       <p className="sub">{t.status[status]}</p>
-      {/* Accounts, friends and leaderboards need the server, which the store apps don't have. */}
-      {!native && !username && <button className="primary" onClick={() => open('auth')}>{t.auth.both}</button>}
-      {!native && <button className="secondary" onClick={() => go('ranglisten')}><Users size={20}/> {t.profile.friends}</button>}
+      {hasServer && !username && <button className="primary" onClick={() => open('auth')}>{t.auth.both}</button>}
+      {hasServer && <button className="secondary" onClick={() => go('ranglisten')}><Users size={20}/> {t.profile.friends}</button>}
     </section>
     <section className="panel">
       <h2>{t.profile.achievements}</h2>

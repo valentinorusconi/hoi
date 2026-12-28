@@ -6,6 +6,8 @@ import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core'
 
 /** True inside the iOS or Android app. */
 export const native = Capacitor.isNativePlatform()
+/** Only the self-hosted web build has accounts, push and a reports API. */
+export const hasServer = !native && import.meta.env.MODE !== 'static'
 export const platform = Capacitor.getPlatform() as 'ios' | 'android' | 'web'
 
 const guestKey = 'hoi:guest:v2'

@@ -30,10 +30,10 @@ export function ChecklistCard() {
   return <section className="panel group checklist-card">
     <header className="spread"><h2>{t.handbook.rail.title}</h2>
       <button className="link" onClick={() => go('ratgeber')}>{t.handbook.rail.all}</button></header>
-    <ul>{next.map(({ task, due, status }) => <li key={task.id} className={status}>
+    {!next.length ? <p className="sub">{t.handbook.complete}</p> : <ul>{next.map(({ task, due, status }) => <li key={task.id} className={status}>
       <b>{task.title}</b>
       <small className="sub">{due ? t.handbook.by(dayName(due, t.locale, 'short'))
         : typeof task.due === 'string' ? t.handbook.due[task.due] : ''}</small>
-    </li>)}</ul>
+    </li>)}</ul>}
   </section>
 }

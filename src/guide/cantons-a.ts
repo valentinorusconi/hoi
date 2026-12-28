@@ -1,8 +1,7 @@
 import type { Canton } from './types'
 
-// ZH to BL in the order of the Federal Constitution. Every page was opened on 17 December 2026.
+// ZH to BL in the order of the Federal Constitution. Pages checked on 17 December 2026, Zurich city on 28 December.
 // None of these cantons sets a registration deadline shorter than 14 days, so none has `register`.
-// `residents` is set where people arriving from abroad don't simply register with their commune: ZG, FR and BS.
 export const cantons: Canton[] = [
   {
     code: 'ZH',
@@ -23,6 +22,13 @@ export const cantons: Canton[] = [
       schools: {
         label: 'Volksschulamt: parent information',
         url: 'https://www.zh.ch/de/bildung/schulen/volksschule/informationen-fuer-eltern-in-vielen-sprachen/sprachversionen/englisch.html',
+      },
+    },
+    residents: {
+      text: 'Moving to the city of Zurich from abroad? Book an appointment at the Personenmeldeamt Zürich Süd. Register in person after moving in and bring proof of your address, such as a lease. Elsewhere in the canton, contact your commune.',
+      source: {
+        label: 'Zurich: appointments (in German)',
+        url: 'https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/umziehen-melden/zuzug.html',
       },
     },
     notes: [

@@ -56,6 +56,20 @@ it('uses a canton’s own registration deadline', () => {
     { task: register, due: '2026-02-14', status: 'later' })
 })
 
+it('carries the shorter local rule and registration office into the calendar', () => {
+  const rule = { label: 'Eight days', url: 'https://example.ch/rule' }
+  const office = { label: 'Residents', url: 'https://example.ch/register' }
+  const canton = { code: 'VD', name: 'Vaud', local: 'Vaud', languages: ['fr' as const], capital: 'Lausanne',
+    offices: {}, register: { days: 8, source: rule }, residents: { text: 'Register here.', source: office } }
+  const items = plan([{ ...tasks[0], registration: true }], newcomer(), Date.now(), canton)
+  const file = calendar(items, 'Hoi', new Date(), { canton, localRule: (name, n) => `${name}: ${n} days` }).replaceAll('\r\n ', '')
+  expect(file).toContain('DTSTART;VALUE=DATE:20260208')
+  expect(file).toContain('Vaud: 8 days')
+  expect(file).toContain(rule.url)
+  expect(file).toContain(office.url)
+  expect(file).toContain(source.url)
+})
+
 it('exports open deadlines as all-day calendar events', () => {
   const items = plan(tasks, newcomer({ done: ['register'] }), new Date('2026-02-01T09:00:00').getTime())
   const ics = calendar(items, 'Hoi', new Date('2026-02-01T08:00:00Z'))

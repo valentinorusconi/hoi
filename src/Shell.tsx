@@ -7,7 +7,8 @@ import { useGuide } from './guide'
 import { Meter, type Page, useApp, Voice } from './ui'
 import { chime } from './study'
 import './shell.css'
-import { native } from './native'
+import { hasServer } from './native'
+import { asset } from './config'
 
 export const links = [
   ['lernen', 'home', 'learn'], ['ratgeber', 'clipboard', 'handbook'], ['ueben', 'practice', 'practice'], ['ranglisten', 'cup', 'leagues'],
@@ -21,9 +22,9 @@ function Nav({ page }: { page: Page }) {
   const deadline = !!pressing(p.newcomer, useGuide(course.from))
   return <nav className="sidebar" aria-label={t.nav.menu}>
     <button className="logo" aria-label={t.nav.home} onClick={() => go('lernen')}>
-      <img src="/logo.webp" alt=""/>hoi
+      <img src={asset('logo.webp')} alt=""/>hoi
     </button>
-    {links.filter(([id]) => !native || id !== 'ranglisten').map(([id, icon, key]) => {
+    {links.filter(([id]) => hasServer || id !== 'ranglisten').map(([id, icon, key]) => {
       const dot = id === 'missionen' ? reward : id === 'ratgeber' && deadline
       // The button's own label hides anything inside it from screen readers, so name the dot here.
       return <button key={id} aria-label={dot ? `${t.nav[key]}, ${id === 'ratgeber' ? t.nav.deadline : t.nav.reward}` : t.nav[key]}
@@ -165,7 +166,7 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
         <div className="rail-panels">
           {page !== 'ratgeber' && <ChecklistCard/>}
           {page !== 'missionen' && <Quests short/>}
-          {!native && page !== 'ranglisten' && <LeagueCard/>}
+          {hasServer && page !== 'ranglisten' && <LeagueCard/>}
           {page !== 'missionen' && <WordCard/>}
           <footer className="rail-links">
             <button onClick={() => open('about')}>{t.nav.about}</button>

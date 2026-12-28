@@ -1,6 +1,7 @@
 // Client side of the service worker built by offline.mjs.
 
 import { native } from './native'
+import { asset } from './config'
 
 const listeners = new Set<() => void>()
 let waiting: ServiceWorker | null = null
@@ -20,7 +21,7 @@ export function registerWorker() {
     replaced = true
     listeners.forEach(listener => listener())
   })
-  navigator.serviceWorker.register('/sw.js').then(registration => {
+  navigator.serviceWorker.register(asset('sw.js')).then(registration => {
     const watch = (worker: ServiceWorker | null) => {
       if (!worker) return
       const check = () => {
@@ -36,7 +37,7 @@ export function registerWorker() {
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') registration.update().catch(() => {})
     })
-  }, () => console.warn('Offline storage is not available.'))
+  }).catch(() => console.warn('Offline storage is not available.'))
 }
 
 /** Called when a new version is ready. Returns an unsubscribe function. */
@@ -63,11 +64,11 @@ export function savePrefs(prefs: { title: string; body: string }) {
 
 /** The audio files of a course; none if it has no speech pack. */
 async function voiceFiles(course: string) {
-  const response = await fetch(`/voice/${course}/index.json`)
+  const response = await fetch(asset(`voice/${course}/index.json`))
   if (response.status === 404) return []
   if (!response.ok) throw new Error(`Voice index ${response.status}`)
   const index = await response.json() as Record<string, [string, number, number]>
-  return [...new Set(Object.values(index).map(([file]) => `/voice/${course}/${file}.mp3`))]
+  return [...new Set(Object.values(index).map(([file]) => asset(`voice/${course}/${file}.mp3`)))]
 }
 
 let warming = ''
@@ -97,9 +98,9 @@ export async function offlineReady(course: string, audio = true) {
   // The store apps carry everything inside.
   if (native) return true
   if (!import.meta.env.PROD || !('serviceWorker' in navigator) || typeof caches === 'undefined') return false
-  const registration = await navigator.serviceWorker.getRegistration()
-  if (!registration?.active) return false
   try {
+    const registration = await navigator.serviceWorker.getRegistration()
+    if (!registration?.active) return false
     for (const file of audio ? await voiceFiles(course) : []) if (!await caches.match(file)) return false
     return true
   } catch {

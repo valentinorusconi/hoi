@@ -1,3 +1,5 @@
+import { asset } from './config'
+
 let cancelPlayback: (() => void) | undefined
 type ClipIndex = Record<string, [file: string, start: number, end: number]>
 
@@ -33,7 +35,7 @@ export function selectVoice(course: string, locale: string, silent = false, mute
 // Requests keep their own selection, so a late response never fills the cache of another course.
 async function clipFor(text: string, signal: AbortSignal, voice: Selection) {
   if (!/^[a-z0-9-]+$/.test(voice.course)) return
-  const base = `/voice/${voice.course}/`
+  const base = asset(`voice/${voice.course}/`)
   const index = voice.index ?? await loadIndex(base, signal, voice)
   if (!index || !Object.hasOwn(index, text)) return
   const [file, start, end] = index[text]

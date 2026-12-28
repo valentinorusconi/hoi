@@ -80,8 +80,8 @@ export const arrival: Unit = {
   title: 'Ankommen und sich einrichten',
   tips: [
     {
-      title: 'Innert 14 Tagen anmelden',
-      text: 'Melde dich innert 14 Tagen nach der Ankunft bei deiner Gemeinde an, und zwar bevor du die Arbeit aufnimmst. Nimm einen gültigen Pass mit (aus der EU/EFTA genügt die Identitätskarte) und, wenn du zum Arbeiten kommst, deinen Arbeitsvertrag. Frag bei deiner Gemeinde nach, was sie sonst noch braucht.',
+      title: 'Anmeldefrist prüfen',
+      text: 'Melde dich vor Arbeitsbeginn und in der Regel innert 14 Tagen nach der Ankunft an. In einigen Kantonen ist die Frist kürzer. Im Ratgeber unter «Mein Kanton» findest du die örtlichen Regeln. Meist ist die Gemeinde zuständig. Nimm einen gültigen Pass mit (aus der EU/EFTA genügt die Identitätskarte) und, wenn du zum Arbeiten kommst, deinen Arbeitsvertrag. Frag die zuständige Stelle, was sie sonst noch braucht.',
       source: working,
     },
     {
@@ -107,7 +107,7 @@ export const arrival: Unit = {
         'In der Regel meldest du dich innert 14 Tagen nach dem Umzug bei der neuen Wohngemeinde an. Die genauen Regeln findest du auf der Website deiner Gemeinde.',
         moving),
       fact('Wer für eine längere Stelle in die Schweiz zieht, darf zuerst arbeiten und sich später bei der Gemeinde anmelden.', false,
-        'Melde dich vor dem ersten Arbeitstag an: Bevor du bei der Gemeinde angemeldet bist und die Bewilligung beantragt hast, darfst du nicht arbeiten. Plan den Termin für deine ersten Tage ein.',
+        'Melde dich vor dem ersten Arbeitstag an: Bevor du dich angemeldet und die Bewilligung beantragt hast, darfst du nicht arbeiten. Plan den Termin für deine ersten Tage ein.',
         working),
       quiz('Eine EU-Bürgerin meldet sich für eine neue Stelle an. Was muss sie vorweisen?', 'Eine gültige Identitätskarte oder einen Pass und eine schriftliche Bestätigung des Arbeitgebers', ['Einen Schweizer Kontoauszug und ein Empfehlungsschreiben', 'Einen Führerausweis und eine Stromrechnung'],
         'Bürgerinnen und Bürger der EU/EFTA zeigen eine gültige Identitätskarte oder einen Pass und eine schriftliche Einstellungserklärung des Arbeitgebers, etwa den Arbeitsvertrag mit Dauer der Anstellung und Arbeitspensum. Danach richtet sich, welche Bewilligung sie erhalten.',

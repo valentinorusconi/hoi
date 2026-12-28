@@ -3,7 +3,7 @@ import '@fontsource-variable/fredoka'
 import '@fontsource-variable/nunito'
 import './base.css'
 import { App } from './App'
-import { native, ready, restore } from './native'
+import { hasServer, ready, restore } from './native'
 import { registerWorker } from './offline'
 import { flushReports } from './outbox'
 
@@ -12,8 +12,8 @@ import { flushReports } from './outbox'
 void restore().finally(() => {
   createRoot(document.getElementById('root')!).render(<App />)
   ready()
-  if (native) return
   registerWorker()
+  if (!hasServer) return
   void flushReports()
   window.addEventListener('online', () => void flushReports())
 })

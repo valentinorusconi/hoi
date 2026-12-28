@@ -1,12 +1,13 @@
 import { cantons as cantonsDe } from './de/cantons'
-import { emergencies as emergenciesDe, tasks as tasksDe } from './de/checklist'
+import { tasks as tasksDe } from './de/checklist'
+import { emergenciesDe } from './emergencies'
 import { guide as english } from './english'
 import type { Guide } from '.'
 
 // Deadlines, situations, offices and links to units are shared; texts, labels and sources are German.
 export const guide: Guide = {
   tasks: english.tasks.map(task => ({ ...task, ...tasksDe[task.id] })),
-  emergencies: english.emergencies.map(e => ({ ...e, ...emergenciesDe[e.number] })),
+  emergencies: emergenciesDe,
   cantons: english.cantons.map(canton => {
     const text = cantonsDe[canton.code]
     if (!text) return canton

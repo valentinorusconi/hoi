@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { asset } from '../config'
 import {
   ArrowLeft, BookOpen, Check, ChevronRight, CircleCheck, Languages, MessagesSquare,
   RotateCcw, Timer, type LucideIcon,
@@ -87,7 +88,7 @@ function Home({ p, state, d, t, study, onTalk, open }: {
           <h2>{refill ? t.practice.refill : t.practice.round}</h2>
           <p>{prompt}</p>
         </div>
-        <img src={refill ? '/heart.webp' : '/read.webp'} alt="" />
+        <img src={asset(refill ? 'heart.webp' : 'read.webp')} alt="" />
         <button className="primary" onClick={() => study(t.practice.round, mix, 'practice')}>
           {t.practice.start}
         </button>
@@ -96,11 +97,11 @@ function Home({ p, state, d, t, study, onTalk, open }: {
         {d.course.kind !== 'guide' && <><h2>{t.practice.focus}</h2>
         <div className="practice-split">
           <button className="practice-box practice-skill" onClick={() => study(t.practice.listening, listen, 'practice')}>
-            <img src="/listen.webp" alt="" />
+            <img src={asset('listen.webp')} alt="" />
             <span><strong>{t.practice.listening}</strong><small>{t.practice.tasks(listen.length)}</small></span>
           </button>
           <button className="practice-box practice-skill" onClick={() => study(t.practice.speaking, speak, 'practice')}>
-            <img src="/mascot.webp" alt="" />
+            <img src={asset('mascot.webp')} alt="" />
             <span><strong>{t.practice.speaking}</strong><small>{t.practice.tasks(speak.length)}</small></span>
           </button>
         </div></>}
@@ -157,7 +158,7 @@ function Timed({ matches, t, study }: { matches: Task[]; t: Messages; study: Stu
           <h3>{t.practice.pairs(pairs)}</h3>
           <p>{t.practice.clock}</p>
         </div>
-        <img src="/win.webp" alt="" />
+        <img src={asset('win.webp')} alt="" />
         <button className="primary" onClick={() => study(t.practice.timed, tasks, 'timed')}>
           {t.practice.play}
         </button>

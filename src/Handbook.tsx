@@ -1,19 +1,19 @@
-import { Suspense, use, useState, type ReactNode } from 'react'
-import { CalendarPlus, Check, ExternalLink, Phone, Search } from 'lucide-react'
+import { Suspense, use, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { CalendarDays, CalendarPlus, Check, ExternalLink, Phone, Printer, Search, X } from 'lucide-react'
 import { loadCourse } from './course'
-import { verdicts } from './course/author'
-import type { Exercise, Source } from './course/types'
+import type { Source } from './course/types'
 import { dayName } from './Deadlines'
+import { Numbers } from './Emergency'
 import { guideCourseFor, loadGuide } from './guide'
-import { calendar, plan, usual, type Item, type Status } from './guide/plan'
-import type { Canton, OfficeKind, Situation } from './guide/types'
+import { calendar, openDeadline, plan, usual, type Item, type Status } from './guide/plan'
+import { handbookSearch, kinds, registrationNote, type Fact } from './guide/search'
+import type { Canton, Note, Situation } from './guide/types'
 import { dateKey, type Newcomer } from './progress'
-import { Meter, useApp } from './ui'
+import { handbookTabs, type HandbookTab, Meter, useApp } from './ui'
 import './handbook.css'
-import { native, notificationsAllowed, saveFile } from './native'
+import { hasServer, native, notificationsAllowed, saveFile } from './native'
 
-type Tab = 'checklist' | 'topics' | 'canton'
-const kinds: OfficeKind[] = ['portal', 'welcome', 'migration', 'roads', 'tax', 'premiums', 'schools']
 const sorted = (cantons: Canton[], locale: string) => [...cantons].sort((a, b) => a.name.localeCompare(b.name, locale))
 const blank: Newcomer = { arrival: null, canton: null, situation: usual, done: [] }
 
@@ -23,28 +23,51 @@ function External({ source, children }: { source: Source; children?: ReactNode }
   </a>
 }
 
-export function Handbook() {
-  const { t } = useApp()
-  const [tab, setTab] = useState<Tab>('checklist')
+export function Handbook({ tab }: { tab: HandbookTab }) {
+  const { t, go, open } = useApp()
+  const [query, setQuery] = useState('')
   return <div className="stack handbook">
-    <h1>{t.handbook.title}</h1>
+    <header className="spread">
+      <h1>{t.handbook.title}</h1>
+      {(tab !== 'topics' || !!query) && <button className="emergency-link" onClick={() => open('emergency')}>
+        <Phone size={16} aria-hidden/>{t.handbook.emergency}
+      </button>}
+    </header>
     <div className="segmented tabs" role="tablist" aria-label={t.handbook.title}>
-      {(['checklist', 'topics', 'canton'] as const).map(id =>
-        <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}>{t.handbook.tabs[id]}</button>)}
+      {handbookTabs.map((id, i) =>
+        <button key={id} id={`tab-${id}`} role="tab" aria-selected={tab === id} tabIndex={tab === id ? 0 : -1}
+          aria-controls="handbook-panel" onClick={() => go('ratgeber', id)}
+          onKeyDown={e => {
+            const n = handbookTabs.length
+            const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key]
+            if (next === undefined) return
+            e.preventDefault()
+            const target = handbookTabs[next]
+            document.getElementById(`tab-${target}`)?.focus()
+            go('ratgeber', target)
+          }}>{t.handbook.tabs[id]}</button>)}
     </div>
-    {tab === 'checklist' && <Checklist/>}
-    {tab === 'topics' && <Suspense fallback={<p role="status" className="sub">{t.course.loading}</p>}><Topics/></Suspense>}
-    {tab === 'canton' && <CantonOffices/>}
+    <div className="stack" id="handbook-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      {tab === 'checklist' && <Checklist/>}
+      {tab === 'topics' && <Suspense fallback={<p role="status" className="sub">{t.course.loading}</p>}>
+        <Topics query={query} setQuery={setQuery}/>
+      </Suspense>}
+      {tab === 'canton' && <CantonOffices/>}
+    </div>
   </div>
 }
 
 function Setup({ initial, done }: { initial: Newcomer; done: () => void }) {
   const { update, t, course } = useApp()
-  const { cantons } = use(loadGuide(course.from))
+  const { cantons, tasks } = use(loadGuide(course.from))
   const s = t.handbook.setup
   const [arrival, setArrival] = useState(initial.arrival ?? dateKey())
   const [canton, setCanton] = useState(initial.canton ?? '')
   const [situation, setSituation] = useState<Situation>(initial.situation)
+  const selected = cantons.find(c => c.code === canton)
+  const registration = selected && arrival >= '1900-01-01' && arrival.length === 10
+    ? plan(tasks, { arrival, canton, situation, done: [] }, Date.now(), selected).find(item => item.task.registration)
+    : undefined
   const choice = <K extends 'origin' | 'work'>(key: K, values: Situation[K][], note?: string) => <div className="choice">
     <span id={`setup-${key}`}>{s[key]}</span>
     <div className="segmented" role="radiogroup" aria-labelledby={`setup-${key}`} aria-describedby={note ? `setup-${key}-note` : undefined}>
@@ -55,72 +78,138 @@ function Setup({ initial, done }: { initial: Newcomer; done: () => void }) {
     </div>
     {note && <small className="sub" id={`setup-${key}-note`}>{note}</small>}
   </div>
-  return <form className="panel group setup" onSubmit={e => {
+  return <form className="group setup" aria-labelledby="setup-title" onSubmit={e => {
     e.preventDefault()
     update(p => ({ ...p, newcomer: { ...p.newcomer ?? blank, arrival, canton: canton || null, situation } }))
     // The store apps remind of deadlines with notifications; this is the moment to ask.
     if (native) void notificationsAllowed(true)
     done()
-    // On a phone the form ends far down the page; the checklist starts at the top.
-    window.scrollTo(0, 0)
   }}>
-    <h2>{s.title}</h2>
-    <p className="sub">{native ? s.textApp : s.text}</p>
-    <label className="field">{s.arrival}<input type="date" required value={arrival} onChange={e => setArrival(e.target.value)}/></label>
-    <label className="field">{s.canton}
-      <select value={canton} onChange={e => setCanton(e.target.value)}>
-        <option value="">{s.choose}</option>
-        {sorted(cantons, t.locale).map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
-      </select>
-    </label>
+    <h2 id="setup-title">{s.title}</h2>
+    <div className="move-details">
+      <label className="field">{s.arrival}
+        <input type="date" required min="1900-01-01" max="9998-12-31" value={arrival} onChange={e => setArrival(e.target.value)}/>
+      </label>
+      <label className="field">{s.canton}
+        <select value={canton} onChange={e => setCanton(e.target.value)}>
+          <option value="">{s.choose}</option>
+          {sorted(cantons, t.locale).map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
+        </select>
+      </label>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {registration?.due ? <div className="registration">
+        <CalendarDays size={22} aria-hidden/>
+        <div>
+          <b>{registration.task.title}</b>
+          <p><time dateTime={registration.due}>{t.handbook.by(dayName(registration.due, t.locale))}</time></p>
+          {situation.work !== 'none' && <small>{s.beforeWork}</small>}
+          {selected?.residents && <small>{selected.residents.text} <External source={selected.residents.source}/></small>}
+          {registration.local && selected && <External source={registration.local.source}>
+            {t.handbook.localRule(selected.name, registration.local.days)}
+          </External>}
+        </div>
+      </div> : !selected && <small className="sub">{s.preview}</small>}
+    </div>
     {choice('origin', ['eu', 'other'])}
     {choice('work', ['employed', 'self', 'none'], s.workNote)}
-    {(['car', 'children', 'dog'] as const).map(key => <label key={key} className="spread">{s[key]}
-      <input type="checkbox" role="switch" checked={situation[key]} onChange={e => setSituation({ ...situation, [key]: e.target.checked })}/>
-    </label>)}
-    <button className="primary">{s.save}</button>
+    <div className="situations">
+      {(['car', 'children', 'dog'] as const).map(key => <label key={key} className="spread">{s[key]}
+        <input type="checkbox" role="switch" checked={situation[key]} onChange={e => setSituation({ ...situation, [key]: e.target.checked })}/>
+      </label>)}
+    </div>
+    <small className="sub">{hasServer ? s.text : s.textApp}</small>
+    <div className="row">
+      {initial.arrival && <button type="button" className="secondary" onClick={done}>{t.common.cancel}</button>}
+      <button className="primary expand">{initial.arrival ? t.common.save : s.save}</button>
+    </div>
   </form>
 }
 
+const filters = ['all', 'deadlines', 'done'] as const
+type Filter = typeof filters[number]
+
 function Checklist() {
   const { p, update, t, course } = useApp()
-  const { tasks, cantons } = use(loadGuide(course.from))
+  const { tasks, cantons, emergencies } = use(loadGuide(course.from))
+  const h = t.handbook
   const [editing, setEditing] = useState(false)
+  const [filter, setFilter] = useState<Filter>('all')
+  const [last, setLast] = useState<{ id: string; marked: boolean } | null>(null)
+  useEffect(() => {
+    if (!last) return
+    const timer = window.setTimeout(() => setLast(null), 7500)
+    return () => window.clearTimeout(timer)
+  }, [last])
   // Set by the tick that finishes the checklist, so the celebration doesn't replay on later visits.
   const [cheer, setCheer] = useState(false)
   const newcomer = p.newcomer
-  if (!newcomer?.arrival || editing) return <Setup initial={newcomer ?? blank} done={() => setEditing(false)}/>
+  if (!newcomer?.arrival || editing) return <Setup initial={newcomer ?? blank} done={() => {
+    setEditing(false)
+    window.scrollTo(0, 0)
+  }}/>
   const canton = cantons.find(c => c.code === newcomer.canton)
   const items = plan(tasks, newcomer, Date.now(), canton)
   const done = items.filter(item => item.status === 'done').length
+  const counts = { all: items.length, deadlines: items.filter(openDeadline).length, done }
+  const changed = last && items.find(item => item.task.id === last.id && (item.status === 'done') === last.marked)
   const groups = new Map<Status, Item[]>()
   for (const item of items) groups.set(item.status, [...groups.get(item.status) ?? [], item])
-  function toggle(id: string) {
-    const open = items.filter(item => item.status !== 'done')
-    setCheer(open.length === 1 && open[0].task.id === id)
+  function mark(id: string, marked: boolean, undo = false) {
+    setCheer(marked && done === items.length - 1)
+    setLast(undo ? null : { id, marked })
     update(p => {
-      const current = p.newcomer ?? blank
-      const marked = current.done.includes(id)
-      return { ...p, newcomer: { ...current, done: marked ? current.done.filter(other => other !== id) : [...current.done, id] } }
+      const current = p.newcomer
+      if (!current || current.done.includes(id) === marked) return p
+      return { ...p, newcomer: { ...current, done: marked ? [...current.done, id] : current.done.filter(other => other !== id) } }
     })
   }
   function download() {
-    void saveFile(t.handbook.calendarFile, calendar(items, 'Hoi'), 'text/calendar', t.handbook.calendar)
+    const file = calendar(items, 'Hoi', new Date(), canton && { canton, localRule: h.localRule })
+    void saveFile(h.calendarFile, file, 'text/calendar', h.calendar)
   }
   return <>
-    <section className={cheer && done === items.length ? 'panel group cheer' : 'panel group'}>
+    <section className={`plan-summary group${cheer && done === items.length ? ' cheer' : ''}`}>
+      <h2 className="print-only">Hoi · {h.setup.title}</h2>
       <div className="spread">
-        <h2>{t.handbook.progress(done, items.length)}</h2>
-        <button className="link" onClick={() => { setCheer(false); setEditing(true) }}>{t.handbook.edit}</button>
+        <div>
+          <h2>{h.progress(done, items.length)}</h2>
+          <p className="sub">{canton && `${canton.name} · `}<time dateTime={newcomer.arrival}>{dayName(newcomer.arrival, t.locale)}</time></p>
+        </div>
+        <button className="link" onClick={() => {
+          setLast(null)
+          setCheer(false)
+          setEditing(true)
+        }}>{h.edit}</button>
       </div>
-      <Meter value={done} max={items.length} name={t.handbook.progress(done, items.length)}/>
-      <button className="secondary" onClick={download}><CalendarPlus size={20} aria-hidden/>{t.handbook.calendar}</button>
-      {native && <small className="sub">{t.handbook.notify}</small>}
+      <Meter value={done} max={items.length} name={h.progress(done, items.length)}/>
+      {done === items.length && <p className="complete" role="status"><Check size={20} aria-hidden/>{h.complete}</p>}
+      <div className="plan-actions">
+        <button disabled={!counts.deadlines} onClick={download}><CalendarPlus size={18} aria-hidden/>{h.calendar}</button>
+        {!native && <button onClick={() => window.print()}><Printer size={18} aria-hidden/>{h.print}</button>}
+      </div>
+      {native && counts.deadlines > 0 && <small className="sub">{h.notify}</small>}
     </section>
-    {[...groups].map(([status, list]) => <section key={status} className="group" aria-label={t.handbook.groups[status]}>
-      <h2 className={`task-group ${status}`}>{t.handbook.groups[status]}</h2>
-      {list.map(item => <Task key={item.task.id} item={item} canton={canton} toggle={() => toggle(item.task.id)}/>)}
-    </section>)}
+    <div className="task-filters" role="group" aria-label={h.filter}>
+      {filters.map(key => <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>
+        {h.filters[key]} ({counts[key]})
+      </button>)}
+    </div>
+    {!counts[filter] && <p className="sub empty-filter" role="status">{filter === 'done' ? h.noDone : h.noDeadlines}</p>}
+    {[...groups].map(([status, list]) => {
+      // Keep every group in the printout, including those filtered out on screen.
+      const show = filter === 'all' || (filter === 'deadlines' ? openDeadline(list[0]) : status === 'done')
+      return <section key={status} className={`task-list group${show ? '' : ' print-only'}`} aria-label={h.groups[status]}>
+        <h2 className={`task-group ${status}`}>{h.groups[status]}</h2>
+        {list.map(item => <Task key={item.task.id} item={item} canton={canton} toggle={() => mark(item.task.id, status !== 'done')}/>)}
+      </section>
+    })}
+    <p className="print-only print-numbers"><b>{h.emergency}</b> · {emergencies.map(e => `${e.number} ${e.label}`).join(' · ')}</p>
+    {changed && createPortal(<div className="toast undo-task">
+      <span role="status">{last.marked ? h.groups.done : h.reopened}: {changed.task.title}</span>
+      <button onClick={() => mark(last.id, !last.marked, true)}>{h.undo}</button>
+      <button aria-label={t.common.close} onClick={() => setLast(null)}><X size={18}/></button>
+    </div>, document.body)}
   </>
 }
 
@@ -142,13 +231,14 @@ function Task({ item, canton, toggle }: { item: Item; canton?: Canton; toggle: (
       <summary>
         <h3>{task.title}</h3>
         {/* Open-ended tasks are already grouped under their timing. */}
-        {date && <p className="due">{t.handbook.by(date)}</p>}
+        {date && <time className="due" dateTime={due!}>{t.handbook.by(date)}</time>}
       </summary>
-      <p>{task.text}</p>
       {local && <p className="local">
         <External source={local.source}>{t.handbook.localRule(canton!.name, local.days)}</External>
       </p>}
       {residents && <p className="local">{residents.text} <External source={residents.source}/></p>}
+      {task.registration && !canton && <p className="local">{t.handbook.setup.preview}</p>}
+      <p>{task.text}</p>
       <div className="task-links">
         {office && <External source={office}>{`${canton!.name}: ${t.handbook.canton.offices[task.office!]}`}</External>}
         <External source={task.source}>{t.exercise.source(task.source.label)}</External>
@@ -159,21 +249,6 @@ function Task({ item, canton, toggle }: { item: Item; canton?: Canton; toggle: (
   </article>
 }
 
-/** Accents and case don't matter when searching (Gemeinde = gemeinde, Rösti = Rosti). */
-const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-
-interface Fact { question: string; answer: string; context?: string; gap?: boolean }
-/** What an exercise teaches, as a question and its answer; matching pairs are in the glossary. */
-function fact(e: Exercise, yes: string, no: string): Fact | null {
-  if (e.kind === 'choice') {
-    const judged = Object.values(verdicts).find(pair => (pair as readonly string[]).includes(e.meaning))
-    return { question: e.phrase, answer: judged ? e.meaning === judged[0] ? yes : no : e.meaning }
-  }
-  if (e.kind === 'gap' && e.prompt?.includes('___')) return { question: e.prompt, answer: e.answer ?? '', gap: true }
-  if (e.kind === 'story' || e.kind === 'dialogue') return { context: e.phrase, question: e.prompt ?? '', answer: e.answer ?? '' }
-  return null
-}
-
 /** A completed sentence shows the answer in place of the gap. */
 function Question({ fact }: { fact: Fact }) {
   if (!fact.gap) return <><b>{fact.question}</b> <span className="answer">{fact.answer}</span></>
@@ -181,36 +256,54 @@ function Question({ fact }: { fact: Fact }) {
   return <b>{before}<span className="answer">{fact.answer}</span>{after}</b>
 }
 
-function Topics() {
-  const { t, course } = useApp()
-  const guide = use(loadCourse(guideCourseFor(course.from)))
-  const { emergencies } = use(loadGuide(course.from))
-  const [query, setQuery] = useState('')
-  const q = plain(query.trim())
-  const match = (...texts: (string | undefined)[]) => !q || plain(texts.join(' ')).includes(q)
-  const numbers = emergencies.filter(e => match(e.number, e.label, e.text))
-  const units = guide.units.map(unit => {
-    const facts = unit.lessons.flatMap(lesson => lesson.exercises)
-      .flatMap(e => { const f = fact(e, t.handbook.true, t.handbook.false); return f ? [{ ...f, tip: e.tip, source: e.source }] : [] })
-    return {
-      unit,
-      tips: unit.tips.filter(tip => match(tip.title, tip.text)),
-      words: unit.words.filter(word => match(word.phrase, word.meaning)),
-      facts: facts.filter(f => match(f.context, f.question, f.answer, f.tip)),
-    }
-  }).filter(entry => !q || entry.tips.length || entry.words.length || entry.facts.length)
+function LocalResults<T>({ title, entries, render }: { title: string; entries: T[]; render: (entry: T) => ReactNode }) {
+  const { t } = useApp()
+  if (!entries.length) return null
+  return <section className="panel group office-results">
+    <h2>{title}</h2>
+    <ul className="offices">{entries.slice(0, 4).map(render)}</ul>
+    {entries.length > 4 && <details>
+      <summary>{t.handbook.showMore(entries.length - 4)}</summary>
+      <ul className="offices">{entries.slice(4).map(render)}</ul>
+    </details>}
+  </section>
+}
+
+function LocalNote({ note }: { note: Note }) {
+  return <><span>{note.text}</span> <External source={note.source}/></>
+}
+
+function Topics({ query, setQuery }: { query: string; setQuery: (value: string) => void }) {
+  const { t, course, p } = useApp()
+  const lessons = use(loadCourse(guideCourseFor(course.from)))
+  const guide = use(loadGuide(course.from))
+  const input = useRef<HTMLInputElement>(null)
+  const search = useMemo(() => handbookSearch(guide, lessons, t.handbook), [guide, lessons, t])
+  const { q, calls, places, notes, units, count } = search(query, p.newcomer?.canton)
   return <>
-    <label className="search-field"><Search size={20} aria-hidden/>
-      <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.handbook.search} aria-label={t.handbook.searchLabel}/>
-    </label>
-    {!!numbers.length && <section className="panel group emergency" aria-labelledby="emergency">
+    <div className="search-field"><Search size={20} aria-hidden/>
+      <input ref={input} type="search" value={query} onChange={e => setQuery(e.target.value)}
+        placeholder={t.handbook.search} aria-label={t.handbook.searchLabel}/>
+      {query && <button className="icon-btn" aria-label={t.handbook.clear} onClick={() => {
+        setQuery('')
+        input.current?.focus()
+      }}><X size={19}/></button>}
+    </div>
+    {q && <p className="sub" role="status">{count ? t.handbook.found(count) : t.handbook.none}</p>}
+    {!!calls.length && <section className="panel group emergency" aria-labelledby="emergency">
       <h2 id="emergency">{t.handbook.emergency}</h2>
-      <ul className="numbers">{numbers.map(e => <li key={e.number}>
-        <a className="number" href={`tel:${e.number}`}><Phone size={17} aria-hidden/>{e.number}</a>
-        <span><b>{e.label}</b><small className="sub">{e.text}</small></span>
-      </li>)}</ul>
+      <Numbers numbers={calls}/>
     </section>}
-    {!units.length && !numbers.length && <p className="sub" role="status">{t.handbook.none}</p>}
+    <LocalResults title={t.handbook.offices} entries={places} render={({ code, kind, source, title }) =>
+      <li key={`${code}-${kind}`}>
+        <External source={source}>{title}</External>
+        <small className="sub">{source.label}</small>
+      </li>}/>
+    <LocalResults title={t.handbook.rules} entries={notes} render={note =>
+      <li key={`${note.code}-${note.text}`}>
+        <b>{note.title}</b><LocalNote note={note}/>
+        {note.residents && <LocalNote note={note.residents}/>}
+      </li>}/>
     {/* Starting or clearing a search opens or closes every topic: new keys show that at once instead of animating each. */}
     {units.map(({ unit, tips, words, facts }) => <details key={q ? `found:${unit.id}` : unit.id} className="panel topic" open={!!q}>
       <summary><h2>{unit.title}</h2></summary>
@@ -237,9 +330,11 @@ function Topics() {
 
 function CantonOffices() {
   const { p, update, t, course } = useApp()
-  const { cantons } = use(loadGuide(course.from))
+  const guide = use(loadGuide(course.from))
+  const { cantons } = guide
   const code = p.newcomer?.canton ?? ''
   const canton = cantons.find(c => c.code === code)
+  const registration = canton && registrationNote(guide, canton, t.handbook)
   return <>
     <label className="field">{t.handbook.setup.canton}
       <select value={code} onChange={e => {
@@ -256,18 +351,18 @@ function CantonOffices() {
         <p className="sub">{[canton.local, t.handbook.canton.capital(canton.capital),
           canton.languages.map(l => t.handbook.canton.languages[l]).join(', ')].join(' · ')}</p>
       </div>
+      {registration && <p><LocalNote note={registration}/></p>}
+      {canton.residents ? <p><LocalNote note={canton.residents}/></p>
+        : <p className="sub">{t.handbook.canton.commune}</p>}
       <ul className="offices">{kinds.filter(kind => canton.offices[kind]).map(kind => <li key={kind}>
         <External source={canton.offices[kind]!}>{t.handbook.canton.offices[kind]}</External>
         <small className="sub">{canton.offices[kind]!.label}</small>
       </li>)}</ul>
-      {canton.residents ? <p>{canton.residents.text} <External source={canton.residents.source}/></p>
-        : <p className="sub">{t.handbook.canton.commune}</p>}
     </section> : <p className="sub">{t.handbook.canton.pick}</p>}
-    {canton && (canton.register || !!canton.notes?.length) && <section className="panel group" aria-labelledby="differences">
+    {!!canton?.notes?.length && <section className="panel group" aria-labelledby="differences">
       <h2 id="differences">{t.handbook.canton.differences}</h2>
       <ul className="notes">
-        {canton.register && <li>{t.handbook.canton.register(canton.register.days)} <External source={canton.register.source}/></li>}
-        {canton.notes?.map(note => <li key={note.text}>{note.text} <External source={note.source}/></li>)}
+        {canton.notes.map(note => <li key={note.text}><LocalNote note={note}/></li>)}
       </ul>
     </section>}
   </>

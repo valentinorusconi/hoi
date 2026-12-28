@@ -1,16 +1,45 @@
 .handbook h1 { font-size: 30px; }
+.handbook > header { flex-wrap: wrap; min-height: 44px; }
+.handbook .emergency-link { font-size: 14px; }
+@container center (max-width: 340px) {
+  .handbook h1 { font-size: 24px; }
+  .handbook .emergency-link { font-size: 13px; gap: 4px; }
+  .handbook .tabs { gap: 2px; font-size: 14px; }
+}
 /* A strong ease-out for things that open, close and pop. */
 .handbook { --ease-out: cubic-bezier(.23, 1, .32, 1); }
 .tabs button {
-  flex: 1; text-align: center; padding: 9px 6px; border-radius: 11px; font-weight: 850; color: var(--muted);
+  flex: 1; min-height: 44px; text-align: center; padding: 8px 4px; border-radius: 11px; font-weight: 850; color: var(--muted); overflow-wrap: normal;
 }
 .tabs button[aria-selected=true] { background: var(--segment); color: var(--ink); box-shadow: 0 2px var(--line); }
 .tabs button:hover:not([aria-selected=true]) { color: var(--ink); }
 
+.handbook, .handbook > .stack { gap: 18px; overflow-wrap: anywhere; }
+.setup { gap: 18px; }
+.move-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.move-details .field { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+.move-details input, .move-details select { min-height: 50px; }
+.registration {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 15px;
+  background: var(--select-bg); font-size: 15px;
+}
+.registration svg { color: var(--link); }
+.registration > div { display: grid; gap: 3px; justify-items: start; }
+.registration time { font-size: 17px; font-weight: 900; }
+.registration .source { font-size: 14px; margin-top: 3px; }
 .choice { display: grid; gap: 7px; font-weight: 850; }
-.choice .segmented label { padding-inline: 12px; }
-/* On narrow screens the options stack instead of breaking their words. */
-@media(max-width: 560px) {
+.choice .segmented label {
+  display: grid; place-items: center; min-height: 44px; padding: 6px; overflow-wrap: normal; hyphens: auto;
+}
+.situations label { min-height: 46px; cursor: pointer; }
+.situations label + label { border-top: 1px solid var(--line); }
+@container center (max-width: 490px) {
+  .move-details { grid-template-columns: 1fr; }
+  .choice .segmented { font-size: 14px; gap: 3px; }
+  .choice .segmented label { padding-inline: 3px; }
+  .choice:lang(de) #setup-work + .segmented { flex-direction: column; }
+}
+@container center (max-width: 340px) {
   .choice .segmented { flex-direction: column; }
 }
 .choice small { font-weight: 650; }
@@ -22,15 +51,43 @@
 .source:hover { color: var(--link-hover); }
 
 /* The checklist */
+.plan-summary { padding: 16px 18px 8px; background: var(--pale); border-radius: 18px; gap: 12px; }
+.plan-summary .spread { flex-wrap: wrap; }
+.plan-summary .link { min-height: 44px; letter-spacing: 0; text-transform: none; }
+.plan-summary .sub { font-size: 14px; margin-top: 3px; }
+.plan-summary .meter { height: 12px; background-color: var(--line); }
+.plan-summary .meter > div { background: var(--mint); }
+.plan-summary .complete { display: flex; gap: 8px; align-items: center; color: var(--mint-ink); }
+.plan-actions { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; flex-wrap: wrap; }
+.plan-actions button {
+  min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--link); font-size: 15px; font-weight: 850;
+}
+.plan-actions button:disabled { color: var(--muted); }
+.plan-actions button:enabled:hover, .plan-summary button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.task-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.task-filters button { min-height: 44px; border-radius: 12px; padding: 6px 12px; font-size: 15px; font-weight: 850; }
+.task-filters button:hover { background: var(--pale); }
+.task-filters button[aria-pressed=true] { color: var(--current-ink); background: var(--current-bg); }
+.task-list { gap: 10px; }
+.undo-task { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 16px; font-size: 14px; }
+.undo-task button { min-height: 44px; min-width: 44px; pointer-events: auto; display: grid; place-items: center; }
+.undo-task button:first-of-type { text-decoration: underline; text-underline-offset: 3px; }
+@container center (max-width: 470px) {
+  .plan-summary { padding: 14px 14px 8px; gap: 8px; }
+  .plan-summary h2 { font-size: 19px; }
+  .plan-summary .spread { gap: 0 8px; }
+  .plan-actions button { font-size: 14px; }
+  .task-filters { gap: 2px; justify-content: space-between; }
+  .task-filters button { font-size: 14px; padding-inline: 6px; }
+}
 .task-group { font-size: 19px; }
 .task-group.overdue { color: var(--bad-ink); }
-.task { display: flex; gap: 14px; align-items: flex-start; }
+.task { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 16px; }
 .task .tick {
-  flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-top: 2px;
-  border: 2px solid var(--line); border-radius: 10px; box-shadow: 0 2px var(--line); color: white;
+  position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: 6px 0 0 4px;
+  border: 2px solid var(--faint); border-radius: 10px; color: white;
 }
-/* Pressed, an open tick sinks onto its ledge like the app's other chunky buttons. */
-.task .tick:active:not([aria-pressed=true]) { transform: translateY(2px); box-shadow: none; }
+.task .tick::before { content: ''; position: absolute; inset: -8px; }
 /* Touch screens keep the hover after a tap, on the task that then slides under the finger. */
 @media (hover: hover) and (pointer: fine) {
   .task .tick:hover { border-color: var(--mint); }
@@ -39,7 +96,7 @@
 .task h3 { font-size: 17px; }
 .task details { flex: 1; min-width: 0; }
 .task details > :not(summary) { margin-top: 10px; }
-.task summary { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; cursor: pointer; list-style: none; }
+.task summary { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; cursor: pointer; list-style: none; min-height: 44px; align-content: center; }
 .task summary::-webkit-details-marker { display: none; }
 .task summary::after { content: '▾'; grid-row: 1 / 3; grid-column: 2; align-self: center; color: var(--muted); font-size: 18px; transition: transform .2s var(--ease-out); }
 .task details[open] > summary::after { transform: rotate(180deg); }
@@ -47,28 +104,20 @@
 .task .due { color: var(--muted); font-weight: 800; font-size: 14px; margin-top: 2px; }
 .task.overdue { border-color: var(--bad-ink); }
 .task.overdue .due { color: var(--bad-ink); }
-.task.soon .due { color: var(--fire-ink); }
+.task.soon .due { color: var(--current-ink); }
 .task.done h3 { color: var(--muted); text-decoration: line-through; }
 .task .tick { align-self: flex-start; }
 .task-links { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
 
 /* Looking things up */
-.emergency .numbers { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
-.numbers li { display: flex; gap: 14px; align-items: flex-start; }
-.numbers span { display: grid; gap: 2px; }
-.numbers .number {
-  display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; width: 92px;
-  padding: 8px 12px; border-radius: 12px; background: var(--bad-bg); color: var(--bad-ink); font-weight: 950; font-size: 18px;
-  transition: transform .14s;
-}
-/* The press of a flat button: with the tap highlight off app-wide, it's the only sign a tap on a number registered. */
-.numbers .number:active { transform: translateY(1px); }
 .search-field {
   display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 2px solid var(--line); border-radius: 15px;
   background: var(--surface); color: var(--muted);
 }
 .search-field:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .search-field input { flex: 1; min-width: 0; padding: 13px 0; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-weight: 700; }
+.search-field input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search-field .icon-btn { margin-right: -10px; }
 .topic summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
 .topic summary::-webkit-details-marker { display: none; }
 .topic > summary::after { content: '▾'; color: var(--muted); font-size: 20px; transition: transform .2s var(--ease-out); }
@@ -90,6 +139,8 @@
 .notes { display: grid; gap: 12px; margin: 0; padding-left: 20px; font-weight: 650; }
 .task .local { font-size: 15px; }
 .offices li { display: grid; gap: 2px; }
+.office-results summary { cursor: pointer; font-weight: 850; color: var(--link); }
+.office-results .offices { padding-block: 8px; }
 
 /* Opening a task or a topic: its content grows out of the title and fades in. Where heights can't
    animate yet (Safari, Firefox) it only fades in; without ::details-content it opens at once. */
@@ -120,4 +171,28 @@
   /* Nothing moves: tasks and topics open at once and their content only fades in. */
   .handbook details::details-content { transition: opacity .2s var(--ease-out); }
   .cheer h2, .cheer .meter > div::after { animation: none; }
+}
+
+@media screen {
+  .handbook .print-only { display: none; }
+}
+/* A paper copy with all checkboxes, dates and numbers, even when a filter is active. */
+@media print {
+  :root:has(.plan-summary) { --bg: white; --ink: black; --muted: #333; color-scheme: light; }
+  body:has(.plan-summary) :is(.sidebar, .rail, .toast, .update, .tabs, .task-filters, .empty-filter, .handbook > header,
+    .plan-summary .link, .plan-actions, .plan-summary .meter, .plan-summary .complete) { display: none; }
+  .shell:has(.plan-summary) :is(.workspace, .workspace-center, .handbook, #handbook-panel, .task-list),
+  .shell:has(.plan-summary) { display: block; margin: 0; padding: 0; width: 100%; }
+  .plan-summary { background: none; padding: 0 0 6pt; gap: 3pt; }
+  .plan-summary h2 { font-size: 16pt; }
+  .plan-summary .spread > div { display: flex; gap: 10pt; align-items: baseline; }
+  .plan-summary .spread h2, .plan-summary .sub { font-size: 10pt; margin: 0; }
+  .task-group { font-size: 11pt; margin: 7pt 0 3pt; break-after: avoid; }
+  .task { padding: 2.5pt 0; gap: 6pt; border: none; border-radius: 0; background: white; break-inside: avoid; }
+  .task .tick, .task .tick[aria-pressed=true] { margin: 0; width: 10pt; height: 10pt; border: 1pt solid black; border-radius: 2pt; color: black; }
+  .task .tick svg { width: 9pt; height: 9pt; }
+  .task summary { min-height: 0; }
+  .task h3, .task .due { font-size: 10pt; margin: 0; color: black !important; }
+  .task details > :not(summary), .task summary::after { display: none; }
+  .print-numbers { margin-top: 12pt; padding-top: 6pt; border-top: 1pt solid; font-size: 9pt; break-inside: avoid; }
 }

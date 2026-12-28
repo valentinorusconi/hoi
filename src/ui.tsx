@@ -8,12 +8,15 @@ import { speak } from './audio'
 
 export const pages = ['lernen', 'ratgeber', 'ueben', 'ranglisten', 'missionen', 'shop', 'profil', 'einstellungen'] as const
 export type Page = typeof pages[number]
-export type Overlay = 'course' | 'streak' | 'hearts' | 'more' | 'auth' | 'setup' | 'about'
+export const handbookTabs = ['checklist', 'topics', 'canton'] as const
+export type HandbookTab = typeof handbookTabs[number]
+export const handbookUrl = (tab: HandbookTab) => tab === 'checklist' ? '#ratgeber' : `#ratgeber?tab=${tab}`
+export type Overlay = 'course' | 'streak' | 'hearts' | 'more' | 'auth' | 'setup' | 'about' | 'emergency'
   | { guide: Unit } | { lesson: Lesson } | { chest: Unit } | { report: Task; answer: string }
 export interface AppState extends Learner {
   course: Course
   t: Messages
-  go: (page: Page) => void
+  go: (page: Page, tab?: HandbookTab) => void
   open: (overlay: Overlay | null) => void
   start: (session: Session) => void
   jump: (index: number) => void

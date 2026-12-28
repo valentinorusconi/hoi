@@ -1,6 +1,6 @@
 import type { Translation } from '../types'
 
-// German texts for ZH to BL, keyed like the English data in ../cantons-a.ts. Every page was opened on 17 December 2026.
+// German texts for ZH to BL, keyed like the English data in ../cantons-a.ts. Pages checked on 17 December 2026, Zurich city on 28 December.
 // Where the English data links an English or French page, the German version of the same page is linked instead;
 // the other pages are the same as in English.
 export const cantons: Translation['cantons'] = {
@@ -20,6 +20,13 @@ export const cantons: Translation['cantons'] = {
       schools: {
         label: 'Volksschulamt: Elterninformation',
         url: 'https://www.zh.ch/de/bildung/schulen/volksschule/informationen-fuer-eltern-in-vielen-sprachen/sprachversionen/deutsch.html',
+      },
+    },
+    residents: {
+      text: 'Ziehst du aus dem Ausland in die Stadt Zürich? Buche einen Termin beim Personenmeldeamt Zürich Süd. Melde dich nach dem Einzug persönlich an und bring einen Wohnnachweis mit, etwa deinen Mietvertrag. Im übrigen Kanton wendest du dich an deine Gemeinde.',
+      source: {
+        label: 'Stadt Zürich: Termin und Unterlagen',
+        url: 'https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/umziehen-melden/zuzug.html',
       },
     },
     notes: [

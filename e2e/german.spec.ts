@@ -61,5 +61,7 @@ test('the German handbook: checklist, emergency numbers, Swiss terms and the can
 
   await page.getByRole('tab', { name: m.handbook.tabs.canton }).click()
   await expect(page.getByRole('heading', { name: zurich.name })).toBeVisible()
+  await expect(page.getByText(m.handbook.canton.register(14))).toBeVisible()
+  await expect(page.getByText(/Personenmeldeamt Zürich Süd/)).toBeVisible()
   await expect(page.getByRole('link', { name: m.handbook.canton.offices.migration })).toHaveAttribute('href', zurich.offices.migration!.url)
 })

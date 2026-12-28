@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { asset } from '../config'
 import {
   Apple, ArrowRight, BedDouble, CalendarDays, Check, ChevronRight, CircleCheck, CircleX,
   Coffee, House, Keyboard, Languages, Lightbulb, ListChecks, MapPin, Phone, RotateCcw, Send, ShoppingBag,
@@ -57,7 +58,7 @@ function Mascot({ line, translated, t, lang, bilingual }: {
   const audible = bilingual !== false && !(Array.isArray(bilingual) && bilingual.includes(line.phrase))
   return (
     <div className="conversation-mascot">
-      <img src="/mascot.webp" alt="Murmi" />
+      <img src={asset('mascot.webp')} alt="Murmi" />
       <div className="conversation-bubble">
         <p lang={lang}>{line.phrase}</p>
         {translated && line.meaning !== line.phrase && <p className="conversation-translation">{line.meaning}</p>}
@@ -274,7 +275,7 @@ export function Conversation({ onExit, onComplete, sound, t, scenarios, lang, bi
           </>
         ) : (
           <div className="conversation-mascot">
-            <img src="/mascot.webp" alt="Murmi" />
+            <img src={asset('mascot.webp')} alt="Murmi" />
             <div className="conversation-bubble">
               <p>{t.talk.where}</p>
               <p className="conversation-translation" aria-live="polite">
