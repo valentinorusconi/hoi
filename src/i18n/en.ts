@@ -149,6 +149,8 @@ export const en: Messages = {
     hello: 'Hoi! I’m Murmi. With short lessons, I’ll help you feel at home in Switzerland. To begin, tap the highlighted lesson on the path.',
     free: 'Hoi is a free, open-source project. As a guest, you learn on this device. With an account, you can sync your progress.',
     freeApp: 'Hoi is a free, open-source project. Your progress stays on this device.',
+    independent: 'Hoi is independent and does not represent any government agency. Check deadlines with the office in charge.',
+    official: 'Official Swiss information on ch.ch',
     phone: 'On your phone', install: 'Open the browser menu and choose “Install app”, or “Add to Home Screen” in the share menu.',
     ready: 'Ready for offline use: the course and its audio are saved on this device.',
     pending: 'For offline use, your browser first needs to save the course and its audio.',

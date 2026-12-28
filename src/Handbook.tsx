@@ -10,7 +10,7 @@ import { calendar, openDeadline, plan, usual, type Item, type Status } from './g
 import { handbookSearch, kinds, registrationNote, type Fact } from './guide/search'
 import type { Canton, Note, Situation } from './guide/types'
 import { dateKey, type Newcomer } from './progress'
-import { handbookTabs, type HandbookTab, Meter, useApp } from './ui'
+import { handbookTabs, type HandbookTab, Meter, OfficialInfo, useApp } from './ui'
 import './handbook.css'
 import { hasServer, native, notificationsAllowed, saveFile } from './native'
 
@@ -54,6 +54,7 @@ export function Handbook({ tab }: { tab: HandbookTab }) {
       </Suspense>}
       {tab === 'canton' && <CantonOffices/>}
     </div>
+    <OfficialInfo/>
   </div>
 }
 

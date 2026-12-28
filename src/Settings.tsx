@@ -9,7 +9,7 @@ import { buy, daily, fresh, parseProgress, prices, type Item, type Progress } fr
 import { disablePush, enablePush, preparePush, pushEnabled, pushSupport, updatePush } from './push'
 import { Calendar } from './Shell'
 import { chime } from './study'
-import { Dialog, Meter, useApp } from './ui'
+import { Dialog, Meter, OfficialInfo, useApp } from './ui'
 import './settings.css'
 import { hasServer, native, notificationsAllowed, saveFile } from './native'
 
@@ -110,6 +110,7 @@ export function About() {
     <img src={asset('mascot.webp')} className="mini-mascot" alt={t.about.alt}/>
     <p>{t.about.hello}</p>
     <p>{hasServer ? t.about.free : t.about.freeApp}</p>
+    <OfficialInfo/>
     {!native && <><h3>{t.about.phone}</h3><p>{t.about.install}</p></>}
     <p role="status" className="sub">{offline ? t.about.ready : t.about.pending}</p>
     <div className="row about-links">

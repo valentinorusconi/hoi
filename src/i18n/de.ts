@@ -148,6 +148,8 @@ export const de = {
     hello: 'Hoi! Ich bin Murmi. Mit kurzen Lektionen helfe ich dir, dich in der Schweiz zu Hause zu fühlen. Tippe auf dem Lernpfad auf die hervorgehobene Lektion, um zu beginnen.',
     free: 'Hoi ist ein freies Open-Source-Projekt. Als Gast lernst du auf diesem Gerät. Mit einem Konto kannst du deinen Fortschritt synchronisieren.',
     freeApp: 'Hoi ist ein freies Open-Source-Projekt. Dein Fortschritt bleibt auf diesem Gerät.',
+    independent: 'Hoi ist unabhängig und vertritt keine Behörde. Prüfe Fristen bei der zuständigen Stelle.',
+    official: 'Offizielle Behördeninformationen auf ch.ch',
     phone: 'Auf dem Handy', install: 'Öffne das Browsermenü und wähle «App installieren» oder im Teilen-Menü «Zum Home-Bildschirm».',
     ready: 'Offline bereit: Kurs und Audio sind auf diesem Gerät gespeichert.',
     pending: 'Für die Offline-Nutzung muss dein Browser den Kurs und die Audiodateien zuerst speichern.',

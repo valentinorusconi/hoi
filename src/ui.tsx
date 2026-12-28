@@ -31,6 +31,14 @@ export function useApp() {
   return value
 }
 
+export function OfficialInfo() {
+  const { course, t } = useApp()
+  return <p className="sub">
+    {t.about.independent}{' '}
+    <a className="link" href={`https://www.ch.ch/${course.from}/`} target="_blank" rel="noopener">{t.about.official}</a>
+  </p>
+}
+
 export function Modal({ title, children, close, wide = false, closeLabel }: {
   title: string; children: ReactNode; close: () => void; wide?: boolean; closeLabel: string
 }) {

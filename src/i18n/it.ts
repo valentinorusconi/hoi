@@ -153,6 +153,8 @@ export const it: Messages = {
     hello: 'Hoi! Sono Murmi. Con brevi lezioni ti aiuto a sentirti a casa in Svizzera. Per iniziare, tocca la lezione evidenziata sul percorso.',
     free: 'Hoi è un progetto libero e open source. Come ospite studi su questo dispositivo. Con un account puoi sincronizzare i tuoi progressi.',
     freeApp: 'Hoi è un progetto libero e open source. I tuoi progressi restano su questo dispositivo.',
+    independent: 'Hoi è indipendente e non rappresenta alcuna autorità. Verifica le scadenze con l’ufficio competente.',
+    official: 'Informazioni ufficiali su ch.ch',
     phone: 'Sul telefono', install: 'Apri il menu del browser e scegli “Installa app”, oppure “Aggiungi alla schermata Home” nel menu di condivisione.',
     ready: 'Pronto per l’uso offline: il corso e l’audio sono salvati su questo dispositivo.',
     pending: 'Per usarlo offline, il browser deve prima salvare il corso e l’audio.',

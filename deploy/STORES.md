@@ -33,7 +33,8 @@ Category: Education (iOS secondary: Reference). Age rating: App Store 13+, Googl
 - **Short description (Google Play, 80):** Your arrival checklist, canton guide and Swiss German for life in Switzerland
 - **Keywords (App Store, 100):** switzerland,expat,swiss german,permit,canton,newcomer,move,zurich,geneva,bern,basel,integration
 - **Promotional text:** New in Switzerland? Murmi the marmot tells you what to do after you arrive and by when, explains how things work and teaches the Swiss German you hear every day.
-- **Description:**
+- **Google Play full description:** [store/play-en-GB.txt](../store/play-en-GB.txt)
+- **App Store description:**
 
   Moving to Switzerland? Hoi helps you settle in, with Murmi the marmot.
 
@@ -58,7 +59,8 @@ Category: Education (iOS secondary: Reference). Age rating: App Store 13+, Googl
 - **Kurzbeschreibung (Google Play, 80):** Deine Checkliste mit Fristen und ein Ratgeber für das Leben in der Schweiz
 - **Stichwörter (App Store, 100):** schweiz,umzug,auswandern,bewilligung,kanton,checkliste,gemeinde,krankenkasse,zürich,bern,basel
 - **Werbetext:** Neu in der Schweiz? Murmi, das Murmeltier, sagt dir, was du nach dem Umzug bis wann erledigen musst, erklärt die Schweiz und zeigt dir die richtigen Ämter.
-- **Beschreibung:**
+- **Vollständige Beschreibung bei Google Play:** [store/play-de-DE.txt](../store/play-de-DE.txt)
+- **Beschreibung im App Store:**
 
   Du ziehst in die Schweiz? Hoi hilft dir beim Ankommen, mit Murmi, dem Murmeltier.
 
@@ -117,6 +119,7 @@ Reply to send with the recording, then resubmit the version:
 
 ## Google Play
 
+- **Official information:** the full descriptions linked above include an explicit statement that Hoi represents no government agency, and direct URLs to the official sources. Keep both in each translation and check the URLs before submitting. In the app, the handbook and About Hoi link to ch.ch, with topic-specific sources next to the content.
 - **Testing first:** a personal developer account has to run a closed test with at least 12 testers who opted in, for at least 14 days, before it can apply for production. The closed track (Alpha) is open in all countries; testers come from an email list or a Google Group.
 - **App content:** privacy policy URL; no ads; no login; no advertising ID; not a government app; no financial or health features; IARC rating (PEGI 3, USK 0, ESRB Everyone); target audience 18 and over; data safety: no data collected or shared.
 - **Listing:** default language English (UK) with a German (de-DE) translation and German screenshots. Murmi and the landmarks were made with AI (Higgsfield), so the icon, the feature graphic and the screenshots that show them (path, explained answer) are labelled as made with AI.
