@@ -26,8 +26,10 @@ export async function readBody(req, path, { signedIn = false } = {}) {
   const limit = path === '/api/progress' && signedIn ? progressLimit : path === '/api/report' ? 16 * 1024 : 4096
   const tooLarge = new ApiError(413, 'tooLarge')
   // Closing a socket mid-upload can turn a 413 into a transport error.
-  // Discard modest overflows without storing them, but reject huge bodies early.
-  if (length > limit * 2) throw tooLarge
+  // Allow a double-sized progress snapshot plus its JSON envelope to finish
+  // uploading. Discard it without buffering; still reject huge bodies early.
+  const discardLimit = 2 * limit + (limit === progressLimit ? 4096 : 0)
+  if (length > discardLimit) throw tooLarge
 
   const chunks = []
   let bytes = 0

@@ -1,19 +1,20 @@
-import { z } from 'zod'
+import * as z from 'zod/mini'
 
-const count = z.int().nonnegative()
-const ids = z.array(z.string().max(160)).max(4000)
+const count = z.int().check(z.nonnegative())
+const id = z.string().check(z.maxLength(160))
+const ids = z.array(id).check(z.maxLength(4000))
 const day = z.iso.date()
-const courseId = z.string().regex(/^[a-z]{2}-[a-z]{2}$/)
-const reminder = z.string().regex(/^$|^([01]\d|2[0-3]):[0-5]\d$/)
-const toggles = { goal: count.min(1).max(500), sound: z.boolean(), autoSpeak: z.boolean(), mic: z.boolean(), reminder }
-const review = z.record(z.string().max(160), z.object({ level: count.max(6), due: count }))
+const courseId = z.string().check(z.regex(/^[a-z]{2}-[a-z]{2}$/))
+const reminder = z.string().check(z.regex(/^$|^([01]\d|2[0-3]):[0-5]\d$/))
+const toggles = { goal: count.check(z.gte(1), z.lte(500)), sound: z.boolean(), autoSpeak: z.boolean(), mic: z.boolean(), reminder }
+const review = z.record(id, z.object({ level: count.check(z.lte(6)), due: count }))
 const courseState = z.object({ done: ids, mastered: ids, chests: ids, mistakes: ids, favorites: ids, review })
 /** The newcomer's situation for the arrival checklist (src/guide). */
 const newcomer = z.object({
   /** The day of arrival, from which deadlines count. */
-  arrival: day.nullable(),
+  arrival: z.nullable(day),
   /** Official two-letter canton code. */
-  canton: z.string().regex(/^[A-Z]{2}$/).nullable(),
+  canton: z.nullable(z.string().check(z.regex(/^[A-Z]{2}$/))),
   situation: z.object({
     origin: z.enum(['eu', 'other']), work: z.enum(['employed', 'self', 'none']),
     car: z.boolean(), children: z.boolean(), dog: z.boolean(),
@@ -22,13 +23,13 @@ const newcomer = z.object({
   done: ids,
 })
 const shared = {
-  name: z.string().trim().min(1).max(30), avatar: z.string().max(32),
-  xp: count, gems: count, hearts: count.max(5), recharge: count, boost: count,
-  streak: count, best: count, lastDay: day.nullable(), freezes: count.max(2), frozen: z.array(day),
+  name: z.string().check(z.trim(), z.minLength(1), z.maxLength(30)), avatar: z.string().check(z.maxLength(32)),
+  xp: count, gems: count, hearts: count.check(z.lte(5)), recharge: count, boost: count,
+  streak: count, best: count, lastDay: z.nullable(day), freezes: count.check(z.lte(2)), frozen: z.array(day),
   days: z.record(day, z.object({
     lessons: count, xp: count, correct: count, perfect: count, seconds: count, claimed: ids,
   })),
-  badges: ids, league: count.max(4), week: day,
+  badges: ids, league: count.check(z.lte(4)), week: day,
 }
 const schema = z.object({
   version: z.literal(2),
@@ -39,7 +40,7 @@ const schema = z.object({
   settings: z.object({ ...toggles, theme: z.enum(['system', 'light', 'dark']) }),
   courses: z.record(courseId, courseState),
   // A checklist that doesn't fit the schema is dropped, never the whole progress.
-  newcomer: newcomer.optional().catch(undefined),
+  newcomer: z.catch(z.optional(newcomer), undefined),
   ...shared,
 })
 // Version 1 had a single German → Italian course.

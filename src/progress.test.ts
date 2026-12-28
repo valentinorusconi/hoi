@@ -66,6 +66,13 @@ describe('the learning loop', () => {
     const p = complete(fresh(noon), first, noon)
     expect(parseProgress(JSON.parse(JSON.stringify(p)))).toEqual(p)
   })
+  it('restores checklist ticks and drops only the checklist if a backup has an impossible arrival date', () => {
+    const saved = complete(fresh(noon), first, noon)
+    const newcomer = { arrival: '2028-02-29', canton: 'VD', done: ['register'],
+      situation: { origin: 'eu', work: 'self', car: true, children: false, dog: false } }
+    expect(parseProgress({ ...saved, newcomer })).toEqual({ ...saved, newcomer })
+    expect(parseProgress({ ...saved, newcomer: { ...newcomer, arrival: '2027-02-29' } })).toEqual(saved)
+  })
   it('forgets calendar days older than the kept period', () => {
     const now = new Date('2026-12-17T12:00:00').getTime()
     const day = { lessons: 1, xp: 15, correct: 5, perfect: 1, seconds: 60, claimed: [] }
